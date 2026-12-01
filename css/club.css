@@ -203,12 +203,15 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .saver-row-head strong.saver-mine { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 .saver-track { display: flex; height: 40px; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.04); }
 .saver-seg { height: 100%; }
-.saver-seg-other { background: rgba(255,255,255,0.22); }
+.saver-seg-other { background: rgba(255,255,255,0.36); }
 .saver-seg-one { background: var(--gold); }
 .saver-seg-keep { flex: 1; display: flex; align-items: center; padding: 0 16px; border: 1px dashed rgba(200,164,92,0.5); border-left: 0; border-radius: 0 10px 10px 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; }
 .saver-seg-keep b { color: #fff; font-weight: 500; font-variant-numeric: tabular-nums; }
 .saver-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(20px, 3vw, 32px) clamp(24px, 4vw, 48px); border-top: 1px solid var(--line); }
 .saver-foot p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+.join-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+.join-steps li { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 0.98rem; }
+.join-steps b { flex: 0 0 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-weight: 500; font-size: 13px; }
 .fineprint { margin: 28px 0 0; max-width: 900px; font-size: 12.5px; line-height: 1.7; color: var(--dim); }
 
 /* ---------- Numbered grid ---------- */
