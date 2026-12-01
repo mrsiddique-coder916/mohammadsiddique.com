@@ -50,11 +50,11 @@
     <button class="panel-tab" type="button" aria-label="Open part 1: The 1% Club"><span class="num">01</span><span class="name">The 1% Club</span></button>
     <div class="panel-head"><b>01</b><span class="rule"></span><span class="label">The 1% Club</span></div>
     <div class="panel-body">
-      <h1>List your home for 1%.<br><em>Keep the rest.</em></h1>
+      <h1>List your home for&nbsp;1%.<br><em>Keep the rest.</em></h1>
       <p class="lede">A full-service listing for a 1% listing fee, paid at closing, from a California agent licensed since 2003. The Sacramento-area owners who list with me are the 1% Club.</p>
       <div class="panel-actions">
         <a href="#join" class="btn btn-gold">Join the 1% Club <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-        <span class="hint">Arrow keys to explore</span>
+        <span class="hint">Swipe or use the arrows</span>
       </div>
     </div>
   </article>
@@ -124,12 +124,15 @@
   </article>
 
   <div class="pager" role="group" aria-label="Choose a part">
-    <button type="button" aria-label="Part 1" aria-current="true"></button>
-    <button type="button" aria-label="Part 2"></button>
-    <button type="button" aria-label="Part 3"></button>
-    <button type="button" aria-label="Part 4"></button>
-    <button type="button" aria-label="Part 5"></button>
+    <button type="button" class="pager-arrow" data-step="-1" aria-label="Previous part"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button type="button" class="dot" aria-label="Part 1" aria-current="true"></button>
+    <button type="button" class="dot" aria-label="Part 2"></button>
+    <button type="button" class="dot" aria-label="Part 3"></button>
+    <button type="button" class="dot" aria-label="Part 4"></button>
+    <button type="button" class="dot" aria-label="Part 5"></button>
+    <button type="button" class="pager-arrow" data-step="1" aria-label="Next part"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
   </div>
+  <a class="scroll-cue" href="#savings" aria-label="Scroll down to the savings section"><span>Scroll</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v11M4 9l4 4 4-4"/></svg></a>
 </section>
 
 <!-- 02 Savings -->
