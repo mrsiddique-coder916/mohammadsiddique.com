@@ -173,8 +173,9 @@ h1 em, h2 em { font-style: italic; color: var(--gold); font-weight: 300; }
 .kicker i { width: 48px; height: 1px; background: var(--line-strong); }
 
 /* ---------- Savings calculator ---------- */
-.saver { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--bg-raise); }
-.saver-controls { padding: clamp(24px, 4vw, 48px); display: grid; gap: 44px; align-content: center; }
+.saver { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--bg-raise); }
+.saver-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.saver-top .saver-field { padding: clamp(24px, 4vw, 48px); align-self: center; }
 .saver-result { padding: clamp(24px, 4vw, 48px); border-left: 1px solid var(--line); background: radial-gradient(120% 90% at 100% 0%, rgba(200,164,92,0.16), transparent 60%); }
 .saver-label { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .saver-label label { font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
@@ -191,18 +192,23 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .saver-presets button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); font-family: var(--font); font-size: 12px; letter-spacing: 0.06em; cursor: pointer; transition: all 0.2s ease; }
 .saver-presets button:hover { border-color: var(--gold); color: #fff; }
 .saver-presets button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #0b0b0b; font-weight: 600; }
-.saver-ticks { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
 
 .saver-keep-label { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
 .saver-keep { margin: 10px 0 0; font-size: clamp(3.2rem, 7.4vw, 6rem); font-weight: 200; letter-spacing: -0.045em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
-.saver-keep-sub { margin: 14px 0 0; font-size: 0.95rem; }
-.saver-bars { display: grid; gap: 20px; margin: 36px 0; }
-.saver-bar-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; font-size: 13px; color: var(--muted); }
-.saver-bar-head strong { color: #fff; font-weight: 500; font-variant-numeric: tabular-nums; }
-.saver-track { height: 4px; border-radius: 4px; background: rgba(255,255,255,0.08); overflow: hidden; }
-.saver-fill { height: 100%; border-radius: 4px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-.saver-fill-other { background: rgba(255,255,255,0.42); }
-.saver-fill-one { background: var(--gold); }
+.saver-keep-sub { margin: 14px 0 0; font-size: 0.95rem; max-width: 30ch; }
+.saver-compare { display: grid; gap: 30px; padding: clamp(24px, 4vw, 48px); border-top: 1px solid var(--line); }
+.saver-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; font-size: 14px; color: var(--muted); }
+.saver-row-head strong { color: #fff; font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 300; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.saver-row-head .saver-mine { color: var(--gold); }
+.saver-row-head strong.saver-mine { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.saver-track { display: flex; height: 40px; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.04); }
+.saver-seg { height: 100%; }
+.saver-seg-other { background: rgba(255,255,255,0.22); }
+.saver-seg-one { background: var(--gold); }
+.saver-seg-keep { flex: 1; display: flex; align-items: center; padding: 0 16px; border: 1px dashed rgba(200,164,92,0.5); border-left: 0; border-radius: 0 10px 10px 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.saver-seg-keep b { color: #fff; font-weight: 500; font-variant-numeric: tabular-nums; }
+.saver-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(20px, 3vw, 32px) clamp(24px, 4vw, 48px); border-top: 1px solid var(--line); }
+.saver-foot p { margin: 0; font-size: 0.95rem; color: var(--muted); }
 .fineprint { margin: 28px 0 0; max-width: 900px; font-size: 12.5px; line-height: 1.7; color: var(--dim); }
 
 /* ---------- Numbered grid ---------- */
@@ -317,7 +323,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .panel-body { position: relative; opacity: 1; transform: none; pointer-events: auto; width: 100%; padding: 48px var(--gutter) 56px; }
   .facts { grid-template-columns: 1fr; gap: 16px; }
 
-  .section-head, .saver, .split, .join { grid-template-columns: 1fr; }
+  .section-head, .saver-top, .split, .join { grid-template-columns: 1fr; }
   .saver-result { border-left: 0; border-top: 1px solid var(--line); }
   .grid { grid-template-columns: 1fr; }
   .split figure img { min-height: 300px; max-height: 420px; }
