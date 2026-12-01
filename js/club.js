@@ -1,5 +1,5 @@
 // mohammadsiddique.com: the 1% Club home page.
-// Panels, the listing-fee sliders, the menu and the request form. Nothing is sent anywhere by this file.
+// Panels, the savings slider, the menu and the request form. Nothing is sent anywhere by this file.
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (id) { return document.getElementById(id); };
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -93,18 +93,13 @@ document.addEventListener('DOMContentLoaded', function () {
     open(current + (e.key === 'ArrowRight' ? 1 : -1), false);
   });
 
-  // ---- Fee sliders: the 1% total against a total commission elsewhere (both sides) ----
+  // ---- Savings slider: the 1% total against a traditional 5% total commission ----
   var price = $('sv-price');
-  var rate = $('sv-rate');
-  if (price && rate) {
-    var out = {
-      price: $('sv-price-out'), rate: $('sv-rate-out'), keep: $('sv-keep'), sub: $('sv-keep-sub'),
-      other: $('sv-other'), otherLabel: $('sv-other-label'), one: $('sv-one'),
-      otherFill: $('sv-other-fill'), oneFill: $('sv-one-fill')
-    };
+  if (price) {
+    var RATE = 5;
+    var out = { price: $('sv-price-out'), keep: $('sv-keep'), keepBar: $('sv-keep-bar'), other: $('sv-other'), one: $('sv-one') };
     var presets = all('.saver-presets button');
     var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
-    var pct = function (r) { return (Math.round(r * 100) / 100).toString().replace(/\.0+$/, '') + '%'; };
     var shown = 0;
     var raf = null;
 
@@ -125,25 +120,18 @@ document.addEventListener('DOMContentLoaded', function () {
       raf = requestAnimationFrame(step);
     };
     var update = function (animate) {
-      var p = Number(price.value), r = Number(rate.value);
-      var one = p * 0.01, other = p * r / 100, keep = Math.max(0, other - one);
-      paint(price); paint(rate);
+      var p = Number(price.value);
+      var one = p * 0.01, other = p * RATE / 100, keep = other - one;
+      paint(price);
       out.price.textContent = money(p);
       price.setAttribute('aria-valuetext', money(p));
-      out.rate.textContent = pct(r);
-      rate.setAttribute('aria-valuetext', pct(r) + ' total commission');
       out.one.textContent = money(one);
       out.other.textContent = money(other);
-      out.otherLabel.textContent = pct(r) + ' total commission';
-      var topVal = Math.max(one, other) || 1;
-      out.otherFill.style.width = (other / topVal * 100) + '%';
-      out.oneFill.style.width = (one / topVal * 100) + '%';
-      out.sub.textContent = 'on a ' + money(p) + ' sale, compared with a ' + pct(r) + ' total commission';
+      out.keepBar.textContent = money(keep);
       if (animate) tween(keep); else { shown = keep; out.keep.textContent = money(keep); }
       presets.forEach(function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-price')) === p ? 'true' : 'false'); });
     };
     price.addEventListener('input', function () { update(true); });
-    rate.addEventListener('input', function () { update(true); });
     presets.forEach(function (b) {
       b.addEventListener('click', function () { price.value = b.getAttribute('data-price'); update(true); });
     });

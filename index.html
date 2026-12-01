@@ -143,14 +143,14 @@
         <div class="kicker"><b>02</b><i></i><span class="label">The total fee</span></div>
         <h2>See what 1% saves <em>on your sale.</em></h2>
       </div>
-      <p>Move the sliders to your price and to the total commission a sale would cost you elsewhere. It starts at 5%.</p>
+      <p>Slide to your price. You see the traditional 5% total commission, my 1%, and what stays with you.</p>
     </div>
 
     <div class="saver" id="saver">
-      <div class="saver-controls">
+      <div class="saver-top">
         <div class="saver-field">
           <div class="saver-label">
-            <label for="sv-price">Expected sale price</label>
+            <label for="sv-price">Your sale price</label>
             <output for="sv-price" id="sv-price-out" class="saver-value">$650,000</output>
           </div>
           <input type="range" id="sv-price" min="200000" max="3000000" step="5000" value="650000" aria-valuetext="$650,000">
@@ -162,35 +162,34 @@
             <button type="button" data-price="1500000">$1.5M</button>
           </div>
         </div>
-        <div class="saver-field">
-          <div class="saver-label">
-            <label for="sv-rate">Total commission elsewhere</label>
-            <output for="sv-rate" id="sv-rate-out" class="saver-value">5%</output>
-          </div>
-          <input type="range" id="sv-rate" min="3" max="6" step="0.25" value="5" aria-valuetext="5% total commission">
-          <div class="saver-ticks" aria-hidden="true"><span>3%</span><span>4%</span><span>5%</span><span>6%</span></div>
+        <div class="saver-result" aria-live="polite">
+          <p class="saver-keep-label">You keep</p>
+          <p class="saver-keep" id="sv-keep">$26,000</p>
+          <p class="saver-keep-sub">more of your sale than with a traditional 5% total commission</p>
         </div>
       </div>
 
-      <div class="saver-result" aria-live="polite">
-        <p class="saver-keep-label">You keep</p>
-        <p class="saver-keep" id="sv-keep">$26,000</p>
-        <p class="saver-keep-sub" id="sv-keep-sub">on a $650,000 sale, compared with a 5% total commission</p>
-        <div class="saver-bars">
-          <div class="saver-bar">
-            <div class="saver-bar-head"><span id="sv-other-label">5% total commission</span><strong id="sv-other">$32,500</strong></div>
-            <div class="saver-track"><div class="saver-fill saver-fill-other" id="sv-other-fill" style="width:100%"></div></div>
-          </div>
-          <div class="saver-bar">
-            <div class="saver-bar-head"><span>1% total with Mohammad</span><strong id="sv-one">$6,500</strong></div>
-            <div class="saver-track"><div class="saver-fill saver-fill-one" id="sv-one-fill" style="width:20%"></div></div>
+      <div class="saver-compare">
+        <div class="saver-row">
+          <div class="saver-row-head"><span>Traditional 5% total commission</span><strong id="sv-other">$32,500</strong></div>
+          <div class="saver-track"><div class="saver-seg saver-seg-other" style="width:100%"></div></div>
+        </div>
+        <div class="saver-row">
+          <div class="saver-row-head"><span class="saver-mine">My 1% total fee</span><strong class="saver-mine" id="sv-one">$6,500</strong></div>
+          <div class="saver-track saver-track-split">
+            <div class="saver-seg saver-seg-one" style="width:20%"></div>
+            <div class="saver-seg saver-seg-keep"><span>Stays with you: <b id="sv-keep-bar">$26,000</b></span></div>
           </div>
         </div>
+      </div>
+
+      <div class="saver-foot">
+        <p>One fee, 1% of the sale price, paid at closing. A buyer I represent pays me nothing.</p>
         <a href="#join" class="btn btn-gold">Get the 1% in writing</a>
       </div>
     </div>
 
-    <p class="fineprint">Real estate commissions are not set by law and are fully negotiable. The 1% is my total fee for your sale, paid at closing. The comparison is the total commission on a sale, for both agents together, set here at 5% as an example you can change. The 1% is your total commission whether or not the buyer has an agent. A buyer with no agent can be represented by me as a dual agent, with written consent from you and the buyer, and pays me nothing. A buyer with their own agent is represented by that agent and pays that agent under their own agreement. An offer can ask you to contribute to that cost, and accepting or declining is your decision. The figures are illustrations from the price and rate you set, not a quote.</p>
+    <p class="fineprint">Real estate commissions are not set by law and are fully negotiable. The 1% is my total fee for your sale, paid at closing. The comparison is the total commission on a sale, for both agents together, shown at 5% as an example. What another agent charges is negotiable and can be higher or lower. The 1% is your total commission whether or not the buyer has an agent. A buyer with no agent can be represented by me as a dual agent, with written consent from you and the buyer, and pays me nothing. A buyer with their own agent is represented by that agent and pays that agent under their own agreement. An offer can ask you to contribute to that cost, and accepting or declining is your decision. The figures are illustrations from the price you set, not a quote.</p>
   </div>
 </section>
 
