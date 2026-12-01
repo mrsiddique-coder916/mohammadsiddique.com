@@ -474,3 +474,53 @@ p { margin: 0 0 16px; color: var(--color-ink-soft); }
   .cta-banner { padding: 36px 24px; }
   .section { padding: 52px 0; }
 }
+
+/* ============================================
+   Theme, Dec 2026: the interior pages take the
+   dark field and gold accent of the home page
+   (css/club.css). Structure above is unchanged.
+   ============================================ */
+:root {
+  --color-white: #0d0d0c;
+  --color-blue: #c8a45c;
+  --color-blue-dark: #b08d47;
+  --color-blue-tint: rgba(200, 164, 92, 0.14);
+  --color-slate: rgba(255, 255, 255, 0.45);
+  --color-ink: #ffffff;
+  --color-ink-soft: rgba(255, 255, 255, 0.66);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-bg-alt: #0a0a09;
+  --shadow: none;
+  --shadow-sm: none;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+body { background: #050505; }
+h1, h2 { font-weight: 300; letter-spacing: -0.03em; }
+h3, h4 { font-weight: 500; letter-spacing: -0.01em; }
+.eyebrow, .hero-eyebrow { background: none; padding: 0; border-radius: 0; color: var(--color-blue); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; }
+.btn { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; border-width: 1px; }
+.btn-primary { color: #0b0b0b; box-shadow: 0 10px 34px rgba(200, 164, 92, 0.24); }
+.btn-white { background: var(--color-blue); color: #0b0b0b; }
+.btn-outline-white { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.btn-outline-white:hover { background: transparent; border-color: var(--color-blue); color: var(--color-blue); }
+.site-header { background: rgba(5, 5, 5, 0.9); }
+.brand-mark { background: none; border: 1px solid var(--color-blue); color: var(--color-blue); font-weight: 500; }
+.brand-name { font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+.main-nav a { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; border-bottom-width: 1px; }
+.hero, .page-hero { background: radial-gradient(90% 120% at 100% 0%, rgba(200, 164, 92, 0.16), transparent 60%), #080808; border-bottom: 1px solid var(--color-border); }
+.hero p.lede, .page-hero p { color: rgba(255, 255, 255, 0.7); }
+.breadcrumb, .breadcrumb a, .hero-stat span { color: rgba(255, 255, 255, 0.45); }
+.hero-figure { box-shadow: none; }
+.card:hover { transform: none; border-color: rgba(200, 164, 92, 0.38); }
+.split img { box-shadow: none; border: 1px solid var(--color-border); }
+.cta-banner { background: radial-gradient(90% 140% at 50% 0%, rgba(200, 164, 92, 0.18), transparent 65%), #0d0d0c; border: 1px solid var(--color-border); }
+.cta-banner p { color: rgba(255, 255, 255, 0.7); }
+.quote-block { border-left-width: 1px; }
+.field select option { color: #111; }
+.site-footer { background: #000; border-top: 1px solid var(--color-border); color: rgba(255, 255, 255, 0.6); }
+.footer-brand p, .footer-legal, .footer-legal p, .footer-bottom { color: rgba(255, 255, 255, 0.42); }
+.site-footer h4 { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.3em; color: rgba(255, 255, 255, 0.42); }
+.site-footer a:hover { color: var(--color-blue); }
+@media (max-width: 720px) {
+  .main-nav { background: #050505; }
+}
