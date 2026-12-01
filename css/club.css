@@ -88,7 +88,8 @@ h1 em, h2 em { font-style: italic; color: var(--gold); font-weight: 300; }
 .more:hover { color: #fff; }
 
 /* ---------- Hero: five panels ---------- */
-.stage { position: relative; display: flex; height: 100vh; height: 100svh; min-height: 660px; background: #000; }
+.stage { position: relative; display: flex; height: 100vh; height: 100svh; min-height: 660px; background: #000; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.stage .panel-body { -webkit-user-select: text; user-select: text; }
 .panel {
   position: relative; flex: 0 0 var(--tab); min-width: 0; overflow: hidden;
   border-left: 1px solid rgba(0, 0, 0, 0.6);
@@ -150,8 +151,17 @@ h1 em, h2 em { font-style: italic; color: var(--gold); font-weight: 300; }
   display: flex; align-items: center; gap: 12px; padding: 9px 16px; border-radius: 999px;
   background: rgba(0,0,0,0.7); border: 1px solid var(--line);
 }
-.pager button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,0.3); cursor: pointer; transition: width 0.3s ease, background 0.3s ease; }
-.pager button[aria-current="true"] { width: 32px; background: var(--gold); }
+.pager .dot { position: relative; width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,0.3); cursor: pointer; transition: width 0.3s ease, background 0.3s ease; }
+.pager .dot::after { content: ""; position: absolute; inset: -14px -6px; }
+.pager .dot[aria-current="true"] { width: 32px; background: var(--gold); }
+.pager { gap: 12px; padding: 6px 8px; }
+.pager-arrow { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: rgba(255,255,255,0.75); cursor: pointer; display: grid; place-items: center; transition: color 0.2s ease, background 0.2s ease; }
+.pager-arrow svg { width: 16px; height: 16px; }
+.pager-arrow:hover { color: var(--gold); background: rgba(255,255,255,0.06); }
+.pager-arrow:disabled { color: rgba(255,255,255,0.2); cursor: default; background: transparent; }
+.scroll-cue { position: absolute; z-index: 5; right: var(--gutter); bottom: 30px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 10px; letter-spacing: 0.34em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.scroll-cue svg { width: 14px; height: 14px; }
+.scroll-cue:hover { color: var(--gold); }
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(72px, 10vw, 136px) 0; border-top: 1px solid var(--line); }
@@ -301,7 +311,8 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .panel-bg, .panel.is-active .panel-bg { filter: brightness(0.7) saturate(0.9); transform: none; }
   .panel:not(.is-active)::after { background: linear-gradient(to top, rgba(5,5,5,0.97) 0%, rgba(5,5,5,0.7) 45%, rgba(5,5,5,0.3) 100%); }
   .panel::after { background: linear-gradient(to top, rgba(5,5,5,0.97) 0%, rgba(5,5,5,0.7) 45%, rgba(5,5,5,0.3) 100%); }
-  .panel-tab, .pager, .hint { display: none; }
+  .panel-tab, .pager, .hint, .scroll-cue { display: none; }
+  .stage { -webkit-user-select: auto; user-select: auto; }
   .panel-head { position: relative; top: auto; left: auto; opacity: 1; padding: 96px var(--gutter) 0; margin-bottom: auto; }
   .panel-body { position: relative; opacity: 1; transform: none; pointer-events: auto; width: 100%; padding: 48px var(--gutter) 56px; }
   .facts { grid-template-columns: 1fr; gap: 16px; }

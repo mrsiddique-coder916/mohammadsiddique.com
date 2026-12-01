@@ -29,7 +29,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ---- Panels: one open at a time on a wide screen ----
   var panels = all('.panel');
-  var dots = all('.pager button');
+  var dots = all('.pager .dot');
+  var arrows = all('.pager-arrow');
   var wide = window.matchMedia('(min-width: 861px)');
   var current = 0;
 
@@ -38,6 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
     current = i;
     panels.forEach(function (p, n) { p.classList.toggle('is-active', n === i); });
     dots.forEach(function (d, n) { if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    arrows.forEach(function (a) { var to = i + Number(a.getAttribute('data-step')); a.disabled = to < 0 || to >= panels.length; });
     if (focus) {
       var target = panels[i].querySelector('.panel-body a, .panel-body button');
       if (target) target.focus({ preventScroll: true });
@@ -48,6 +50,38 @@ document.addEventListener('DOMContentLoaded', function () {
     if (tab) tab.addEventListener('click', function () { open(i, true); });
   });
   dots.forEach(function (d, i) { d.addEventListener('click', function () { open(i, false); }); });
+  arrows.forEach(function (a) { a.addEventListener('click', function () { open(current + Number(a.getAttribute('data-step')), false); }); });
+  open(0, false);
+
+  // Swipe left or right anywhere on the panels. Up and down still scrolls the page.
+  if (stage) {
+    var sx = 0, sy = 0, st = 0, tracking = false;
+    stage.addEventListener('touchstart', function (e) {
+      if (!wide.matches || e.touches.length !== 1) { tracking = false; return; }
+      tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.3 || Date.now() - st > 900) return;
+      open(current + (dx < 0 ? 1 : -1), false);
+    }, { passive: true });
+    stage.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+
+    // Two-finger sideways scroll on a trackpad does the same.
+    var acc = 0, locked = false;
+    stage.addEventListener('wheel', function (e) {
+      if (!wide.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (locked) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) < 60) return;
+      open(current + (acc > 0 ? 1 : -1), false);
+      acc = 0; locked = true;
+      setTimeout(function () { locked = false; acc = 0; }, 650);
+    }, { passive: false });
+  }
 
   document.addEventListener('keydown', function (e) {
     if (!wide.matches || !stage) return;
