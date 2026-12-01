@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function () {
     open(current + (e.key === 'ArrowRight' ? 1 : -1), false);
   });
 
-  // ---- Listing-fee sliders (listing-side fees only; the copy beside them says so) ----
+  // ---- Fee sliders: the 1% total against a total commission elsewhere (both sides) ----
   var price = $('sv-price');
   var rate = $('sv-rate');
   if (price && rate) {
@@ -131,14 +131,14 @@ document.addEventListener('DOMContentLoaded', function () {
       out.price.textContent = money(p);
       price.setAttribute('aria-valuetext', money(p));
       out.rate.textContent = pct(r);
-      rate.setAttribute('aria-valuetext', pct(r) + ' listing fee');
+      rate.setAttribute('aria-valuetext', pct(r) + ' total commission');
       out.one.textContent = money(one);
       out.other.textContent = money(other);
-      out.otherLabel.textContent = pct(r) + ' listing fee';
+      out.otherLabel.textContent = pct(r) + ' total commission';
       var topVal = Math.max(one, other) || 1;
       out.otherFill.style.width = (other / topVal * 100) + '%';
       out.oneFill.style.width = (one / topVal * 100) + '%';
-      out.sub.textContent = 'on a ' + money(p) + ' sale, compared with a ' + pct(r) + ' listing fee';
+      out.sub.textContent = 'on a ' + money(p) + ' sale, compared with a ' + pct(r) + ' total commission';
       if (animate) tween(keep); else { shown = keep; out.keep.textContent = money(keep); }
       presets.forEach(function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-price')) === p ? 'true' : 'false'); });
     };
