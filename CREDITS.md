@@ -10,5 +10,5 @@ From Pixabay (Pixabay Content License):
 - new-owners-moving-in.webp: https://pixabay.com/photos/couple-move-key-apartment-owner-8056160/
 - keys-in-hand.webp: https://pixabay.com/photos/keys-hands-house-lock-home-estate-2251770/
 
-The remaining property photos came with an earlier version of the site, whose notes say they are from Unsplash.
+The property photos (home-with-porch, modern-home, modern-home-pool and the others in this folder) are also from Pixabay under the Pixabay Content License, as confirmed by Mohammad Siddique on December 2, 2026. Their individual Pixabay pages are not recorded here.
 The portraits of Mohammad Siddique are his own.
