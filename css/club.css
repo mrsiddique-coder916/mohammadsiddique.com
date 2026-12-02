@@ -433,6 +433,10 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .post-body p { margin: 0 0 22px; color: rgba(255,255,255,0.78); }
 .post-body .post-lede { font-size: 1.24rem; line-height: 1.65; color: #fff; }
 .post-body h2 { margin: 52px 0 18px; font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
+.post-body ul { margin: 0 0 22px; padding-left: 22px; color: rgba(255,255,255,0.78); }
+.post-body li { margin-bottom: 10px; }
+.post-body strong { color: #fff; font-weight: 500; }
+.foot-bottom a { color: inherit; border-bottom: 1px solid var(--line-strong); }
 .post-body a { color: var(--gold); border-bottom: 1px solid var(--gold-line); }
 .post-author { display: flex; gap: 22px; align-items: flex-start; margin: clamp(40px, 6vw, 64px) 0 0; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-raise); }
 .post-author img { flex: none; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: center top; }

@@ -224,7 +224,7 @@ if posts:
 today = datetime.date.today().isoformat()
 pages = ['', 'residential.html', 'about.html', 'contact.html', 'pricing.html', 'photos-marketing.html', 'listing-preparation.html',
          'showings.html', 'offers-negotiation.html', 'escrow-closing.html', 'commercial.html', 'business-leases.html',
-         'commercial-construction.html', 'platform.html', 'join.html']
+         'commercial-construction.html', 'platform.html', 'join.html', 'privacy.html']
 def mod(f):
     import subprocess
     r = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', f or 'index.html'], capture_output=True, text=True).stdout.strip()
