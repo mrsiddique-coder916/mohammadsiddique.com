@@ -42,9 +42,15 @@
 
 <main id="main">
 
-<!-- Five panels. On a wide screen one is open at a time; on a phone they stack. -->
+<!-- Five panels. On a wide screen one is open at a time; on a phone they are full-screen cards you swipe through. -->
 <section class="stage" id="club" aria-label="The 1% Club, in five parts">
 
+  <div class="stage-bar" aria-hidden="true">
+    <div class="stage-segs"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="stage-now"><b id="stage-num">01</b><span id="stage-label">The 1% Club</span><em>Swipe</em></div>
+  </div>
+
+  <div class="stage-track" id="stage-track">
   <article class="panel is-active" data-panel="0">
     <div class="panel-bg" style="background-image:url('assets/photos/home-with-porch.webp')"></div>
     <button class="panel-tab" type="button" aria-label="Open part 1: The 1% Club"><span class="num">01</span><span class="name">The 1% Club</span></button>
@@ -77,8 +83,8 @@
 
   <article class="panel" data-panel="2">
     <div class="panel-bg" style="background-image:url('assets/photos/modern-home.webp')"></div>
-    <button class="panel-tab" type="button" aria-label="Open part 3: Included"><span class="num">03</span><span class="name">Included</span></button>
-    <div class="panel-head"><b>03</b><span class="rule"></span><span class="label">Included</span></div>
+    <button class="panel-tab" type="button" aria-label="Open part 3: Benefits"><span class="num">03</span><span class="name">Benefits</span></button>
+    <div class="panel-head"><b>03</b><span class="rule"></span><span class="label">Benefits</span></div>
     <div class="panel-body">
       <h2>Member benefits. <em>Nothing extra.</em></h2>
       <p class="lede">Every 1% Club member gets the whole listing, not a sign and an MLS entry. Photos and marketing are part of membership.</p>
@@ -122,6 +128,7 @@
       <div class="panel-actions"><a href="#about" class="more">About Mohammad <span aria-hidden="true">&rarr;</span></a></div>
     </div>
   </article>
+  </div>
 
   <div class="pager" role="group" aria-label="Choose a part">
     <button type="button" class="pager-arrow" data-step="-1" aria-label="Previous part"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
