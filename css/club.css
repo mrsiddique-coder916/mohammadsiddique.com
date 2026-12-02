@@ -322,7 +322,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .nav a, .nav a.nav-opt { display: block; width: 100%; padding: 16px 0; font-size: 12px; border-bottom: 1px solid var(--line); }
 
   /* The same accordion, turned on its side: closed panels are bars, the open one fills the rest of the screen.
-     Tap a bar or swipe left or right to change panel; up and down scrolls the page. */
+     Swipe left or right anywhere to change panel; up and down scrolls the page. */
   :root { --bar: 54px; }
   .stage { display: block; height: 100vh; height: 100svh; min-height: 600px; touch-action: pan-y; overflow: hidden; }
   .stage-track { display: flex; flex-direction: column; height: 100%; padding-top: 60px; }
@@ -336,9 +336,14 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .panel-tab { justify-content: flex-start; gap: 18px; padding: 0 var(--gutter); color: rgba(255,255,255,0.82); }
   .panel-tab .num { position: static; text-align: left; color: var(--gold); }
   .panel-tab .name { writing-mode: horizontal-tb; transform: none; font-size: 12px; letter-spacing: 0.3em; }
-  .panel-tab::after { content: "+"; position: static; margin-left: auto; width: auto; height: auto; background: none; font-size: 20px; font-weight: 300; color: rgba(255,255,255,0.55); }
+  .panel-tab::after { content: none; }
 
-  .panel-head { top: 18px; }
+  .panel-head { top: 18px; right: var(--gutter); }
+  /* The open panel says how to move: swipe, with arrows for the directions that have somewhere to go. */
+  .panel-head::after { content: "\2190\00a0\00a0Swipe\00a0\00a0\2192"; margin-left: auto; font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+  .panel:first-child .panel-head::after { content: "Swipe\00a0\00a0\2192"; }
+  .panel:last-child .panel-head::after { content: "\2190\00a0\00a0Swipe"; }
+  .panel-head span.rule { width: 28px; }
   .panel-body { width: 100%; padding: 0 var(--gutter) 22px; }
   .panel-body h1 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
   .panel-body h2 { font-size: clamp(2rem, 9vw, 3rem); }
