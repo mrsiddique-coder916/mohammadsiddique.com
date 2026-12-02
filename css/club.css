@@ -89,7 +89,7 @@ h1 em, h2 em { font-style: italic; color: var(--gold); font-weight: 300; }
 
 /* ---------- Hero: five panels ---------- */
 .stage-track { display: contents; }
-.stage-bar { display: none; }
+.hint-phone { display: none; }
 .stage { position: relative; display: flex; height: 100vh; height: 100svh; min-height: 660px; background: #000; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .stage .panel-body { -webkit-user-select: text; user-select: text; }
 .panel {
@@ -315,37 +315,36 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .nav.open { transform: none; opacity: 1; pointer-events: auto; }
   .nav a, .nav a.nav-opt { display: block; width: 100%; padding: 16px 0; font-size: 12px; border-bottom: 1px solid var(--line); }
 
-  /* Panels become full-screen cards in a row. Swipe left or right; up and down scrolls the page. */
-  .stage { display: block; height: 100vh; height: 100svh; min-height: 560px; touch-action: auto; -webkit-user-select: auto; user-select: auto; overflow: hidden; }
-  .stage-track { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .stage-track::-webkit-scrollbar { display: none; }
-  .panel, .panel.is-active { flex: 0 0 100%; height: 100%; border-left: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; justify-content: flex-end; transition: none; }
-  .panel-bg, .panel.is-active .panel-bg { filter: brightness(0.78) saturate(0.9); transform: none; transition: none; }
-  .panel::after, .panel:not(.is-active)::after { background: linear-gradient(to top, rgba(5,5,5,0.98) 0%, rgba(5,5,5,0.82) 42%, rgba(5,5,5,0.28) 72%, rgba(5,5,5,0.55) 100%); }
-  .panel-tab, .panel-head, .hint, .scroll-cue { display: none; }
-  .panel-body, .panel.is-active .panel-body { position: relative; opacity: 1; transform: none; pointer-events: auto; width: 100%; padding: 0 var(--gutter) 104px; transition: none; }
-  .panel-body h1 { font-size: clamp(2.5rem, 11.5vw, 3.6rem); }
-  .panel-body h2 { font-size: clamp(2.1rem, 9.6vw, 3.1rem); }
-  .panel-body .lede { margin-top: 18px; font-size: 0.98rem; line-height: 1.55; }
-  .panel-actions { margin-top: 24px; }
-  .facts { grid-template-columns: 1fr; gap: 0; margin-top: 20px; padding-top: 0; border-top: 1px solid var(--line-strong); }
-  .facts > div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
-  .facts strong { font-size: 14.5px; }
+  /* The same accordion, turned on its side: closed panels are bars, the open one fills the rest of the screen.
+     Tap a bar or swipe left or right to change panel; up and down scrolls the page. */
+  :root { --bar: 54px; }
+  .stage { display: block; height: 100vh; height: 100svh; min-height: 600px; touch-action: pan-y; overflow: hidden; }
+  .stage-track { display: flex; flex-direction: column; height: 100%; padding-top: 60px; }
+  .panel { flex: 0 0 var(--bar); border-left: 0; border-top: 1px solid rgba(255,255,255,0.1); }
+  .panel:first-child { border-top: 0; }
+  .panel.is-active { flex: 1 1 0; }
+  .panel-bg { background-position: center 35%; }
+  .panel:not(.is-active)::after { background: rgba(5,5,5,0.5); }
+  .panel::after { background: linear-gradient(to top, rgba(5,5,5,0.98) 0%, rgba(5,5,5,0.84) 46%, rgba(5,5,5,0.34) 78%, rgba(5,5,5,0.5) 100%); }
+
+  .panel-tab { justify-content: flex-start; gap: 18px; padding: 0 var(--gutter); color: rgba(255,255,255,0.82); }
+  .panel-tab .num { position: static; text-align: left; color: var(--gold); }
+  .panel-tab .name { writing-mode: horizontal-tb; transform: none; font-size: 12px; letter-spacing: 0.3em; }
+  .panel-tab::after { content: "+"; position: static; margin-left: auto; width: auto; height: auto; background: none; font-size: 20px; font-weight: 300; color: rgba(255,255,255,0.55); }
+
+  .panel-head { top: 18px; }
+  .panel-body { width: 100%; padding: 0 var(--gutter) 22px; }
+  .panel-body h1 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
+  .panel-body h2 { font-size: clamp(2rem, 9vw, 3rem); }
+  .panel-body .lede { margin-top: 14px; font-size: 0.95rem; line-height: 1.5; }
+  .panel-actions { margin-top: 20px; gap: 16px; }
+  .facts { grid-template-columns: 1fr; gap: 0; margin-top: 16px; padding-top: 0; border-top: 1px solid var(--line-strong); }
+  .facts > div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .facts strong { font-size: 14px; }
   .facts span { margin-top: 0; font-size: 12.5px; line-height: 1.4; }
-  .facts + .panel-actions { margin-top: 20px; }
-
-  .stage-bar { display: block; position: absolute; z-index: 5; top: 76px; left: var(--gutter); right: var(--gutter); pointer-events: none; }
-  .stage-segs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .stage-segs i { height: 2px; border-radius: 2px; background: rgba(255,255,255,0.24); transition: background 0.3s ease; }
-  .stage-segs i.is-on { background: var(--gold); }
-  .stage-now { display: flex; align-items: baseline; gap: 12px; margin-top: 14px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.78); }
-  .stage-now b { color: var(--gold); font-weight: 600; letter-spacing: 0.12em; }
-  .stage-now em { margin-left: auto; font-style: normal; color: rgba(255,255,255,0.42); transition: opacity 0.4s ease; }
-  .stage-now em::after { content: " \2192"; }
-  .stage.has-moved .stage-now em { opacity: 0; }
-
-  .pager { bottom: 22px; padding: 4px 6px; gap: 10px; background: rgba(0,0,0,0.78); }
-  .pager-arrow { width: 44px; height: 44px; }
+  .facts + .panel-actions { margin-top: 16px; }
+  .pager, .scroll-cue, .hint-wide { display: none; }
+  .hint-phone { display: inline; }
 
   .section-head, .saver-top, .split, .join { grid-template-columns: 1fr; }
   .saver-result { border-left: 0; border-top: 1px solid var(--line); }
@@ -397,10 +396,14 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 }
 @media (max-width: 560px) { .steps-4 { grid-template-columns: 1fr; } }
 
-@media (max-width: 860px) and (max-height: 700px) {
-  .facts ~ .panel-actions { margin-top: 14px; }
+@media (max-width: 860px) and (max-height: 800px) {
   .panel-body:has(.facts) .lede { display: none; }
-  .panel-body { padding-bottom: 92px; }
+}
+@media (max-width: 860px) and (max-height: 690px) {
+  :root { --bar: 46px; }
+  .stage { min-height: 540px; }
+  .panel-head { top: 12px; }
+  .panel-body .lede { font-size: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
