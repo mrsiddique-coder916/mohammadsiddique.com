@@ -53,6 +53,10 @@
     <div class="panel-body">
       <h1>Join the 1%&nbsp;Club.<br><em>Keep the rest.</em></h1>
       <p class="lede">1% Club members sell with full service for one fee: 1% of the sale price, paid at closing. Membership is free and open to Sacramento-area owners who list with me.</p>
+      <a class="hero-save" href="#savings" aria-label="Members keep $30,000 on a $750,000 sale, against a traditional 5% total commission. See the numbers.">
+        <strong>$30,000</strong>
+        <span>kept by a member on a $750,000 sale, against a traditional 5% total commission</span>
+      </a>
       <div class="panel-actions">
         <a href="#join" class="btn btn-gold">Join the 1% Club <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         <span class="hint hint-wide">Swipe or use the arrows</span><span class="hint hint-phone">Swipe or tap a bar</span>
@@ -68,7 +72,7 @@
       <h2>What members <em>keep.</em></h2>
       <p class="lede">A sale has commonly cost the seller about 5% of the price in total commission, split between two agents. 1% Club members pay 1% in total, and a buyer I represent pays me nothing.</p>
       <div class="facts">
-        <div><strong>$26,000 kept by a member</strong><span>On a $650,000 sale, against a 5% total commission</span></div>
+        <div><strong>$30,000 kept by a member</strong><span>On a $750,000 sale, against a 5% total commission</span></div>
         <div><strong>$40,000 kept by a member</strong><span>On a $1,000,000 sale, against a 5% total commission</span></div>
         <div><strong>Free to join</strong><span>The 1% is paid at closing, nothing up front</span></div>
       </div>
@@ -143,9 +147,9 @@
     <div class="section-head">
       <div>
         <div class="kicker"><b>02</b><i></i><span class="label">The member rate</span></div>
-        <h2>See what a member keeps <em>on your sale.</em></h2>
+        <h2>On a $750,000 sale, a member keeps <em>$30,000.</em></h2>
       </div>
-      <p>Slide to your price. You see the traditional 5% total commission, the 1% Club member rate, and what stays with you.</p>
+      <p>That is the difference between a traditional 5% total commission and the 1% Club member rate. Slide to your own price to see what stays with you.</p>
     </div>
 
     <div class="saver" id="saver">
@@ -153,34 +157,34 @@
         <div class="saver-field">
           <div class="saver-label">
             <label for="sv-price">Your sale price</label>
-            <output for="sv-price" id="sv-price-out" class="saver-value">$650,000</output>
+            <output for="sv-price" id="sv-price-out" class="saver-value">$750,000</output>
           </div>
-          <input type="range" id="sv-price" min="200000" max="3000000" step="5000" value="650000" aria-valuetext="$650,000">
+          <input type="range" id="sv-price" min="200000" max="3000000" step="5000" value="750000" aria-valuetext="$750,000">
           <div class="saver-presets" role="group" aria-label="Common sale prices">
             <button type="button" data-price="400000">$400k</button>
             <button type="button" data-price="600000">$600k</button>
-            <button type="button" data-price="800000">$800k</button>
+            <button type="button" data-price="750000">$750k</button>
             <button type="button" data-price="1000000">$1M</button>
             <button type="button" data-price="1500000">$1.5M</button>
           </div>
         </div>
         <div class="saver-result" aria-live="polite">
           <p class="saver-keep-label">As a 1% Club member, you keep</p>
-          <p class="saver-keep" id="sv-keep">$26,000</p>
+          <p class="saver-keep" id="sv-keep">$30,000</p>
           <p class="saver-keep-sub">more of your sale than with a traditional 5% total commission</p>
         </div>
       </div>
 
       <div class="saver-compare">
         <div class="saver-row">
-          <div class="saver-row-head"><span>Traditional 5% total commission</span><strong id="sv-other">$32,500</strong></div>
+          <div class="saver-row-head"><span>Traditional 5% total commission</span><strong id="sv-other">$37,500</strong></div>
           <div class="saver-track"><div class="saver-seg saver-seg-other" style="width:100%"></div></div>
         </div>
         <div class="saver-row">
-          <div class="saver-row-head"><span class="saver-mine">1% Club member rate</span><strong class="saver-mine" id="sv-one">$6,500</strong></div>
+          <div class="saver-row-head"><span class="saver-mine">1% Club member rate</span><strong class="saver-mine" id="sv-one">$7,500</strong></div>
           <div class="saver-track saver-track-split">
             <div class="saver-seg saver-seg-one" style="width:20%"></div>
-            <div class="saver-seg saver-seg-keep"><span>Stays with you: <b id="sv-keep-bar">$26,000</b></span></div>
+            <div class="saver-seg saver-seg-keep"><span>Stays with you: <b id="sv-keep-bar">$30,000</b></span></div>
           </div>
         </div>
       </div>
