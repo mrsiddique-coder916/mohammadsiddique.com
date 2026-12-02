@@ -322,10 +322,11 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .nav a, .nav a.nav-opt { display: block; width: 100%; padding: 16px 0; font-size: 12px; border-bottom: 1px solid var(--line); }
 
   /* The same accordion, turned on its side: closed panels are bars, the open one fills the rest of the screen.
-     Swipe left or right anywhere to change panel; up and down scrolls the page. */
+     It is driven by scrolling: the section is taller than the screen, the accordion stays pinned while you
+     scroll through it, and each stretch of scrolling opens the next panel. After the last one the page carries on. */
   :root { --bar: 54px; }
-  .stage { display: block; height: 100vh; height: 100svh; min-height: 600px; touch-action: pan-y; overflow: hidden; }
-  .stage-track { display: flex; flex-direction: column; height: 100%; padding-top: 60px; }
+  .stage { display: block; height: 300vh; height: calc(100svh + 4 * 50svh); min-height: 0; touch-action: pan-y; overflow: visible; }
+  .stage-track { position: -webkit-sticky; position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 600px; padding-top: 60px; overflow: hidden; }
   .panel { flex: 0 0 var(--bar); border-left: 0; border-top: 1px solid rgba(255,255,255,0.1); }
   .panel:first-child { border-top: 0; }
   .panel.is-active { flex: 1 1 0; }
@@ -339,10 +340,8 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .panel-tab::after { content: none; }
 
   .panel-head { top: 18px; right: var(--gutter); }
-  /* The open panel says how to move: swipe, with arrows for the directions that have somewhere to go. */
-  .panel-head::after { content: "\2190\00a0\00a0Swipe\00a0\00a0\2192"; margin-left: auto; font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
-  .panel:first-child .panel-head::after { content: "Swipe\00a0\00a0\2192"; }
-  .panel:last-child .panel-head::after { content: "\2190\00a0\00a0Swipe"; }
+  /* The open panel says how to move. */
+  .panel-head::after { content: "Scroll\00a0\00a0\2193"; margin-left: auto; font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
   .panel-head span.rule { width: 28px; }
   .panel-body { width: 100%; padding: 0 var(--gutter) 22px; }
   .panel-body h1 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
@@ -417,7 +416,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 }
 @media (max-width: 860px) and (max-height: 690px) {
   :root { --bar: 46px; }
-  .stage { min-height: 540px; }
+  .stage-track { min-height: 540px; }
   .panel-head { top: 12px; }
   .panel-body .lede { font-size: 0.9rem; }
 }

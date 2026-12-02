@@ -27,31 +27,66 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ---- Panels: one open at a time on a wide screen; the same accordion top to bottom on a phone ----
+  // ---- Panels: one open at a time on a wide screen; the same accordion top to bottom on a phone, opened by scrolling ----
   var panels = all('.panel');
   var dots = all('.pager .dot');
   var arrows = all('.pager-arrow');
   var wide = window.matchMedia('(min-width: 861px)');
   var current = 0;
 
-  function open(i, focus) {
-    if (i < 0 || i >= panels.length) return;
+  var track = $('stage-track');
+  // Show panel i as the open one.
+  function show(i) {
     current = i;
     panels.forEach(function (p, n) { p.classList.toggle('is-active', n === i); });
     dots.forEach(function (d, n) { if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     arrows.forEach(function (a) { var to = i + Number(a.getAttribute('data-step')); a.disabled = to < 0 || to >= panels.length; });
+  }
+  // On a phone the accordion is pinned while the page scrolls through the section;
+  // each panel owns an equal stretch of that scroll.
+  function stretch() {
+    if (!stage || !track || panels.length < 2) return 0;
+    return (stage.offsetHeight - track.offsetHeight) / (panels.length - 1);
+  }
+  function stageTop() { return stage.getBoundingClientRect().top + window.scrollY; }
+  function open(i, focus) {
+    if (i < 0 || i >= panels.length) return;
+    var step = wide.matches ? 0 : stretch();
+    if (step > 0) {
+      // Move the page to that panel's stretch; the scroll handler opens it.
+      var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.round(stageTop() + i * step), behavior: smooth ? 'smooth' : 'auto' });
+    } else {
+      show(i);
+    }
     if (focus) {
       var target = panels[i].querySelector('.panel-body a, .panel-body button');
       if (target) target.focus({ preventScroll: true });
     }
   }
+  var pending = false;
+  function followScroll() {
+    pending = false;
+    if (wide.matches) return;
+    var step = stretch();
+    if (step <= 0) return;
+    var i = Math.round((window.scrollY - stageTop()) / step);
+    i = Math.max(0, Math.min(panels.length - 1, i));
+    if (i !== current) show(i);
+  }
+  window.addEventListener('scroll', function () {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(followScroll);
+  }, { passive: true });
   panels.forEach(function (p, i) {
     var tab = p.querySelector('.panel-tab');
     if (tab) tab.addEventListener('click', function () { open(i, true); });
   });
   dots.forEach(function (d, i) { d.addEventListener('click', function () { open(i, false); }); });
   arrows.forEach(function (a) { a.addEventListener('click', function () { open(current + Number(a.getAttribute('data-step')), false); }); });
-  open(0, false);
+  if (panels.length) show(0);
+  followScroll();
 
   // Swipe left or right anywhere on the panels, on any screen size. Up and down still scrolls the page.
   if (stage) {
