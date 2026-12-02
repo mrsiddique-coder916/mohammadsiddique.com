@@ -4,7 +4,8 @@
 Each source file starts with an HTML comment holding a JSON block (title, description,
 date, photo, photo_alt, kicker, read, summary, faq) followed by the post body as HTML.
 Run from the repository root:  python3 _tools/build_blog.py
-It writes blog/<slug>.html, blog/index.html, sitemap.xml and the "Latest posts" list in llms.txt.
+It writes blog/<slug>.html, blog/index.html, blog/feed.xml, sitemap.xml and the post list in llms.txt.
+A post with "draft": true in its JSON block is skipped. With no published posts, no blog pages are written.
 """
 import datetime, glob, html, json, os, re
 
@@ -88,6 +89,8 @@ for path in sorted(glob.glob('_blog_src/*.html')):
     meta['slug'] = os.path.splitext(os.path.basename(path))[0]
     meta['url'] = f"{SITE}/blog/{meta['slug']}.html"
     meta['updated'] = meta.get('updated', meta['date'])
+    if meta.get('draft'):
+        continue
     posts.append(meta)
 posts.sort(key=lambda p: p['date'], reverse=True)
 
@@ -160,6 +163,8 @@ for p in posts:
     open(f"blog/{p['slug']}.html", 'w').write(out)
 
 # Blog index
+if posts:
+  os.makedirs('blog', exist_ok=True)
 cards = '\n'.join(f'''      <li><a href="{p['slug']}.html">
         <img src="../assets/photos/{p['photo']}" alt="{e(p['photo_alt'])}" width="700" height="394" loading="lazy">
         <span class="label">{e(p['kicker'])} &middot; {nice(p['date'])} &middot; {e(p['read'])}</span>
@@ -198,11 +203,12 @@ out += f'''
 </section>
 '''
 out += TAIL.format(footer=footer, ver=VER)
-open('blog/index.html', 'w').write(out)
+if posts:
+    open('blog/index.html', 'w').write(out)
 
 # RSS feed
 items = '\n'.join(f'''  <item><title>{e(p['title'])}</title><link>{p['url']}</link><guid>{p['url']}</guid><pubDate>{datetime.datetime.fromisoformat(p['date']).strftime('%a, %d %b %Y 08:00:00 -0800')}</pubDate><description>{e(p['description'])}</description></item>''' for p in posts)
-open('blog/feed.xml', 'w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
+feed = (f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
   <title>Mohammad Siddique: the 1% Club blog</title>
   <link>{SITE}/blog/</link>
@@ -211,6 +217,8 @@ open('blog/feed.xml', 'w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
 {items}
 </channel></rss>
 ''')
+if posts:
+    open('blog/feed.xml', 'w').write(feed)
 
 # Sitemap: seller-facing pages and the blog
 today = datetime.date.today().isoformat()
@@ -222,12 +230,13 @@ def mod(f):
     r = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', f or 'index.html'], capture_output=True, text=True).stdout.strip()
     return r or today
 rows = [f'  <url><loc>{SITE}/{f}</loc><lastmod>{mod(f)}</lastmod></url>' for f in pages]
-rows.append(f'  <url><loc>{SITE}/blog/</loc><lastmod>{posts[0]["updated"] if posts else today}</lastmod></url>')
+if posts:
+    rows.append(f'  <url><loc>{SITE}/blog/</loc><lastmod>{posts[0]["updated"]}</lastmod></url>')
 rows += [f'  <url><loc>{p["url"]}</loc><lastmod>{p["updated"]}</lastmod></url>' for p in posts]
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
 
 # llms.txt post list
-if os.path.exists('llms.txt'):
+if os.path.exists('llms.txt') and posts:
     s = open('llms.txt').read()
     block = '## Blog posts\n\n' + '\n'.join(f'- [{p["title"]}]({p["url"]}): {p["description"]}' for p in posts) + '\n'
     s = re.sub(r'## Blog posts\n.*?(?=\n## |\Z)', block, s, flags=re.S) if '## Blog posts' in s else s.rstrip() + '\n\n' + block
