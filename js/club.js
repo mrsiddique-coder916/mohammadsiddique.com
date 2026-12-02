@@ -27,59 +27,23 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ---- Panels: one open at a time on a wide screen; a swipeable row of cards on a phone ----
+  // ---- Panels: one open at a time on a wide screen; the same accordion top to bottom on a phone ----
   var panels = all('.panel');
   var dots = all('.pager .dot');
   var arrows = all('.pager-arrow');
   var wide = window.matchMedia('(min-width: 861px)');
   var current = 0;
 
-  var track = $('stage-track');
-  var segs = all('.stage-segs i');
-  var numOut = $('stage-num');
-  var labelOut = $('stage-label');
-
-  // Show panel i as the current one. Does not move anything.
-  function mark(i) {
+  function open(i, focus) {
+    if (i < 0 || i >= panels.length) return;
     current = i;
     panels.forEach(function (p, n) { p.classList.toggle('is-active', n === i); });
     dots.forEach(function (d, n) { if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     arrows.forEach(function (a) { var to = i + Number(a.getAttribute('data-step')); a.disabled = to < 0 || to >= panels.length; });
-    segs.forEach(function (sg, n) { sg.classList.toggle('is-on', n <= i); });
-    if (numOut) numOut.textContent = '0' + (i + 1);
-    var label = panels[i].querySelector('.panel-head .label');
-    if (labelOut && label) labelOut.textContent = label.textContent;
-    if (i > 0 && stage) stage.classList.add('has-moved');
-  }
-  function open(i, focus) {
-    if (i < 0 || i >= panels.length) return;
-    mark(i);
-    // On a phone the panels sit in a row, so bring the chosen one into view.
-    if (!wide.matches && track) {
-      var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
-    }
     if (focus) {
       var target = panels[i].querySelector('.panel-body a, .panel-body button');
       if (target) target.focus({ preventScroll: true });
     }
-  }
-  // A swipe on a phone scrolls the row itself; follow it.
-  if (track) {
-    var ticking = false;
-    track.addEventListener('scroll', function () {
-      if (wide.matches || ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        if (!track.clientWidth) return;
-        var i = Math.max(0, Math.min(panels.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
-        if (i !== current) mark(i);
-      });
-    }, { passive: true });
-    var onMode = function () { if (!wide.matches) track.scrollLeft = current * track.clientWidth; };
-    if (wide.addEventListener) wide.addEventListener('change', onMode); else if (wide.addListener) wide.addListener(onMode);
-    window.addEventListener('resize', function () { if (!wide.matches) track.scrollLeft = current * track.clientWidth; });
   }
   panels.forEach(function (p, i) {
     var tab = p.querySelector('.panel-tab');
@@ -87,13 +51,13 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   dots.forEach(function (d, i) { d.addEventListener('click', function () { open(i, false); }); });
   arrows.forEach(function (a) { a.addEventListener('click', function () { open(current + Number(a.getAttribute('data-step')), false); }); });
-  if (panels.length) mark(0);
+  open(0, false);
 
-  // Swipe left or right anywhere on the panels. Up and down still scrolls the page.
+  // Swipe left or right anywhere on the panels, on any screen size. Up and down still scrolls the page.
   if (stage) {
     var sx = 0, sy = 0, st = 0, tracking = false;
     stage.addEventListener('touchstart', function (e) {
-      if (!wide.matches || e.touches.length !== 1) { tracking = false; return; }
+      if (e.touches.length !== 1) { tracking = false; return; }
       tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
     }, { passive: true });
     stage.addEventListener('touchend', function (e) {
