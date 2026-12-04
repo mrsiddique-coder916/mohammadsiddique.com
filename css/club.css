@@ -66,9 +66,11 @@ h1 em, h2 em { font-style: italic; color: var(--gold); font-weight: 300; }
 .brand svg { width: 26px; height: 30px; flex: none; margin-top: -8px; }
 .brand i { color: var(--gold); font-style: normal; }
 .nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 40px); }
-.nav a { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.55); transition: color 0.2s ease; white-space: nowrap; }
+.nav a { font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.8); transition: color 0.2s ease; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="true"] { color: #fff; }
 .nav a.nav-gold { color: var(--gold); }
+@media (max-width: 1360px) and (min-width: 1101px) { .nav { gap: 22px; } .nav a { letter-spacing: 0.08em; } }
+@media (max-width: 1260px) and (min-width: 1101px) { .nav a.nav-low { display: none; } }
 .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
 .menu-btn span { display: block; width: 22px; height: 1px; background: #fff; margin: 6px 0; }
 
@@ -319,7 +321,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
     transform: translateY(-12px); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
   }
   .nav.open { transform: none; opacity: 1; pointer-events: auto; }
-  .nav a, .nav a.nav-opt { display: block; width: 100%; padding: 16px 0; font-size: 12px; border-bottom: 1px solid var(--line); }
+  .nav a, .nav a.nav-opt { display: block; width: 100%; padding: 16px 0; font-size: 15px; border-bottom: 1px solid var(--line); }
 
   /* The same accordion, turned on its side: closed panels are bars, the open one fills the rest of the screen.
      It is driven by scrolling: the section is taller than the screen, the accordion stays pinned while you
