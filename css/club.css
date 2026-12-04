@@ -421,6 +421,11 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .panel-body .lede { font-size: 0.9rem; }
 }
 
+/* Disclosure on an AI-generated image */
+.ai-note { font-size: 11px; line-height: 1.4; letter-spacing: 0.04em; color: rgba(255,255,255,0.86); }
+.split figure .ai-note { position: absolute; z-index: 1; top: 16px; left: 16px; padding: 6px 10px; border-radius: 6px; background: rgba(5,5,5,0.72); }
+.ai-note-inline { margin: 18px 0 0; color: rgba(255,255,255,0.7); }
+
 /* ---------- Blog ---------- */
 .post-wrap { max-width: 860px; }
 .post-head { padding: clamp(120px, 14vw, 170px) 0 clamp(28px, 4vw, 44px); }
