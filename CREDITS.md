@@ -12,3 +12,20 @@ From Pixabay (Pixabay Content License):
 
 The property photos (home-with-porch, modern-home, modern-home-pool and the others in this folder) are also from Pixabay under the Pixabay Content License, as confirmed by Mohammad Siddique on December 2, 2026. Their individual Pixabay pages are not recorded here.
 The portraits of Mohammad Siddique are his own.
+
+## Blog photos (added December 4, 2026)
+
+From Unsplash, free under the Unsplash License (https://unsplash.com/license). Cropped to 1400 by 788. None is marked as AI-generated on its page.
+
+| File | Shows | Photographer | Source | License |
+|---|---|---|---|---|
+| assets/photos/blog/laptop-desk.webp | A laptop and phone on a desk with plants | Arnel Hasanovic | https://unsplash.com/photos/vyaUDl2XgkQ | Unsplash License |
+| assets/photos/blog/two-story-street.webp | A two-story house on a quiet street in autumn | Sean Boyd | https://unsplash.com/photos/sgsxKds5BPI | Unsplash License |
+| assets/photos/blog/neighborhood-aerial.webp | An aerial view of a neighborhood of houses among trees | Zac Gudakov | https://unsplash.com/photos/Ia4vLxgS1LQ | Unsplash License |
+| assets/photos/blog/brick-house-garden.webp | An older brick house with a garden and an iron fence | Brett Wharton | https://unsplash.com/photos/bdBMiUQzOx8 | Unsplash License |
+| assets/photos/blog/tools-workbench.webp | A drill, hammer, paint brush and screws on a wooden workbench | benjamin lehman | https://unsplash.com/photos/EJU7A__krX0 | Unsplash License |
+| assets/photos/blog/rooftops-palms.webp | Rows of house rooftops with palm trees, seen from above | Breno Assis | https://unsplash.com/photos/r3WAWU5Fi5Q | Unsplash License |
+| assets/photos/blog/dollar-bills.webp | A close-up of U.S. dollar bills | Madison Kaminski | https://unsplash.com/photos/5fd2jdyGo-8 | Unsplash License |
+| assets/photos/blog/single-story-brick.webp | A single-story brick house with a wide front lawn | Roger Starnes Sr | https://unsplash.com/photos/RUy7Q-8K6ag | Unsplash License |
+| assets/photos/blog/pool-loungers.webp | Two lounge chairs beside a pool under trees | Adheesha Paranagama | https://unsplash.com/photos/kOYh8C_xLUQ | Unsplash License |
+| assets/photos/blog/calculator-keys-houses.webp | A calculator, a house key and small model houses on a table | Jakub Zerdzicki | https://unsplash.com/photos/R2mMFDpe1eM | Unsplash License |
