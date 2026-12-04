@@ -55,7 +55,7 @@ HEAD = '''<!DOCTYPE html>
     <a href="../index.html#savings">Savings</a>
     <a href="../index.html#included">Member benefits</a>
     <a href="index.html" class="nav-opt">Blog</a>
-    <a href="../index.html#about" class="nav-opt">About</a>
+    <a href="../about.html" class="nav-opt">About</a>
     <a href="https://joystapp.com/client/login">Client sign-in</a>
     <a href="../index.html#join" class="nav-gold">Join the 1% Club</a>
   </nav>
@@ -92,7 +92,7 @@ for path in sorted(glob.glob('_blog_src/*.html')):
     if meta.get('draft'):
         continue
     posts.append(meta)
-posts.sort(key=lambda p: p['date'], reverse=True)
+posts.sort(key=lambda p: (p['date'], p.get('order', 0)), reverse=True)
 
 for p in posts:
     image = f"{SITE}/assets/photos/{p['photo']}"
