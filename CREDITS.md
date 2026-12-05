@@ -34,3 +34,4 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/kitchen-table-budget.webp | A kitchen in a California home | Oak + Motion | https://unsplash.com/photos/H6zPBG-o33g | Unsplash License |
 | assets/photos/blog/home-living-room.webp | A living room with a fireplace, Accord, New York | Clay Banks | https://unsplash.com/photos/IE0m2PUI4Fg | Unsplash License |
 | assets/photos/blog/closing-paperwork.webp | Signing a purchase contract (crop of signing-purchase-contract.webp) | geralt (Pixabay) | see above | Pixabay Content License |
+| assets/photos/blog/exchange-buildings.webp | Residential towers, downtown Miami, Florida | Leif Christoph Gottwald | https://unsplash.com/photos/SQUh7LDWjiQ | Unsplash License |
