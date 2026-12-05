@@ -165,34 +165,140 @@ for p in posts:
 # Blog index
 if posts:
   os.makedirs('blog', exist_ok=True)
-cards = '\n'.join(f'''      <li><a href="{p['slug']}.html">
-        <img src="../assets/photos/{p['photo']}" alt="{e(p['photo_alt'])}" width="700" height="394" loading="lazy">
-        <span class="label">{e(p['kicker'])} &middot; {nice(p['date'])} &middot; {e(p['read'])}</span>
-        <h2>{e(p['title'])}</h2>
-        <p>{e(p['summary'])}</p>
-        <span class="more">Read the post <span aria-hidden="true">&rarr;</span></span>
-      </a></li>''' for p in posts)
-ld = {"@context": "https://schema.org", "@type": "Blog", "name": "The 1% Club blog", "url": SITE + "/blog/", "author": AUTHOR,
-      "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": p['url'], "datePublished": p['date']} for p in posts]}
-out = HEAD.format(title='Blog | Selling a Home in Sacramento | Mohammad Siddique',
-                  desc='Plain answers about selling a home in the Sacramento area from Mohammad Siddique, founder of the 1% Club: pricing, repairs, commissions, offers and escrow.',
-                  url=SITE + '/blog/', ogtype='website', image=SITE + '/assets/photos/home-with-porch.webp',
+
+def topic_slug(k): return re.sub(r'[^a-z0-9]+', '-', k.lower()).strip('-')
+
+featured = next((p for p in posts if p.get('featured')), posts[0] if posts else None)
+rest = [p for p in posts if p is not featured]
+
+# Topics, most posts first, then by name
+counts = {}
+for p in posts:
+    counts[p['kicker']] = counts.get(p['kicker'], 0) + 1
+topics = sorted(counts, key=lambda k: (-counts[k], k))
+chips = '\n'.join(f'        <button type="button" class="chip" data-topic="{topic_slug(k)}" aria-pressed="false">{e(k)} <span>{counts[k]}</span></button>' for k in topics)
+
+def card(p, cls=''):
+    return f'''      <li class="bcard{cls}" data-topic="{topic_slug(p['kicker'])}" data-text="{e((p['title'] + ' ' + p['summary'] + ' ' + p['description']).lower())}"{' hidden' if cls else ''}>
+        <a href="{p['slug']}.html">
+          <span class="bcard-img"><img src="../assets/photos/{p['photo']}" alt="{e(p['photo_alt'])}" width="700" height="394" loading="lazy"></span>
+          <span class="bcard-body">
+            <span class="btag">{e(p['kicker'])}</span>
+            <h3>{e(p['title'])}</h3>
+            <p>{e(p['summary'])}</p>
+            <span class="bcard-meta"><time datetime="{p['date']}">{nice(p['date'])}</time> &middot; {e(p['read'])}</span>
+          </span>
+        </a>
+      </li>'''
+
+cards = '\n'.join(card(p) for p in rest)
+
+feat = ''
+if featured:
+    f = featured
+    feat = f'''
+<section class="blog-feature">
+  <div class="wrap">
+    <a class="feature" href="{f['slug']}.html">
+      <span class="feature-img"><img src="../assets/photos/{f['photo']}" alt="{e(f['photo_alt'])}" width="1400" height="788" fetchpriority="high"></span>
+      <span class="feature-body">
+        <span class="label">Start here</span>
+        <span class="btag">{e(f['kicker'])}</span>
+        <h2>{e(f['title'])}</h2>
+        <p>{e(f['description'])}</p>
+        <span class="bcard-meta"><time datetime="{f['date']}">{nice(f['date'])}</time> &middot; {e(f['read'])}</span>
+        <span class="more">Read the guide <span aria-hidden="true">&rarr;</span></span>
+      </span>
+    </a>
+  </div>
+</section>
+'''
+
+# Quick answers: the first question from each post, answered in one or two sentences
+def short(a):
+    s = re.split(r'(?<=[.!?])\s+', a)
+    return ' '.join(s[:2])
+qa = [(p, p['faq'][0]) for p in posts if p.get('faq')][:8]
+qa_html = '\n'.join(f'''      <div class="qa">
+        <h3>{e(q)}</h3>
+        <p>{e(short(a))}</p>
+        <a href="{p['slug']}.html">{e(p['title'])} <span aria-hidden="true">&rarr;</span></a>
+      </div>''' for p, (q, a) in qa)
+
+latest = max(p.get('updated', p['date']) for p in posts) if posts else ''
+n = len(posts)
+
+ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/blog/#blog", "name": "The 1% Club blog",
+       "description": "Guides for California homeowners on selling, buying, property tax, home sale taxes, 1031 exchanges and financing, with sources.",
+       "url": SITE + "/blog/", "inLanguage": "en-US", "author": AUTHOR, "publisher": AUTHOR,
+       "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": p['url'], "datePublished": p['date'],
+                     "dateModified": p['updated'], "image": f"{SITE}/assets/photos/{p['photo']}", "author": {"@id": SITE + "/#agent"}} for p in posts]},
+      {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+          {"@type": "ListItem", "position": i + 1, "url": p['url'], "name": p['title']} for i, p in enumerate(posts)]},
+      {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"}]}]
+out = HEAD.format(title='Real Estate Blog: Selling, Buying and Taxes in California | Mohammad Siddique',
+                  desc=f'{n} sourced guides for California homeowners from licensed agent Mohammad Siddique: commissions, selling, buying, Proposition 19, home sale taxes, 1031 exchanges and rate buydowns.',
+                  url=SITE + '/blog/', ogtype='website', image=SITE + '/assets/photos/' + (featured['photo'] if featured else 'home-with-porch.webp'),
                   ld='<script type="application/ld+json">' + json.dumps(ld) + '</script>', site=SITE, ver=VER)
 out += f'''
-<section class="benefit-hero">
+<section class="blog-hero">
+  <div class="wrap blog-hero-grid">
+    <div>
+      <p class="crumb"><a href="../index.html">The 1% Club</a> / Blog</p>
+      <h1>Selling, buying and taxes, <em>explained plainly.</em></h1>
+      <p class="lede">Guides for California homeowners from Mohammad Siddique, a licensed agent since 2003 who has owned and repaired property for more than 35 years. Every figure comes from a named source.</p>
+      <form class="blog-search" role="search" action="#posts" hidden>
+        <label for="q" class="sr">Search the guides</label>
+        <input id="q" type="search" placeholder="Search: Proposition 19, 1031, buydown, capital gains" autocomplete="off">
+      </form>
+    </div>
+    <dl class="blog-stats">
+      <div><dt>{n}</dt><dd>Guides</dd></div>
+      <div><dt>{len(topics)}</dt><dd>Topics</dd></div>
+      <div><dt>{datetime.date.fromisoformat(latest).strftime('%b %-d')}</dt><dd>Last updated</dd></div>
+    </dl>
+  </div>
+</section>
+{feat}
+<section class="blog-list" id="posts" aria-labelledby="posts-h">
   <div class="wrap">
-    <p class="crumb"><a href="../index.html">The 1% Club</a> / Blog</p>
-    <div class="kicker"><b>Blog</b><i></i><span class="label">From an owner who became an agent</span></div>
-    <h1>Selling a home, <em>explained plainly.</em></h1>
-    <p class="lede">What I have learned from more than 35 years of owning property and more than 20 as a licensed agent, written for owners deciding when and how to sell.</p>
+    <div class="blog-list-head">
+      <h2 id="posts-h">All guides</h2>
+      <div class="chips" role="group" aria-label="Filter by topic" hidden>
+        <button type="button" class="chip" data-topic="all" aria-pressed="true">All <span>{n}</span></button>
+{chips}
+      </div>
+    </div>
+    <ul class="bcards">
+{card(featured, ' is-featured') if featured else ''}
+{cards}
+    </ul>
+    <p class="blog-empty" hidden>No guide matches that yet. <a href="../contact.html">Ask me the question</a> and I will answer it.</p>
   </div>
 </section>
 
-<section class="section">
+<section class="blog-qa" aria-labelledby="qa-h">
   <div class="wrap">
-    <ul class="post-cards">
-{cards}
-    </ul>
+    <div class="kicker"><b>Q</b><i></i><span class="label">Quick answers</span></div>
+    <h2 id="qa-h">Questions owners ask most</h2>
+    <div class="qa-grid">
+{qa_html}
+    </div>
+  </div>
+</section>
+
+<section class="blog-trust">
+  <div class="wrap">
+    <div class="trust">
+      <img src="../assets/photos/mohammad-siddique.webp" alt="Mohammad Siddique" width="96" height="96" loading="lazy">
+      <div>
+        <span class="label">Who writes these</span>
+        <p><strong>Mohammad Siddique</strong>, CalDRE #01372236, licensed since 2003 under FX Realty in Elk Grove. Each guide names its sources at the end: the IRS, the State Board of Equalization, the Franchise Tax Board, Fannie Mae, Freddie Mac, NAR and California law. Tax topics are general information, not tax advice; confirm with your CPA.</p>
+        <a href="../about.html" class="more">More about Mohammad <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
     <div class="benefit-cta">
       <h2>Join the 1% Club. <em>Keep the rest.</em></h2>
       <p>Full service for one fee, 1% of the sale price, paid at closing. Free to join.</p>
@@ -201,6 +307,7 @@ out += f'''
     <p class="fineprint">{DISCLOSE}</p>
   </div>
 </section>
+<script src="../js/blog.js?v={VER}" defer></script>
 '''
 out += TAIL.format(footer=footer, ver=VER)
 if posts:
