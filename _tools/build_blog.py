@@ -316,19 +316,25 @@ out += f'''
   </div>
 </nav>
 
-<section class="b-section" id="latest" aria-labelledby="latest-h">
+<section class="b-section b-first" id="latest" aria-labelledby="latest-h">
   <div class="b-wrap">
-    <div class="b-section-head"><h1 id="latest-h">Full service for 1%. Keep the difference.</h1><p>{n} guides &middot; every figure sourced</p></div>
+    <div class="b-calc b-calc-top" id="calculator">
+      <div class="b-calc-in">
+        <h1 id="latest-h">Full service for 1%. <span>Keep the difference.</span></h1>
+        <label for="price">Your home's sale price</label>
+        <div class="b-calc-field"><span aria-hidden="true">$</span><input id="price" inputmode="numeric" autocomplete="off" value="750,000" aria-describedby="calc-note"></div>
+      </div>
+      <dl class="b-calc-out" aria-live="polite">
+        <div><dt>1% Club fee</dt><dd data-out="one">$7,500</dd></div>
+        <div><dt>5% commission</dt><dd data-out="five">$37,500</dd></div>
+        <div class="b-keep"><dt>You keep</dt><dd data-out="keep">$30,000</dd></div>
+      </dl>
+      <p id="calc-note">Full service either way: pricing, marketing, showings, negotiation and escrow, paid at closing. The 5% is an example; commissions are not set by law and are fully negotiable.</p>
+    </div>
     <ul class="b-grid">
 {all_grid}
     </ul>
     <p class="b-empty" hidden>No guide matches that yet. <a href="../contact.html">Ask me the question</a> and I will answer it.</p>
-  </div>
-</section>
-
-<section class="b-section" aria-label="1% or 5% calculator">
-  <div class="b-wrap">
-{calc}
   </div>
 </section>
 
