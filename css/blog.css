@@ -182,3 +182,28 @@ body.blog .faq details p { color: #333336; font-size: 16px; }
   body.blog .post-body { font-size: 17px; }
   body.blog .post-body .post-lede { font-size: 19px; }
 }
+
+/* ---------- 1% vs 5% calculator ---------- */
+.b-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: center; margin: 0 0 36px; padding: 36px; border-radius: var(--b-radius); background: #0b0b0b; color: #fff; }
+body.blog .b-calc h2 { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.12; margin-bottom: 18px; }
+.b-calc label { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+.b-calc-field { display: flex; align-items: center; gap: 6px; padding: 10px 18px; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; background: rgba(255,255,255,0.06); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; }
+.b-calc > * { min-width: 0; }
+.b-calc-field input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; color: #fff; font: inherit; font-variant-numeric: tabular-nums; }
+.b-calc-field input:focus { outline: none; }
+.b-calc-field:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,164,92,0.25); }
+body.blog .b-calc p { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.55); }
+.b-calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.b-calc-out div { padding: 20px 18px; border-radius: 18px; background: rgba(255,255,255,0.06); }
+.b-calc-out dt { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.b-calc-out dd { margin: 8px 0 0; font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; }
+.b-calc-out .b-keep { background: var(--gold); }
+.b-calc-out .b-keep dt { color: rgba(0,0,0,0.65); }
+.b-calc-out .b-keep dd { color: #0b0b0b; }
+.b-link-light { display: inline-block; margin-left: 18px; color: var(--gold); font-size: 15px; }
+@media (max-width: 1068px) { .b-calc { grid-template-columns: 1fr; } }
+@media (max-width: 734px) {
+  .b-calc { padding: 26px 22px; }
+  .b-calc-out { grid-template-columns: 1fr; }
+  .b-link-light { display: block; margin: 16px 0 0; }
+}
