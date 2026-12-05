@@ -238,8 +238,8 @@ ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/blog/#
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
           {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"}]}]
-out = HEAD.format(title='Real Estate Blog: Selling, Buying and Taxes in California | Mohammad Siddique',
-                  desc=f'{n} sourced guides for California homeowners from licensed agent Mohammad Siddique: commissions, selling, buying, Proposition 19, home sale taxes, 1031 exchanges and rate buydowns.',
+out = HEAD.format(title='Blog: Selling, Taxes, Medicare and Everyday Savings in California | Mohammad Siddique',
+                  desc=f'{n} sourced guides for long-time California homeowners from licensed agent Mohammad Siddique: selling and buying, Proposition 19, home sale taxes, Medicare drug costs, utility discounts, scams and everyday savings.',
                   url=SITE + '/blog/', ogtype='website', image=SITE + '/assets/photos/' + (featured['photo'] if featured else 'home-with-porch.webp'),
                   ld='<script type="application/ld+json">' + json.dumps(ld) + '</script>', site=SITE, ver=VER)
 out += f'''
@@ -247,11 +247,11 @@ out += f'''
   <div class="wrap blog-hero-grid">
     <div>
       <p class="crumb"><a href="../index.html">The 1% Club</a> / Blog</p>
-      <h1>Selling, buying and taxes, <em>explained plainly.</em></h1>
-      <p class="lede">Guides for California homeowners from Mohammad Siddique, a licensed agent since 2003 who has owned and repaired property for more than 35 years. Every figure comes from a named source.</p>
+      <h1>Keep more of your money, <em>explained plainly.</em></h1>
+      <p class="lede">Guides for long-time California homeowners on selling and buying, taxes, health costs and everyday savings, from Mohammad Siddique, a licensed agent since 2003 who has owned and repaired property for more than 35 years. Every figure comes from a named source.</p>
       <form class="blog-search" role="search" action="#posts" hidden>
         <label for="q" class="sr">Search the guides</label>
-        <input id="q" type="search" placeholder="Search: Proposition 19, 1031, buydown, capital gains" autocomplete="off">
+        <input id="q" type="search" placeholder="Search: Medicare, Proposition 19, utility discount, capital gains" autocomplete="off">
       </form>
     </div>
     <dl class="blog-stats">
@@ -282,7 +282,7 @@ out += f'''
 <section class="blog-qa" aria-labelledby="qa-h">
   <div class="wrap">
     <div class="kicker"><b>Q</b><i></i><span class="label">Quick answers</span></div>
-    <h2 id="qa-h">Questions owners ask most</h2>
+    <h2 id="qa-h">Questions people ask most</h2>
     <div class="qa-grid">
 {qa_html}
     </div>
