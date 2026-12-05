@@ -1,4 +1,4 @@
-/* Blog page: 1% vs 5% calculator, topic filter and search.
+/* Blog page: 1% vs 5% calculator and search.
    Without JavaScript the calculator shows the $750,000 example and every guide stays listed. */
 (function () {
   // ---------- Calculator ----------
@@ -26,19 +26,17 @@
     calc();
   }
 
-  // ---------- Filter and search ----------
+  // ---------- Search (index page only) ----------
   var moreGrid = document.querySelector('.b-grid:not([data-pillars])');
-  var filterBar = document.querySelector('.b-filter');
-  if (!moreGrid || !filterBar) return;
-  var allTiles = Array.prototype.slice.call(document.querySelectorAll('.b-grid .b-tile'));
   var form = document.querySelector('.b-search');
+  if (!moreGrid || !form) return;
+  var allTiles = Array.prototype.slice.call(document.querySelectorAll('.b-grid .b-tile'));
   var input = document.getElementById('q');
   var empty = document.querySelector('.b-empty');
   var hero = document.querySelector('.b-hero');
   var calcBox = document.querySelector('.b-calc');
   var pillarGrid = document.querySelector('.b-grid[data-pillars]');
   var topic = 'all';
-  filterBar.hidden = false;
   if (form) form.hidden = false;
   allTiles.forEach(function (t) { if (t.hidden) t.setAttribute('data-featured', ''); });
 
@@ -65,13 +63,6 @@
     if (empty) empty.hidden = shown !== 0;
   }
 
-  filterBar.addEventListener('click', function (ev) {
-    var b = ev.target.closest('button');
-    if (!b) return;
-    topic = b.getAttribute('data-topic');
-    filterBar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    apply();
-  });
   if (input) input.addEventListener('input', apply);
   if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); apply(); });
   apply();
