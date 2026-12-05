@@ -41,3 +41,9 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/sacramento-blue-home.webp | A blue two-story home with solar panels, Sacramento, California | Michael Kahn | https://unsplash.com/photos/xb88ojtIz6Q | Unsplash License |
 | assets/photos/blog/modern-home-pool.webp | A modern home with a pool (crop of modern-home-pool.webp) | Pixabay | see above | Pixabay Content License |
 | assets/photos/blog/white-two-story.webp | A white two-story house (location not stated) | Roger Starnes Sr | https://unsplash.com/photos/y_JNknYLtfs | Unsplash License |
+| assets/photos/blog/inspection-home.webp | A single-story home with a stone front, Austin, Texas area | Genuine Texas Exteriors | https://unsplash.com/photos/-GtEUqg1-rE | Unsplash License |
+| assets/photos/blog/older-wood-home.webp | A stucco home with red wood trim (location not stated) | Naturalist Boat | https://unsplash.com/photos/jsEvTV-n7TA | Unsplash License |
+| assets/photos/blog/roofs-row.webp | Shingled roofs on a row of homes, Champaign, Illinois | Will Haddock | https://unsplash.com/photos/rmIPODeK8WM | Unsplash License |
+| assets/photos/blog/chimney-home.webp | A home with dormers and a brick chimney (location not stated) | Koy Gregerson | https://unsplash.com/photos/eHSXVPHjNnE | Unsplash License |
+| assets/photos/blog/white-kitchen.webp | A white kitchen with a gray island (location not stated) | Lotus Design N Print | https://unsplash.com/photos/I_QC1JICzA0 | Unsplash License |
+| assets/photos/blog/blue-deck-home.webp | A blue two-story home with a new deck and pergola, Austin, Texas | Genuine Texas Exteriors | https://unsplash.com/photos/wgYa2XEfnH8 | Unsplash License |
