@@ -41,8 +41,9 @@ HEAD = '''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,200..600;1,14..32,200..400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/club.css?v={ver}">
+<link rel="stylesheet" href="../css/blog.css?v={ver}">
 </head>
-<body class="benefit-page">
+<body class="benefit-page blog">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top is-solid" id="top">
@@ -94,6 +95,23 @@ for path in sorted(glob.glob('_blog_src/*.html')):
     posts.append(meta)
 posts.sort(key=lambda p: (p['date'], p.get('order', 0)), reverse=True)
 
+
+CLOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
+
+def topic_slug(k): return re.sub(r'[^a-z0-9]+', '-', k.lower()).strip('-')
+
+def tile(p, cls='', hidden=False):
+    return f'''      <li class="b-tile{cls}" data-topic="{topic_slug(p['kicker'])}" data-text="{e((p['title'] + ' ' + p['summary'] + ' ' + p['description'] + ' ' + p['kicker']).lower())}"{' hidden' if hidden else ''}>
+        <a href="{p['slug']}.html">
+          <span class="b-tile-img"><img src="../assets/photos/{p['photo']}" alt="{e(p['photo_alt'])}" width="700" height="394" loading="lazy"></span>
+          <span class="b-tile-body">
+            <span class="b-cat">{e(p['kicker'])}</span>
+            <h3>{e(p['title'])}</h3>
+            <span class="b-date">{CLOCK}<time datetime="{p['date']}">{nice(p['date'])}</time></span>
+          </span>
+        </a>
+      </li>'''
+
 for p in posts:
     image = f"{SITE}/assets/photos/{p['photo']}"
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['description'],
@@ -122,40 +140,65 @@ for p in posts:
             f'      <li><a href="{o["slug"]}.html"><span class="label">{e(o["kicker"])} &middot; {nice(o["date"])}</span><h3>{e(o["title"])}</h3></a></li>' for o in others) + '\n    </ul>'
     out = HEAD.format(title=e(p['title'] + ' | Mohammad Siddique'), desc=e(p['description']), url=p['url'], ogtype='article',
                       image=image, ld='<script type="application/ld+json">' + json.dumps(ld) + '</script>', site=SITE, ver=VER)
+    others = [o for o in posts if o is not p][:3]
+    related = '\n'.join(tile(o) for o in others)
+    faqblk = ''
+    if p.get('faq'):
+        items = '\n'.join(f'      <details>\n        <summary>{e(q)}</summary>\n        <p>{e(a)}</p>\n      </details>' for q, a in p['faq'])
+        faqblk = f'''
+  <section class="b-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Quick answers</h2>
+    <div class="faq">
+{items}
+    </div>
+  </section>'''
     out += f'''
-<article class="post">
-  <header class="post-head">
-    <div class="wrap post-wrap">
-      <p class="crumb"><a href="../index.html">The 1% Club</a> / <a href="index.html">Blog</a></p>
-      <div class="kicker"><b>{e(p['kicker'])}</b><i></i><span class="label">{e(p['read'])}</span></div>
-      <h1>{e(p['title'])}</h1>
-      <p class="post-by">By <a href="../about.html">Mohammad Siddique</a>, CalDRE #01372236 &middot; <time datetime="{p['date']}">{nice(p['date'])}</time></p>
-    </div>
-  </header>
-  <div class="wrap post-wrap">
-    <figure class="post-photo"><img src="../assets/photos/{p['photo']}" alt="{e(p['photo_alt'])}" width="1400" height="788"></figure>
-    <div class="post-body">
-{p['body']}
-    </div>
-    <aside class="post-author">
-      <img src="../assets/photos/mohammad-siddique.webp" alt="Mohammad Siddique" width="96" height="96" loading="lazy">
-      <div>
-        <span class="label">About the author</span>
-        <p><strong>Mohammad Siddique</strong> is a California real estate agent, CalDRE #01372236, licensed since 2003 and held under FX Realty in Elk Grove. He has owned and remodeled property for more than 35 years and is the founder of the 1% Club. <a class="text-link" href="../about.html">More about Mohammad</a></p>
-      </div>
-    </aside>
+<nav class="b-localnav" aria-label="Blog">
+  <div class="b-wrap">
+    <a class="b-title" href="index.html">Blog</a>
+    <div class="b-topics"></div>
+    <a class="b-link" href="index.html">All guides</a>
   </div>
-</article>
-{faq}
-<section class="section">
-  <div class="wrap post-wrap">
-    {more}
-    <div class="benefit-cta">
-      <h2>Join the 1% Club. <em>Keep the rest.</em></h2>
-      <p>Full service for one fee, 1% of the sale price, paid at closing. Free to join.</p>
-      <a href="../index.html#join" class="btn btn-gold">Get your member rate in writing</a>
+</nav>
+<article class="b-article">
+  <header class="b-article-head">
+    <p class="b-crumb"><a href="../index.html">The 1% Club</a> &rsaquo; <a href="index.html">Blog</a></p>
+    <span class="b-cat">{e(p['kicker'])}</span>
+    <div class="b-meta"><time datetime="{p['date']}">{nice(p['date'])}</time><span>{e(p['read'])}</span></div>
+    <h1>{e(p['title'])}</h1>
+    <p class="b-sub">{e(p['summary'])}</p>
+    <p class="b-by">By <a href="../about.html">Mohammad Siddique</a>, CalDRE #01372236</p>
+  </header>
+  <figure class="b-article-photo"><img src="../assets/photos/{p['photo']}" alt="{e(p['photo_alt'])}" width="1400" height="788"></figure>
+  <div class="post-body">
+{p['body']}
+  </div>
+  <div class="b-author">
+    <div class="b-author-box">
+      <img src="../assets/photos/mohammad-siddique.webp" alt="Mohammad Siddique" width="96" height="96" loading="lazy">
+      <p><strong>Mohammad Siddique</strong> is a California real estate agent, CalDRE #01372236, licensed since 2003 and held under FX Realty in Elk Grove. He has owned and remodeled property for more than 35 years and is the founder of the 1% Club. <a class="b-link" href="../about.html">More about Mohammad</a></p>
     </div>
-    <p class="fineprint">{DISCLOSE}</p>
+  </div>
+{faqblk}
+</article>
+<section class="b-section" aria-labelledby="more-h">
+  <div class="b-wrap">
+    <div class="b-section-head"><h2 id="more-h">More from the blog</h2><a class="b-link" href="index.html">View all guides</a></div>
+    <ul class="b-grid">
+{related}
+    </ul>
+  </div>
+</section>
+<section class="b-section">
+  <div class="b-wrap">
+    <div class="b-about" style="grid-template-columns: 1fr;">
+      <div class="b-card b-card-dark">
+        <h2>Join the 1% Club. <em>Keep the rest.</em></h2>
+        <p>Full service for one fee, 1% of the sale price, paid at closing. Free to join.</p>
+        <a href="../index.html#join" class="btn btn-gold">Get your member rate in writing</a>
+      </div>
+    </div>
+    <p class="b-fine">{DISCLOSE}</p>
   </div>
 </section>
 '''
@@ -166,70 +209,49 @@ for p in posts:
 if posts:
   os.makedirs('blog', exist_ok=True)
 
-def topic_slug(k): return re.sub(r'[^a-z0-9]+', '-', k.lower()).strip('-')
-
 featured = next((p for p in posts if p.get('featured')), posts[0] if posts else None)
 rest = [p for p in posts if p is not featured]
-
-# Topics, most posts first, then by name
 counts = {}
 for p in posts:
     counts[p['kicker']] = counts.get(p['kicker'], 0) + 1
 topics = sorted(counts, key=lambda k: (-counts[k], k))
-chips = '\n'.join(f'        <button type="button" class="chip" data-topic="{topic_slug(k)}" aria-pressed="false">{e(k)} <span>{counts[k]}</span></button>' for k in topics)
+topic_btns = '\n'.join(f'      <button type="button" data-topic="{topic_slug(k)}" aria-pressed="false">{e(k)}</button>' for k in topics)
 
-def card(p, cls=''):
-    return f'''      <li class="bcard{cls}" data-topic="{topic_slug(p['kicker'])}" data-text="{e((p['title'] + ' ' + p['summary'] + ' ' + p['description']).lower())}"{' hidden' if cls else ''}>
-        <a href="{p['slug']}.html">
-          <span class="bcard-img"><img src="../assets/photos/{p['photo']}" alt="{e(p['photo_alt'])}" width="700" height="394" loading="lazy"></span>
-          <span class="bcard-body">
-            <span class="btag">{e(p['kicker'])}</span>
-            <h3>{e(p['title'])}</h3>
-            <p>{e(p['summary'])}</p>
-            <span class="bcard-meta"><time datetime="{p['date']}">{nice(p['date'])}</time> &middot; {e(p['read'])}</span>
-          </span>
-        </a>
-      </li>'''
+# Rows alternate two wide tiles, then three
+tiles = []
+i = 0; row = 0
+while i < len(rest):
+    size = 2 if row % 2 == 0 else 3
+    for p in rest[i:i + size]:
+        tiles.append(tile(p, ' w3' if size == 2 else ''))
+    i += size; row += 1
+grid = '\n'.join(tiles)
 
-cards = '\n'.join(card(p) for p in rest)
-
-feat = ''
+hero = ''
 if featured:
     f = featured
-    feat = f'''
-<section class="blog-feature">
-  <div class="wrap">
-    <a class="feature" href="{f['slug']}.html">
-      <span class="feature-img"><img src="../assets/photos/{f['photo']}" alt="{e(f['photo_alt'])}" width="1400" height="788" fetchpriority="high"></span>
-      <span class="feature-body">
-        <span class="label">Start here</span>
-        <span class="btag">{e(f['kicker'])}</span>
+    hero = f'''    <a class="b-hero" href="{f['slug']}.html">
+      <span class="b-hero-img"><img src="../assets/photos/{f['photo']}" alt="{e(f['photo_alt'])}" width="1400" height="788" fetchpriority="high"></span>
+      <span class="b-hero-body">
+        <span class="b-cat">Start here &middot; {e(f['kicker'])}</span>
         <h2>{e(f['title'])}</h2>
-        <p>{e(f['description'])}</p>
-        <span class="bcard-meta"><time datetime="{f['date']}">{nice(f['date'])}</time> &middot; {e(f['read'])}</span>
-        <span class="more">Read the guide <span aria-hidden="true">&rarr;</span></span>
+        <p>{e(f['summary'])}</p>
+        <span class="b-date">{CLOCK}<time datetime="{f['date']}">{nice(f['date'])}</time></span>
       </span>
-    </a>
-  </div>
-</section>
-'''
+    </a>'''
 
-# Quick answers: the first question from each post, answered in one or two sentences
 def short(a):
-    s = re.split(r'(?<=[.!?])\s+', a)
-    return ' '.join(s[:2])
+    return ' '.join(re.split(r'(?<=[.!?])\s+', a)[:2])
 qa = [(p, p['faq'][0]) for p in posts if p.get('faq')][:8]
-qa_html = '\n'.join(f'''      <div class="qa">
+qa_html = '\n'.join(f'''      <div class="b-qa-item">
         <h3>{e(q)}</h3>
         <p>{e(short(a))}</p>
-        <a href="{p['slug']}.html">{e(p['title'])} <span aria-hidden="true">&rarr;</span></a>
+        <a href="{p['slug']}.html">Read the guide &rsaquo;</a>
       </div>''' for p, (q, a) in qa)
 
-latest = max(p.get('updated', p['date']) for p in posts) if posts else ''
 n = len(posts)
-
 ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/blog/#blog", "name": "The 1% Club blog",
-       "description": "Guides for California homeowners on selling, buying, property tax, home sale taxes, 1031 exchanges and financing, with sources.",
+       "description": "Guides for long-time California homeowners on selling and buying, taxes, Medicare and everyday savings, with sources.",
        "url": SITE + "/blog/", "inLanguage": "en-US", "author": AUTHOR, "publisher": AUTHOR,
        "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": p['url'], "datePublished": p['date'],
                      "dateModified": p['updated'], "image": f"{SITE}/assets/photos/{p['photo']}", "author": {"@id": SITE + "/#agent"}} for p in posts]},
@@ -239,72 +261,63 @@ ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/blog/#
           {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
           {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"}]}]
 out = HEAD.format(title='Blog: Selling, Taxes, Medicare and Everyday Savings in California | Mohammad Siddique',
-                  desc=f'{n} sourced guides for long-time California homeowners from licensed agent Mohammad Siddique: selling and buying, Proposition 19, home sale taxes, Medicare drug costs, utility discounts, scams and everyday savings.',
+                  desc=f'{n} sourced guides for long-time California homeowners from licensed agent Mohammad Siddique: selling and buying, Proposition 19, home sale taxes, 1031 exchanges, Medicare drug costs, utility discounts, scams and everyday savings.',
                   url=SITE + '/blog/', ogtype='website', image=SITE + '/assets/photos/' + (featured['photo'] if featured else 'home-with-porch.webp'),
                   ld='<script type="application/ld+json">' + json.dumps(ld) + '</script>', site=SITE, ver=VER)
 out += f'''
-<section class="blog-hero">
-  <div class="wrap blog-hero-grid">
-    <div>
-      <p class="crumb"><a href="../index.html">The 1% Club</a> / Blog</p>
-      <h1>Keep more of your money, <em>explained plainly.</em></h1>
-      <p class="lede">Guides for long-time California homeowners on selling and buying, taxes, health costs and everyday savings, from Mohammad Siddique, a licensed agent since 2003 who has owned and repaired property for more than 35 years. Every figure comes from a named source.</p>
-      <form class="blog-search" role="search" action="#posts" hidden>
-        <label for="q" class="sr">Search the guides</label>
-        <input id="q" type="search" placeholder="Search: Medicare, Proposition 19, utility discount, capital gains" autocomplete="off">
-      </form>
-    </div>
-    <dl class="blog-stats">
-      <div><dt>{n}</dt><dd>Guides</dd></div>
-      <div><dt>{len(topics)}</dt><dd>Topics</dd></div>
-      <div><dt>{datetime.date.fromisoformat(latest).strftime('%b %-d')}</dt><dd>Last updated</dd></div>
-    </dl>
+<nav class="b-localnav" aria-label="Blog">
+  <div class="b-wrap">
+    <a class="b-title" href="index.html">Blog</a>
+    <div class="b-topics"></div>
+    <form class="b-search" role="search" action="#latest" hidden>
+      <label for="q" class="sr">Search the blog</label>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search" autocomplete="off">
+    </form>
   </div>
-</section>
-{feat}
-<section class="blog-list" id="posts" aria-labelledby="posts-h">
-  <div class="wrap">
-    <div class="blog-list-head">
-      <h2 id="posts-h">All guides</h2>
-      <div class="chips" role="group" aria-label="Filter by topic" hidden>
-        <button type="button" class="chip" data-topic="all" aria-pressed="true">All <span>{n}</span></button>
-{chips}
-      </div>
+</nav>
+
+<section class="b-section" id="latest" aria-labelledby="latest-h">
+  <div class="b-wrap">
+    <div class="b-section-head"><h1 id="latest-h">Latest guides</h1><p>{n} guides &middot; every figure sourced</p></div>
+    <p class="b-intro">Keep more of your money: selling and buying a home, taxes, health costs and everyday savings for long-time California homeowners, from Mohammad Siddique, a licensed agent since 2003.</p>
+    <div class="b-filter" role="group" aria-label="Filter by topic" hidden>
+      <button type="button" data-topic="all" aria-pressed="true">All</button>
+{topic_btns}
     </div>
-    <ul class="bcards">
-{card(featured, ' is-featured') if featured else ''}
-{cards}
+{hero}
+    <ul class="b-grid">
+{tile(featured, ' w3', hidden=True) if featured else ''}
+{grid}
     </ul>
-    <p class="blog-empty" hidden>No guide matches that yet. <a href="../contact.html">Ask me the question</a> and I will answer it.</p>
+    <p class="b-empty" hidden>No guide matches that yet. <a href="../contact.html">Ask me the question</a> and I will answer it.</p>
   </div>
 </section>
 
-<section class="blog-qa" aria-labelledby="qa-h">
-  <div class="wrap">
-    <div class="kicker"><b>Q</b><i></i><span class="label">Quick answers</span></div>
-    <h2 id="qa-h">Questions people ask most</h2>
-    <div class="qa-grid">
+<section class="b-section" aria-labelledby="qa-h">
+  <div class="b-wrap">
+    <div class="b-section-head"><h2 id="qa-h">Quick answers</h2></div>
+    <div class="b-qa">
 {qa_html}
     </div>
   </div>
 </section>
 
-<section class="blog-trust">
-  <div class="wrap">
-    <div class="trust">
-      <img src="../assets/photos/mohammad-siddique.webp" alt="Mohammad Siddique" width="96" height="96" loading="lazy">
-      <div>
-        <span class="label">Who writes these</span>
-        <p><strong>Mohammad Siddique</strong>, CalDRE #01372236, licensed since 2003 under FX Realty in Elk Grove. Each guide names its sources at the end: the IRS, the State Board of Equalization, the Franchise Tax Board, Fannie Mae, Freddie Mac, NAR and California law. Tax topics are general information, not tax advice; confirm with your CPA.</p>
-        <a href="../about.html" class="more">More about Mohammad <span aria-hidden="true">&rarr;</span></a>
+<section class="b-section">
+  <div class="b-wrap">
+    <div class="b-about">
+      <div class="b-card">
+        <div class="b-person"><img src="../assets/photos/mohammad-siddique.webp" alt="Mohammad Siddique" width="96" height="96" loading="lazy"><div><strong>Mohammad Siddique</strong><span>CalDRE #01372236 &middot; FX Realty, Elk Grove</span></div></div>
+        <p>Licensed since 2003, and an owner who has repaired and sold property for more than 35 years. Every guide lists its sources at the end: the IRS, the State Board of Equalization, the Franchise Tax Board, Medicare and Social Security, Fannie Mae, Freddie Mac, NAR and California law. Tax and health topics are general information; confirm with your CPA, doctor or plan.</p>
+        <a class="b-link" href="../about.html">More about Mohammad &rsaquo;</a>
+      </div>
+      <div class="b-card b-card-dark">
+        <h2>Join the 1% Club. <em>Keep the rest.</em></h2>
+        <p>Full service for one fee, 1% of the sale price, paid at closing. On a $750,000 example sale, that keeps $30,000 more than a 5% commission. Free to join.</p>
+        <a href="../index.html#join" class="btn btn-gold">Get your member rate in writing</a>
       </div>
     </div>
-    <div class="benefit-cta">
-      <h2>Join the 1% Club. <em>Keep the rest.</em></h2>
-      <p>Full service for one fee, 1% of the sale price, paid at closing. Free to join.</p>
-      <a href="../index.html#join" class="btn btn-gold">Get your member rate in writing</a>
-    </div>
-    <p class="fineprint">{DISCLOSE}</p>
+    <p class="b-fine">{DISCLOSE}</p>
   </div>
 </section>
 <script src="../js/blog.js?v={VER}" defer></script>
