@@ -94,6 +94,9 @@ for path in sorted(glob.glob('_blog_src/*.html')):
         continue
     posts.append(meta)
 posts.sort(key=lambda p: (p['date'], p.get('order', 0)), reverse=True)
+pillars = sorted([p for p in posts if p.get('pillar')], key=lambda p: -p.get('order', 0))
+posts = pillars + [p for p in posts if not p.get('pillar')]
+
 
 
 CLOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
@@ -140,8 +143,9 @@ for p in posts:
             f'      <li><a href="{o["slug"]}.html"><span class="label">{e(o["kicker"])} &middot; {nice(o["date"])}</span><h3>{e(o["title"])}</h3></a></li>' for o in others) + '\n    </ul>'
     out = HEAD.format(title=e(p['title'] + ' | Mohammad Siddique'), desc=e(p['description']), url=p['url'], ogtype='article',
                       image=image, ld='<script type="application/ld+json">' + json.dumps(ld) + '</script>', site=SITE, ver=VER)
-    others = [o for o in posts if o is not p][:3]
-    related = '\n'.join(tile(o) for o in others)
+    rel_p = [o for o in posts if o.get('pillar') and o is not p][:2]
+    rel_o = [o for o in posts if not o.get('pillar') and o is not p][:1]
+    related = '\n'.join(tile(o) for o in rel_p + rel_o)
     faqblk = ''
     if p.get('faq'):
         items = '\n'.join(f'      <details>\n        <summary>{e(q)}</summary>\n        <p>{e(a)}</p>\n      </details>' for q, a in p['faq'])
@@ -193,9 +197,10 @@ for p in posts:
   <div class="b-wrap">
     <div class="b-about" style="grid-template-columns: 1fr;">
       <div class="b-card b-card-dark">
-        <h2>Join the 1% Club. <em>Keep the rest.</em></h2>
-        <p>Full service for one fee, 1% of the sale price, paid at closing. Free to join.</p>
+        <h2>Full service for 1%. <em>Keep the difference.</em></h2>
+        <p>On a $750,000 example sale, the 1% Club fee is $7,500. A 5% commission would be $37,500. You keep $30,000, with the same full service: pricing, marketing, showings, negotiation and escrow.</p>
         <a href="../index.html#join" class="btn btn-gold">Get your member rate in writing</a>
+        <a href="one-percent-versus-five-percent-at-every-price.html" class="b-link b-link-light">See the saving at your price &rsaquo;</a>
       </div>
     </div>
     <p class="b-fine">{DISCLOSE}</p>
@@ -210,22 +215,25 @@ if posts:
   os.makedirs('blog', exist_ok=True)
 
 featured = next((p for p in posts if p.get('featured')), posts[0] if posts else None)
-rest = [p for p in posts if p is not featured]
+pill_rest = [p for p in posts if p.get('pillar') and p is not featured]
+rest = [p for p in posts if not p.get('pillar') and p is not featured]
 counts = {}
-for p in posts:
+for p in rest:
     counts[p['kicker']] = counts.get(p['kicker'], 0) + 1
 topics = sorted(counts, key=lambda k: (-counts[k], k))
 topic_btns = '\n'.join(f'      <button type="button" data-topic="{topic_slug(k)}" aria-pressed="false">{e(k)}</button>' for k in topics)
 
-# Rows alternate two wide tiles, then three
-tiles = []
-i = 0; row = 0
-while i < len(rest):
-    size = 2 if row % 2 == 0 else 3
-    for p in rest[i:i + size]:
-        tiles.append(tile(p, ' w3' if size == 2 else ''))
-    i += size; row += 1
-grid = '\n'.join(tiles)
+def rows(items):
+    # Rows alternate two wide tiles, then three
+    out = []; i = 0; row = 0
+    while i < len(items):
+        size = 2 if row % 2 == 0 else 3
+        for p in items[i:i + size]:
+            out.append(tile(p, ' w3' if size == 2 else ''))
+        i += size; row += 1
+    return '\n'.join(out)
+pill_grid = rows(pill_rest)
+grid = rows(rest)
 
 hero = ''
 if featured:
@@ -239,6 +247,20 @@ if featured:
         <span class="b-date">{CLOCK}<time datetime="{f['date']}">{nice(f['date'])}</time></span>
       </span>
     </a>'''
+
+calc = '''    <div class="b-calc" id="calculator">
+      <div class="b-calc-in">
+        <h2>1% or 5%: what you keep</h2>
+        <label for="price">Your home's sale price</label>
+        <div class="b-calc-field"><span aria-hidden="true">$</span><input id="price" inputmode="numeric" autocomplete="off" value="750,000" aria-describedby="calc-note"></div>
+        <p id="calc-note">Full service either way: pricing, marketing, showings, negotiation and escrow. The 5% is an example; commissions are not set by law and are fully negotiable.</p>
+      </div>
+      <dl class="b-calc-out" aria-live="polite">
+        <div><dt>1% Club fee</dt><dd data-out="one">$7,500</dd></div>
+        <div><dt>5% commission</dt><dd data-out="five">$37,500</dd></div>
+        <div class="b-keep"><dt>You keep</dt><dd data-out="keep">$30,000</dd></div>
+      </dl>
+    </div>'''
 
 def short(a):
     return ' '.join(re.split(r'(?<=[.!?])\s+', a)[:2])
@@ -260,8 +282,8 @@ ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/blog/#
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
           {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"}]}]
-out = HEAD.format(title='Blog: Selling, Taxes, Medicare and Everyday Savings in California | Mohammad Siddique',
-                  desc=f'{n} sourced guides for long-time California homeowners from licensed agent Mohammad Siddique: selling and buying, Proposition 19, home sale taxes, 1031 exchanges, Medicare drug costs, utility discounts, scams and everyday savings.',
+out = HEAD.format(title='1% vs 5%: What You Keep When You Sell | The 1% Club Blog | Mohammad Siddique',
+                  desc=f'Full service for 1% of the sale price. On a $750,000 sale you keep $30,000 more than at 5%. {n} sourced guides from licensed agent Mohammad Siddique on the 1% Club, selling, taxes and keeping more of your money in California.',
                   url=SITE + '/blog/', ogtype='website', image=SITE + '/assets/photos/' + (featured['photo'] if featured else 'home-with-porch.webp'),
                   ld='<script type="application/ld+json">' + json.dumps(ld) + '</script>', site=SITE, ver=VER)
 out += f'''
@@ -269,7 +291,7 @@ out += f'''
   <div class="b-wrap">
     <a class="b-title" href="index.html">Blog</a>
     <div class="b-topics"></div>
-    <form class="b-search" role="search" action="#latest" hidden>
+    <form class="b-search" role="search" action="#more" hidden>
       <label for="q" class="sr">Search the blog</label>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="Search" autocomplete="off">
@@ -279,15 +301,25 @@ out += f'''
 
 <section class="b-section" id="latest" aria-labelledby="latest-h">
   <div class="b-wrap">
-    <div class="b-section-head"><h1 id="latest-h">Latest guides</h1><p>{n} guides &middot; every figure sourced</p></div>
-    <p class="b-intro">Keep more of your money: selling and buying a home, taxes, health costs and everyday savings for long-time California homeowners, from Mohammad Siddique, a licensed agent since 2003.</p>
+    <div class="b-section-head"><h1 id="latest-h">Full service for 1%. Keep the difference.</h1></div>
+    <p class="b-intro">The 1% Club sells your home with full service for one fee, 1% of the sale price, paid at closing. Against a 5% commission, you keep 4% of the price: $30,000 on a $750,000 example sale. These guides show the numbers, and how to keep more of your money.</p>
+{calc}
+{hero}
+    <ul class="b-grid" data-pillars>
+{tile(featured, ' w3', hidden=True) if featured else ''}
+{pill_grid}
+    </ul>
+  </div>
+</section>
+
+<section class="b-section" id="more" aria-labelledby="more-h">
+  <div class="b-wrap">
+    <div class="b-section-head"><h2 id="more-h">More ways to keep your money</h2><p>{n} guides &middot; every figure sourced</p></div>
     <div class="b-filter" role="group" aria-label="Filter by topic" hidden>
       <button type="button" data-topic="all" aria-pressed="true">All</button>
 {topic_btns}
     </div>
-{hero}
     <ul class="b-grid">
-{tile(featured, ' w3', hidden=True) if featured else ''}
 {grid}
     </ul>
     <p class="b-empty" hidden>No guide matches that yet. <a href="../contact.html">Ask me the question</a> and I will answer it.</p>
@@ -312,8 +344,8 @@ out += f'''
         <a class="b-link" href="../about.html">More about Mohammad &rsaquo;</a>
       </div>
       <div class="b-card b-card-dark">
-        <h2>Join the 1% Club. <em>Keep the rest.</em></h2>
-        <p>Full service for one fee, 1% of the sale price, paid at closing. On a $750,000 example sale, that keeps $30,000 more than a 5% commission. Free to join.</p>
+        <h2>Full service for 1%. <em>Keep the difference.</em></h2>
+        <p>One fee, 1% of the sale price, paid at closing. On a $750,000 example sale, you keep $30,000 more than at a 5% commission. Free to join.</p>
         <a href="../index.html#join" class="btn btn-gold">Get your member rate in writing</a>
       </div>
     </div>

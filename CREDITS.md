@@ -39,3 +39,5 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/family-room.webp | A living room with a brick fireplace, Baton Rouge, Louisiana | Ronnie George | https://unsplash.com/photos/S0-e9aITeHc | Unsplash License |
 | assets/photos/blog/sacramento-home.webp | A Tudor-style home, Sacramento, California | Michael Kahn | https://unsplash.com/photos/fHLfVg70rBQ | Unsplash License |
 | assets/photos/blog/sacramento-blue-home.webp | A blue two-story home with solar panels, Sacramento, California | Michael Kahn | https://unsplash.com/photos/xb88ojtIz6Q | Unsplash License |
+| assets/photos/blog/modern-home-pool.webp | A modern home with a pool (crop of modern-home-pool.webp) | Pixabay | see above | Pixabay Content License |
+| assets/photos/blog/white-two-story.webp | A white two-story house (location not stated) | Roger Starnes Sr | https://unsplash.com/photos/y_JNknYLtfs | Unsplash License |
