@@ -35,3 +35,7 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/home-living-room.webp | A living room with a fireplace, Accord, New York | Clay Banks | https://unsplash.com/photos/IE0m2PUI4Fg | Unsplash License |
 | assets/photos/blog/closing-paperwork.webp | Signing a purchase contract (crop of signing-purchase-contract.webp) | geralt (Pixabay) | see above | Pixabay Content License |
 | assets/photos/blog/exchange-buildings.webp | Residential towers, downtown Miami, Florida | Leif Christoph Gottwald | https://unsplash.com/photos/SQUh7LDWjiQ | Unsplash License |
+| assets/photos/blog/medical-center.webp | A medical center building with a glass front (location not stated) | LEDC | https://unsplash.com/photos/UN1qX9JB_l0 | Unsplash License |
+| assets/photos/blog/family-room.webp | A living room with a brick fireplace, Baton Rouge, Louisiana | Ronnie George | https://unsplash.com/photos/S0-e9aITeHc | Unsplash License |
+| assets/photos/blog/sacramento-home.webp | A Tudor-style home, Sacramento, California | Michael Kahn | https://unsplash.com/photos/fHLfVg70rBQ | Unsplash License |
+| assets/photos/blog/sacramento-blue-home.webp | A blue two-story home with solar panels, Sacramento, California | Michael Kahn | https://unsplash.com/photos/xb88ojtIz6Q | Unsplash License |
