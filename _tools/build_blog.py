@@ -250,8 +250,7 @@ def rows(items):
             out.append(tile(p, ' w3' if size == 2 else ''))
         i += size; row += 1
     return '\n'.join(out)
-pill_grid = rows(pill_rest)
-grid = rows(rest)
+all_grid = rows(([featured] if featured else []) + pill_rest + rest)
 
 hero = ''
 if featured:
@@ -309,7 +308,7 @@ out += f'''
   <div class="b-wrap">
     <a class="b-title" href="index.html">Blog</a>
     {tabs('All')}
-    <form class="b-search" role="search" action="#more" hidden>
+    <form class="b-search" role="search" action="#latest" hidden>
       <label for="q" class="sr">Search the blog</label>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="Search" autocomplete="off">
@@ -319,24 +318,17 @@ out += f'''
 
 <section class="b-section" id="latest" aria-labelledby="latest-h">
   <div class="b-wrap">
-    <div class="b-section-head"><h1 id="latest-h">Full service for 1%. Keep the difference.</h1></div>
-    <p class="b-intro">The 1% Club sells your home with full service for one fee, 1% of the sale price, paid at closing. Against a 5% commission, you keep 4% of the price: $30,000 on a $750,000 example sale. These guides show the numbers, and how to keep more of your money.</p>
-{calc}
-{hero}
-    <ul class="b-grid" data-pillars>
-{tile(featured, ' w3', hidden=True) if featured else ''}
-{pill_grid}
+    <div class="b-section-head"><h1 id="latest-h">Full service for 1%. Keep the difference.</h1><p>{n} guides &middot; every figure sourced</p></div>
+    <ul class="b-grid">
+{all_grid}
     </ul>
+    <p class="b-empty" hidden>No guide matches that yet. <a href="../contact.html">Ask me the question</a> and I will answer it.</p>
   </div>
 </section>
 
-<section class="b-section" id="more" aria-labelledby="more-h">
+<section class="b-section" aria-label="1% or 5% calculator">
   <div class="b-wrap">
-    <div class="b-section-head"><h2 id="more-h">More ways to keep your money</h2><p>{n} guides &middot; every figure sourced</p></div>
-    <ul class="b-grid">
-{grid}
-    </ul>
-    <p class="b-empty" hidden>No guide matches that yet. <a href="../contact.html">Ask me the question</a> and I will answer it.</p>
+{calc}
   </div>
 </section>
 
