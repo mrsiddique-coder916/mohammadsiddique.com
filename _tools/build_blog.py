@@ -55,6 +55,7 @@ HEAD = '''<!DOCTYPE html>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="../index.html#savings">Savings</a>
     <a href="../index.html#included">Member benefits</a>
+    <a href="selling.html" class="nav-opt">Selling</a>
     <a href="index.html" class="nav-opt">Blog</a>
     <a href="../about.html" class="nav-opt">About</a>
     <a href="https://joystapp.com/client/login">Client sign-in</a>
@@ -102,6 +103,24 @@ posts = pillars + [p for p in posts if not p.get('pillar')]
 CLOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
 
 def topic_slug(k): return re.sub(r'[^a-z0-9]+', '-', k.lower()).strip('-')
+
+# Blog tabs: All, then one landing page per category. A post can sit in several.
+CATS = [
+    ('Selling', 'selling', 'Selling Your Home: Step-by-Step Guides',
+     'Everything about selling your home in the Sacramento area, from inspections and pricing to offers, escrow and closing. Full service for 1% of the sale price: on a $750,000 example sale, you keep $30,000 more than at a 5% commission.'),
+    ('Buying', 'buying', 'Buying Your Next Home: Guides',
+     'Buying your next home: moving to a single story, 55 and older communities, rate buydowns, inspections, and taking your property tax base with you.'),
+    ('Repair and Remodeling', 'repair-and-remodeling', 'Repairs, Remodeling and Inspections: Guides',
+     'Repairs, remodeling and inspections: what inspectors look for, what is worth fixing before you sell, and how to check a contractor or inspector before you hire one.'),
+    ('Disclosures', 'disclosures', 'California Seller Disclosures: Guides',
+     'What California sellers must disclose, when each form is due, and how inspection reports and disclosures work together.'),
+    ('Property Taxes', 'property-taxes', 'California Property Taxes: Guides',
+     'California property tax rules for long-time owners: Proposition 19, the homeowners\' exemption, relief programs, and the tax on a gain when you sell.'),
+]
+def tabs(active=''):
+    links = [('All', 'index.html')] + [(c[0], c[1] + '.html') for c in CATS]
+    return '<div class="b-topics" role="navigation" aria-label="Blog topics">' + ''.join(
+        f'<a href="{h}"{" aria-current=\"page\"" if n == active else ""}>{e(n)}</a>' for n, h in links) + '</div>'
 
 def tile(p, cls='', hidden=False):
     return f'''      <li class="b-tile{cls}" data-topic="{topic_slug(p['kicker'])}" data-text="{e((p['title'] + ' ' + p['summary'] + ' ' + p['description'] + ' ' + p['kicker']).lower())}"{' hidden' if hidden else ''}>
@@ -160,8 +179,7 @@ for p in posts:
 <nav class="b-localnav" aria-label="Blog">
   <div class="b-wrap">
     <a class="b-title" href="index.html">Blog</a>
-    <div class="b-topics"></div>
-    <a class="b-link" href="index.html">All guides</a>
+    {tabs((p.get('categories') or [''])[0])}
   </div>
 </nav>
 <article class="b-article">
@@ -290,7 +308,7 @@ out += f'''
 <nav class="b-localnav" aria-label="Blog">
   <div class="b-wrap">
     <a class="b-title" href="index.html">Blog</a>
-    <div class="b-topics"></div>
+    {tabs('All')}
     <form class="b-search" role="search" action="#more" hidden>
       <label for="q" class="sr">Search the blog</label>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -315,10 +333,6 @@ out += f'''
 <section class="b-section" id="more" aria-labelledby="more-h">
   <div class="b-wrap">
     <div class="b-section-head"><h2 id="more-h">More ways to keep your money</h2><p>{n} guides &middot; every figure sourced</p></div>
-    <div class="b-filter" role="group" aria-label="Filter by topic" hidden>
-      <button type="button" data-topic="all" aria-pressed="true">All</button>
-{topic_btns}
-    </div>
     <ul class="b-grid">
 {grid}
     </ul>
@@ -358,6 +372,63 @@ out += TAIL.format(footer=footer, ver=VER)
 if posts:
     open('blog/index.html', 'w').write(out)
 
+# Category pages, one per tab. The 1% guides lead every page, then the rest, newest first.
+for name, cslug, ctitle, cintro in CATS:
+    items = [q for q in posts if name in q.get('categories', [])]
+    items = [q for q in items if q.get('pillar')] + [q for q in items if not q.get('pillar')]
+    curl = f"{SITE}/blog/{cslug}.html"
+    cld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": ctitle, "description": cintro, "url": curl,
+            "isPartOf": {"@id": SITE + "/blog/#blog"}, "author": AUTHOR,
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "url": q['url'], "name": q['title']} for i, q in enumerate(items)]}},
+           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+               {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+               {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"},
+               {"@type": "ListItem", "position": 3, "name": name, "item": curl}]}]
+    page = HEAD.format(title=e(ctitle + ' | The 1% Club Blog | Mohammad Siddique'), desc=e(cintro), url=curl, ogtype='website',
+                       image=SITE + '/assets/photos/' + items[0]['photo'], ld='<script type="application/ld+json">' + json.dumps(cld) + '</script>',
+                       site=SITE, ver=VER)
+    page += f'''
+<nav class="b-localnav" aria-label="Blog">
+  <div class="b-wrap">
+    <a class="b-title" href="index.html">Blog</a>
+    {tabs(name)}
+  </div>
+</nav>
+
+<section class="b-section" aria-labelledby="cat-h">
+  <div class="b-wrap">
+    <div class="b-section-head"><h1 id="cat-h">{e(name)}</h1><p>{len(items)} guides &middot; every figure sourced</p></div>
+    <p class="b-intro">{e(cintro)}</p>
+{calc if cslug == 'selling' else ''}
+    <ul class="b-grid">
+{rows(items)}
+    </ul>
+  </div>
+</section>
+
+<section class="b-section">
+  <div class="b-wrap">
+    <div class="b-about">
+      <div class="b-card">
+        <div class="b-person"><img src="../assets/photos/mohammad-siddique.webp" alt="Mohammad Siddique" width="96" height="96" loading="lazy"><div><strong>Mohammad Siddique</strong><span>CalDRE #01372236 &middot; FX Realty, Elk Grove</span></div></div>
+        <p>Licensed since 2003, and an owner who has repaired and sold property for more than 35 years. Every guide lists its sources at the end. Tax and legal topics are general information; confirm with your CPA and attorney.</p>
+        <a class="b-link" href="../about.html">More about Mohammad &rsaquo;</a>
+      </div>
+      <div class="b-card b-card-dark">
+        <h2>Full service for 1%. <em>Keep the difference.</em></h2>
+        <p>One fee, 1% of the sale price, paid at closing. On a $750,000 example sale, you keep $30,000 more than at a 5% commission. Free to join.</p>
+        <a href="../index.html#join" class="btn btn-gold">Get your member rate in writing</a>
+      </div>
+    </div>
+    <p class="b-fine">{DISCLOSE}</p>
+  </div>
+</section>
+{'<script src="../js/blog.js?v=' + VER + '" defer></script>' if cslug == 'selling' else ''}
+'''
+    page += TAIL.format(footer=footer, ver=VER)
+    open(f'blog/{cslug}.html', 'w').write(page)
+
 # RSS feed
 items = '\n'.join(f'''  <item><title>{e(p['title'])}</title><link>{p['url']}</link><guid>{p['url']}</guid><pubDate>{datetime.datetime.fromisoformat(p['date']).strftime('%a, %d %b %Y 08:00:00 -0800')}</pubDate><description>{e(p['description'])}</description></item>''' for p in posts)
 feed = (f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -383,6 +454,7 @@ def mod(f):
 rows = [f'  <url><loc>{SITE}/{f}</loc><lastmod>{mod(f)}</lastmod></url>' for f in pages]
 if posts:
     rows.append(f'  <url><loc>{SITE}/blog/</loc><lastmod>{posts[0]["updated"]}</lastmod></url>')
+rows += [f'  <url><loc>{SITE}/blog/{c[1]}.html</loc><lastmod>{posts[0]["updated"]}</lastmod></url>' for c in CATS]
 rows += [f'  <url><loc>{p["url"]}</loc><lastmod>{p["updated"]}</lastmod></url>' for p in posts]
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
 

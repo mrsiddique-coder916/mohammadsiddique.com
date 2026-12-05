@@ -13,7 +13,7 @@ From Pixabay (Pixabay Content License):
 The property photos (home-with-porch, modern-home, modern-home-pool and the others in this folder) are also from Pixabay under the Pixabay Content License, as confirmed by Mohammad Siddique on December 2, 2026. Their individual Pixabay pages are not recorded here.
 The portraits of Mohammad Siddique are his own.
 
-## Blog photos (updated December 4, 2026)
+## Blog photos (updated December 5, 2026)
 
 Two are crops of the site's own Pixabay property photos (see above). The rest are from Unsplash, free under the Unsplash License (https://unsplash.com/license). All are cropped to 1400 by 788, and none is marked as AI-generated or a 3D render on its page. All are property exteriors in the United States, or the site's existing Pixabay property photos.
 
@@ -47,3 +47,9 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/chimney-home.webp | A home with dormers and a brick chimney (location not stated) | Koy Gregerson | https://unsplash.com/photos/eHSXVPHjNnE | Unsplash License |
 | assets/photos/blog/white-kitchen.webp | A white kitchen with a gray island (location not stated) | Lotus Design N Print | https://unsplash.com/photos/I_QC1JICzA0 | Unsplash License |
 | assets/photos/blog/blue-deck-home.webp | A blue two-story home with a new deck and pergola, Austin, Texas | Genuine Texas Exteriors | https://unsplash.com/photos/wgYa2XEfnH8 | Unsplash License |
+| assets/photos/blog/front-walk-home.webp | A two-story home with a front walk and a striped lawn (location not stated) | Antonella Vilardo | https://unsplash.com/photos/JxicYOjeFFo | Unsplash License |
+| assets/photos/blog/driveway-home.webp | A stone and siding home with a long driveway (location not stated) | Roger Starnes Sr | https://unsplash.com/photos/T_Lefot03vc | Unsplash License |
+| assets/photos/blog/staged-living-room.webp | A staged living room with an open kitchen (location not stated) | Quilia | https://unsplash.com/photos/mGZX2MOPR-s | Unsplash License |
+| assets/photos/blog/stucco-two-story.webp | A two-story stucco home with red azaleas (location not stated) | QY Liu | https://unsplash.com/photos/RykkS_DVhPQ | Unsplash License |
+| assets/photos/blog/cape-cod-home.webp | A white Cape Cod style house with dark shutters (location not stated) | Ian MacDonald | https://unsplash.com/photos/W8z6aiwfi1E | Unsplash License |
+| assets/photos/blog/rowhouse-blue-door.webp | A white row house with a blue front door, Washington, DC | Brett Wharton | https://unsplash.com/photos/hhj-BLg_hgs | Unsplash License |
