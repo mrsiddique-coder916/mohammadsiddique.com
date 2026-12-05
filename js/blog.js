@@ -34,7 +34,7 @@
   var input = document.getElementById('q');
   var empty = document.querySelector('.b-empty');
   var hero = document.querySelector('.b-hero');
-  var calcBox = document.querySelector('.b-calc');
+  var calcBox = document.querySelector('.b-calc:not(.b-calc-top)');
   var pillarGrid = document.querySelector('.b-grid[data-pillars]');
   var topic = 'all';
   if (form) form.hidden = false;
