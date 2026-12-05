@@ -12,3 +12,20 @@ From Pixabay (Pixabay Content License):
 
 The property photos (home-with-porch, modern-home, modern-home-pool and the others in this folder) are also from Pixabay under the Pixabay Content License, as confirmed by Mohammad Siddique on December 2, 2026. Their individual Pixabay pages are not recorded here.
 The portraits of Mohammad Siddique are his own.
+
+## Blog photos (updated December 4, 2026)
+
+Two are crops of the site's own Pixabay property photos (see above). The rest are from Unsplash, free under the Unsplash License (https://unsplash.com/license). All are cropped to 1400 by 788, and none is marked as AI-generated or a 3D render on its page. All are property exteriors in the United States, or the site's existing Pixabay property photos.
+
+| File | Shows | Photographer | Source | License |
+|---|---|---|---|---|
+| assets/photos/blog/porch-home.webp | A white house with a wraparound porch (crop of home-with-porch.webp) | Pixabay | see above | Pixabay Content License |
+| assets/photos/blog/modern-home-trees.webp | A modern two-story home under a tall tree (crop of modern-home.webp) | Pixabay | see above | Pixabay Content License |
+| assets/photos/blog/twilight-estate.webp | A large stone house lit up at dusk, Texas | Daniel Barnes | https://unsplash.com/photos/RKdLlTyjm5g | Unsplash License |
+| assets/photos/blog/coastal-homes.webp | Two-story homes with palm trees, Newport Beach, California | Anatolii Nesterov | https://unsplash.com/photos/Fiq341OZyMk | Unsplash License |
+| assets/photos/blog/colonial-home.webp | A white colonial house with blue shutters, New England | I Do Nothing But Love | https://unsplash.com/photos/avvRANuWKkQ | Unsplash License |
+| assets/photos/blog/ranch-home.webp | A wide ranch-style house on a large lawn, Kentucky | Roger Starnes Sr | https://unsplash.com/photos/pGH1-iHveX0 | Unsplash License |
+| assets/photos/blog/brick-home.webp | A brick and siding house, Duluth, Georgia | Johnson | https://unsplash.com/photos/U6Q6zVDgmSs | Unsplash License |
+| assets/photos/blog/new-build-garage.webp | A newly built home with a three-car garage, Lake Nona, Orlando, Florida | Eric Ardito | https://unsplash.com/photos/Z2WiPyxywQ0 | Unsplash License |
+| assets/photos/blog/gray-two-story.webp | A gray two-story house with a stone front (location not stated) | Roger Starnes Sr | https://unsplash.com/photos/1XRV7Z4lhGo | Unsplash License |
+| assets/photos/blog/porch-farmhouse.webp | A two-story house with a wraparound porch (location not stated) | Roger Starnes Sr | https://unsplash.com/photos/Eyk0U66VpxY | Unsplash License |
