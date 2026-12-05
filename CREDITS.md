@@ -29,3 +29,4 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/new-build-garage.webp | A newly built home with a three-car garage, Lake Nona, Orlando, Florida | Eric Ardito | https://unsplash.com/photos/Z2WiPyxywQ0 | Unsplash License |
 | assets/photos/blog/gray-two-story.webp | A gray two-story house with a stone front (location not stated) | Roger Starnes Sr | https://unsplash.com/photos/1XRV7Z4lhGo | Unsplash License |
 | assets/photos/blog/porch-farmhouse.webp | A two-story house with a wraparound porch (location not stated) | Roger Starnes Sr | https://unsplash.com/photos/Eyk0U66VpxY | Unsplash License |
+| assets/photos/blog/exchange-buildings.webp | Residential towers, downtown Miami, Florida | Leif Christoph Gottwald | https://unsplash.com/photos/SQUh7LDWjiQ | Unsplash License |
