@@ -14,6 +14,7 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Loans and money for buyers: Batch 3 below
 - [x] Selling situations: Batch 4 below
 - [x] Contract steps: Batch 5 below
+- [x] Disclosures: Batch 6 below
 
 ## Batch 2: escrow, title and closing
 - [x] Escrow explained: who holds the money and what escrow does
@@ -56,12 +57,13 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Moving checklist for sellers
 
 ## Batch 6: disclosures
-- [ ] The Natural Hazard Disclosure, zone by zone
-- [ ] Megan's Law database notice
-- [ ] Deaths on the property: the three-year rule
-- [ ] HOA disclosure documents
-- [ ] Lead-based paint
-- [ ] The agency disclosure
+- [x] The Natural Hazard Disclosure, zone by zone
+- [x] Megan's Law database notice
+- [x] Deaths on the property: the three-year rule
+- [x] HOA disclosure documents (covered by Selling in an HOA)
+- [x] The earthquake safety disclosure for pre-1960 homes
+- [x] Lead-based paint
+- [x] The agency disclosure
 
 ## Batch 7: property taxes
 - [ ] Proposition 13 basics
