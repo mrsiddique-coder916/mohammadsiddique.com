@@ -11,6 +11,7 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Taxes: Prop 19 base transfer, property tax breaks, tax on a long-held home, 1031 exchange
 - [x] Insurance: homeowners, FAIR Plan and wildfire, earthquake and flood, investment property
 - [x] Escrow and title: Batch 2 below
+- [x] Loans and money for buyers: Batch 3 below
 
 ## Batch 2: escrow, title and closing
 - [x] Escrow explained: who holds the money and what escrow does
@@ -23,14 +24,14 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] The final walkthrough
 
 ## Batch 3: loans and money for buyers
-- [ ] Down payment options: conventional, FHA, VA, USDA
-- [ ] CalHFA first-time buyer programs
-- [ ] Fixed or adjustable rate
-- [ ] FHA or conventional
-- [ ] VA loans
-- [ ] Mortgage insurance and when it ends (Homeowners Protection Act)
-- [ ] Rate locks, points and lender credits
-- [ ] Renovation loans: FHA 203(k) and Fannie Mae HomeStyle
+- [x] Down payment options: conventional, FHA, VA, USDA
+- [x] CalHFA first-time buyer programs
+- [x] Fixed or adjustable rate
+- [x] FHA or conventional
+- [x] VA loans
+- [x] Mortgage insurance and when it ends (Homeowners Protection Act)
+- [x] Rate locks, points and lender credits
+- [x] Renovation loans: FHA 203(k) and Fannie Mae HomeStyle
 
 ## Batch 4: selling situations
 - [ ] Selling an inherited home: probate or trust
