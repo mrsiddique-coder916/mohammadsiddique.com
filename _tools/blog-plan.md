@@ -85,9 +85,9 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Energy rebates and efficiency upgrades
 
 ## Batch 9: investment property
-- [ ] Rental property rules in California: AB 1482 rent caps and just cause
-- [ ] Security deposits in California
-- [ ] Buying a duplex to fourplex with an FHA loan
-- [ ] Cash flow math for a rental, with an example
-- [ ] Depreciation and recapture on a rental (tax disclosure)
-- [ ] 1031 timelines and identification rules
+- [x] Rental property rules in California: AB 1482 rent caps and just cause
+- [x] Security deposits in California
+- [x] Buying a duplex to fourplex with an FHA loan
+- [x] Cash flow math for a rental, with an example
+- [x] Depreciation and recapture on a rental (tax disclosure)
+- [x] 1031 timelines and identification rules
