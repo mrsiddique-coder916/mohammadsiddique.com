@@ -10,16 +10,17 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Inspections: home, pest, specialist; vetting contractors and inspectors
 - [x] Taxes: Prop 19 base transfer, property tax breaks, tax on a long-held home, 1031 exchange
 - [x] Insurance: homeowners, FAIR Plan and wildfire, earthquake and flood, investment property
+- [x] Escrow and title: Batch 2 below
 
 ## Batch 2: escrow, title and closing
-- [ ] Escrow explained: who holds the money and what escrow does
-- [ ] Title insurance: owner's and lender's policies
-- [ ] Reading a preliminary title report
-- [ ] How to hold title in California (vesting)
-- [ ] Buyer closing costs in California
-- [ ] Seller closing costs, including Sacramento County and city transfer tax
-- [ ] The earnest money deposit
-- [ ] The final walkthrough
+- [x] Escrow explained: who holds the money and what escrow does
+- [x] Title insurance: owner's and lender's policies
+- [x] Reading a preliminary title report
+- [x] How to hold title in California (vesting)
+- [x] Buyer closing costs in California
+- [x] Seller closing costs, including Sacramento County and city transfer tax
+- [x] The earnest money deposit
+- [x] The final walkthrough
 
 ## Batch 3: loans and money for buyers
 - [ ] Down payment options: conventional, FHA, VA, USDA

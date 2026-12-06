@@ -61,3 +61,11 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/hillside-homes-upland.webp | Hillside homes below the San Gabriel Mountains, Upland, California | Andrea Qoqonga | https://unsplash.com/photos/rADeV919fjI | Unsplash License |
 | assets/photos/blog/coastal-two-story.webp | Two-story homes on a coastal street, Newport Beach, California | Anatolii Nesterov | https://unsplash.com/photos/Fiq341OZyMk | Unsplash License |
 | assets/photos/blog/apartment-building-la.webp | A low-rise apartment building, Los Angeles, California | Jessica Christian | https://unsplash.com/photos/rcq-BDlU0t8 | Unsplash License |
+| assets/photos/blog/tudor-home-sacramento.webp | A two-story Tudor style home with a stone front, Sacramento, California | Michael Kahn | https://unsplash.com/photos/fHLfVg70rBQ | Unsplash License |
+| assets/photos/blog/victorian-row-san-francisco.webp | A row of Victorian homes, San Francisco, California | Ross Joyner | https://unsplash.com/photos/TX6dBiMwBV0 | Unsplash License |
+| assets/photos/blog/victorian-facade-san-francisco.webp | The front of a white Victorian home, San Francisco, California | sander traa | https://unsplash.com/photos/wNMz4b5H94M | Unsplash License |
+| assets/photos/blog/cottage-balboa-island.webp | A cottage with a white picket fence, Balboa Island, Newport Beach, California | Gustavo Zambelli | https://unsplash.com/photos/nEvzSXBIhiU | Unsplash License |
+| assets/photos/blog/home-covered-patio-yucca-valley.webp | A single-story home with a covered patio, Yucca Valley, California | Jeremy Huang | https://unsplash.com/photos/hL4Lxz5Z3Sg | Unsplash License |
+| assets/photos/blog/stone-home-carmel.webp | A stone home with arched windows, Carmel-by-the-Sea, California | Gene Giromini | https://unsplash.com/photos/F2oE65Bq3eM | Unsplash License |
+| assets/photos/blog/hillside-home-yucca-valley.webp | A single-story home on a desert hillside, Yucca Valley, California | Jeremy Huang | https://unsplash.com/photos/a0A8nXwVHnY | Unsplash License |
+| assets/photos/blog/solar-home-sacramento.webp | A blue two-story home with solar panels, Sacramento, California | Michael Kahn | https://unsplash.com/photos/xb88ojtIz6Q | Unsplash License |
