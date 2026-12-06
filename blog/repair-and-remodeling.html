@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,200..600;1,14..32,200..400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/club.css?v=20261206a">
-<link rel="stylesheet" href="../css/blog.css?v=20261206a">
+<link rel="stylesheet" href="../css/club.css?v=20261206c">
+<link rel="stylesheet" href="../css/blog.css?v=20261206c">
 </head>
 <body class="benefit-page blog">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,59 +51,21 @@
   </div>
 </nav>
 
-<section class="b-section" aria-labelledby="cat-h">
+<section class="b-section b-first" aria-labelledby="cat-h">
   <div class="b-wrap">
-    <div class="section-head b-savings-head">
-      <div>
-        <div class="kicker"><b>01</b><i></i><span class="label">Repair and Remodeling · 20 guides</span></div>
-        <h1 id="cat-h">On a $750,000 sale, a member keeps <em>$30,000.</em></h1>
+    <div class="b-calc b-calc-top" id="calculator">
+      <div class="b-calc-in">
+        <p class="b-calc-kicker">Repair and Remodeling · 20 guides</p><h1 id="cat-h">Full service for 1%. <span>Keep the difference.</span></h1>
+        <div class="b-slide-label"><label for="price-range">Your home's sale price</label><output for="price-range" id="price-out">$750,000</output></div>
+        <input type="range" id="price-range" min="200000" max="3000000" step="5000" value="750000" aria-valuetext="$750,000" aria-describedby="calc-note">
       </div>
-      <p>Repairs, remodeling and inspections: what inspectors look for, what is worth fixing before you sell, and how to check a contractor or inspector before you hire one.</p>
+      <dl class="b-calc-out" aria-live="polite">
+        <div><dt>1% Club fee</dt><dd data-out="one">$7,500</dd></div>
+        <div><dt>5% commission</dt><dd data-out="five">$37,500</dd></div>
+        <div class="b-keep"><dt>You keep</dt><dd data-out="keep">$30,000</dd></div>
+      </dl>
+      <p id="calc-note">Full service either way: pricing, marketing, showings, negotiation and escrow, paid at closing. The 5% is an example; commissions are not set by law and are fully negotiable.</p>
     </div>
-    <div class="saver" id="saver">
-      <div class="saver-top">
-        <div class="saver-field">
-          <div class="saver-label">
-            <label for="sv-price">Your sale price</label>
-            <output for="sv-price" id="sv-price-out" class="saver-value">$750,000</output>
-          </div>
-          <input type="range" id="sv-price" min="200000" max="3000000" step="5000" value="750000" aria-valuetext="$750,000">
-          <div class="saver-presets" role="group" aria-label="Common sale prices">
-            <button type="button" data-price="400000">$400k</button>
-            <button type="button" data-price="600000">$600k</button>
-            <button type="button" data-price="750000">$750k</button>
-            <button type="button" data-price="1000000">$1M</button>
-            <button type="button" data-price="1500000">$1.5M</button>
-          </div>
-        </div>
-        <div class="saver-result" aria-live="polite">
-          <p class="saver-keep-label">As a 1% Club member, you keep</p>
-          <p class="saver-keep" id="sv-keep">$30,000</p>
-          <p class="saver-keep-sub">more of your sale than with a traditional 5% total commission</p>
-        </div>
-      </div>
-
-      <div class="saver-compare">
-        <div class="saver-row">
-          <div class="saver-row-head"><span>Traditional 5% total commission</span><strong id="sv-other">$37,500</strong></div>
-          <div class="saver-track"><div class="saver-seg saver-seg-other" style="width:100%"></div></div>
-        </div>
-        <div class="saver-row">
-          <div class="saver-row-head"><span class="saver-mine">1% Club member rate</span><strong class="saver-mine" id="sv-one">$7,500</strong></div>
-          <div class="saver-track saver-track-split">
-            <div class="saver-seg saver-seg-one" style="width:20%"></div>
-            <div class="saver-seg saver-seg-keep"><span>Stays with you: <b id="sv-keep-bar">$30,000</b></span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="saver-foot">
-        <p>Exclusive to 1% Club members: one fee, 1% of the sale price, paid at closing. A buyer I represent pays me nothing.</p>
-        <a href="../index.html#join" class="btn btn-gold">Join the 1% Club</a>
-      </div>
-    </div>
-
-    <p class="fineprint">Real estate commissions are not set by law and are fully negotiable. The 1% Club member rate is my total fee for your sale, paid at closing. Joining costs nothing; you are a member when you list with me. The comparison is the total commission on a sale, for both agents together, shown at 5% as an example. What another agent charges is negotiable and can be higher or lower. The 1% is your total commission whether or not the buyer has an agent. A buyer with no agent can be represented by me as a dual agent, with written consent from you and the buyer, and pays me nothing. A buyer with their own agent is represented by that agent and pays that agent under their own agreement. An offer can ask you to contribute to that cost, and accepting or declining is your decision. The figures are illustrations from the price you set, not a quote.</p>
 
     <ul class="b-grid">
       <li class="b-tile w3" data-topic="insurance" data-text="the california fair plan and wildfire areas: how to insure a home when insurers say no what the fair plan covers and does not, how to fill the gaps, and the home-hardening steps that earn a discount. the california fair plan is the insurer of last resort, with 698,307 policies in force in september 2026. it is a named-peril policy covering fire, lightning, internal explosion and smoke, so most owners add a difference in conditions policy. how to get coverage, the safer from wildfires discounts, and what a buyer should do during escrow. insurance">
@@ -328,6 +290,7 @@
   </div>
 </section>
 
+<script src="../js/blog.js?v=20261206c" defer></script>
 
 </main>
 
@@ -384,6 +347,6 @@
   </div>
 </footer>
 
-<script src="../js/club.js?v=20261206a" defer></script>
+<script src="../js/club.js?v=20261206c" defer></script>
 </body>
 </html>

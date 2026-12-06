@@ -81,10 +81,22 @@ AUTHOR = {"@type": "Person", "@id": SITE + "/#agent", "name": "Mohammad Siddique
           "jobTitle": "Real estate agent", "identifier": "CalDRE #01372236"}
 
 def e(s): return html.escape(s, quote=True)
-SAVINGS_TPL = '    <div class="section-head b-savings-head">\n      <div>\n        <div class="kicker"><b>01</b><i></i><span class="label">LABEL</span></div>\n        <h1 id="HID">On a $750,000 sale, a member keeps <em>$30,000.</em></h1>\n      </div>\n      <p>INTRO</p>\n    </div>\n    <div class="saver" id="saver">\n      <div class="saver-top">\n        <div class="saver-field">\n          <div class="saver-label">\n            <label for="sv-price">Your sale price</label>\n            <output for="sv-price" id="sv-price-out" class="saver-value">$750,000</output>\n          </div>\n          <input type="range" id="sv-price" min="200000" max="3000000" step="5000" value="750000" aria-valuetext="$750,000">\n          <div class="saver-presets" role="group" aria-label="Common sale prices">\n            <button type="button" data-price="400000">$400k</button>\n            <button type="button" data-price="600000">$600k</button>\n            <button type="button" data-price="750000">$750k</button>\n            <button type="button" data-price="1000000">$1M</button>\n            <button type="button" data-price="1500000">$1.5M</button>\n          </div>\n        </div>\n        <div class="saver-result" aria-live="polite">\n          <p class="saver-keep-label">As a 1% Club member, you keep</p>\n          <p class="saver-keep" id="sv-keep">$30,000</p>\n          <p class="saver-keep-sub">more of your sale than with a traditional 5% total commission</p>\n        </div>\n      </div>\n\n      <div class="saver-compare">\n        <div class="saver-row">\n          <div class="saver-row-head"><span>Traditional 5% total commission</span><strong id="sv-other">$37,500</strong></div>\n          <div class="saver-track"><div class="saver-seg saver-seg-other" style="width:100%"></div></div>\n        </div>\n        <div class="saver-row">\n          <div class="saver-row-head"><span class="saver-mine">1% Club member rate</span><strong class="saver-mine" id="sv-one">$7,500</strong></div>\n          <div class="saver-track saver-track-split">\n            <div class="saver-seg saver-seg-one" style="width:20%"></div>\n            <div class="saver-seg saver-seg-keep"><span>Stays with you: <b id="sv-keep-bar">$30,000</b></span></div>\n          </div>\n        </div>\n      </div>\n\n      <div class="saver-foot">\n        <p>Exclusive to 1% Club members: one fee, 1% of the sale price, paid at closing. A buyer I represent pays me nothing.</p>\n        <a href="../index.html#join" class="btn btn-gold">Join the 1% Club</a>\n      </div>\n    </div>\n\n    <p class="fineprint">Real estate commissions are not set by law and are fully negotiable. The 1% Club member rate is my total fee for your sale, paid at closing. Joining costs nothing; you are a member when you list with me. The comparison is the total commission on a sale, for both agents together, shown at 5% as an example. What another agent charges is negotiable and can be higher or lower. The 1% is your total commission whether or not the buyer has an agent. A buyer with no agent can be represented by me as a dual agent, with written consent from you and the buyer, and pays me nothing. A buyer with their own agent is represented by that agent and pays that agent under their own agreement. An offer can ask you to contribute to that cost, and accepting or declining is your decision. The figures are illustrations from the price you set, not a quote.</p>\n'
-
-def savings_top(label, hid, intro):
-    return SAVINGS_TPL.replace('LABEL', e(label)).replace('HID', hid).replace('INTRO', intro)
+def savings_top(label, hid, intro=''):
+    kick = f'<p class="b-calc-kicker">{e(label)}</p>' if label else ''
+    return f'''    <div class="b-calc b-calc-top" id="calculator">
+      <div class="b-calc-in">
+        {kick}<h1 id="{hid}">Full service for 1%. <span>Keep the difference.</span></h1>
+        <div class="b-slide-label"><label for="price-range">Your home's sale price</label><output for="price-range" id="price-out">$750,000</output></div>
+        <input type="range" id="price-range" min="200000" max="3000000" step="5000" value="750000" aria-valuetext="$750,000" aria-describedby="calc-note">
+      </div>
+      <dl class="b-calc-out" aria-live="polite">
+        <div><dt>1% Club fee</dt><dd data-out="one">$7,500</dd></div>
+        <div><dt>5% commission</dt><dd data-out="five">$37,500</dd></div>
+        <div class="b-keep"><dt>You keep</dt><dd data-out="keep">$30,000</dd></div>
+      </dl>
+      <p id="calc-note">Full service either way: pricing, marketing, showings, negotiation and escrow, paid at closing. The 5% is an example; commissions are not set by law and are fully negotiable.</p>
+    </div>
+'''
 
 def one_box(p):
     t = BOXES.get(p['slug'])
@@ -342,7 +354,7 @@ out += f'''
 
 <section class="b-section b-first" id="latest" aria-labelledby="latest-h">
   <div class="b-wrap">
-{savings_top('The member rate', 'latest-h', 'That is the difference between a traditional 5% total commission and the 1% Club member rate. Slide to your own price, then read the guides below: each one starts with what the 1% means for that topic.')}
+{savings_top('', 'latest-h')}
     <ul class="b-grid">
 {all_grid}
     </ul>
@@ -406,9 +418,9 @@ for name, cslug, ctitle, cintro in CATS:
   </div>
 </nav>
 
-<section class="b-section" aria-labelledby="cat-h">
+<section class="b-section b-first" aria-labelledby="cat-h">
   <div class="b-wrap">
-{savings_top(name + ' · ' + str(len(items)) + ' guides', 'cat-h', e(cintro))}
+{savings_top(name + ' · ' + str(len(items)) + ' guides', 'cat-h')}
     <ul class="b-grid">
 {rows(items)}
     </ul>
@@ -434,6 +446,7 @@ for name, cslug, ctitle, cintro in CATS:
 </section>
 
 '''
+    page += '<script src="../js/blog.js?v=' + VER + '" defer></script>\n'
     page += TAIL.format(footer=footer, ver=VER)
     open(f'blog/{cslug}.html', 'w').write(page)
 
