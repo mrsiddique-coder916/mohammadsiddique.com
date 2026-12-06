@@ -69,3 +69,10 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/stone-home-carmel.webp | A stone home with arched windows, Carmel-by-the-Sea, California | Gene Giromini | https://unsplash.com/photos/F2oE65Bq3eM | Unsplash License |
 | assets/photos/blog/hillside-home-yucca-valley.webp | A single-story home on a desert hillside, Yucca Valley, California | Jeremy Huang | https://unsplash.com/photos/a0A8nXwVHnY | Unsplash License |
 | assets/photos/blog/solar-home-sacramento.webp | A blue two-story home with solar panels, Sacramento, California | Michael Kahn | https://unsplash.com/photos/xb88ojtIz6Q | Unsplash License |
+| assets/photos/blog/colonial-home-new-england.webp | A white colonial home with dark shutters and a lawn, New England | I Do Nothing But Love | https://unsplash.com/photos/avvRANuWKkQ | Unsplash License |
+| assets/photos/blog/townhomes-san-francisco.webp | A row of townhomes with garages, Hunters Point, San Francisco, California | Marcus Lenk | https://unsplash.com/photos/wKO0rx50VWo | Unsplash License |
+| assets/photos/blog/blue-house-suburb.webp | A blue two-story house with palm trees beside a park (location not stated) | Daniel Lugardo | https://unsplash.com/photos/p0G6FIcpyhg | Unsplash License |
+| assets/photos/blog/two-story-homes-staten-island.webp | Two-story homes on a residential street, Staten Island, New York | Arthur Tress, Documerica | https://unsplash.com/photos/BMAOAk-_DD0 | Unsplash License |
+| assets/photos/blog/suburban-street-boston.webp | A suburban street with colonial homes in the fall, Boston area, Massachusetts | Eilis Garvey | https://unsplash.com/photos/CXqrVACLPdk | Unsplash License |
+| assets/photos/blog/balcony-home-new-orleans.webp | A two-story home with a balcony at sunset, New Orleans, Louisiana | Olga Muller | https://unsplash.com/photos/cUZR2cPnyVc | Unsplash License |
+| assets/photos/blog/board-and-batten-cottage.webp | A small board-and-batten cottage on open land (location not stated) | Ryan Stone | https://unsplash.com/photos/09Ks7yEA-BY | Unsplash License |
