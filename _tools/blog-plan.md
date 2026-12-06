@@ -12,6 +12,7 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Insurance: homeowners, FAIR Plan and wildfire, earthquake and flood, investment property
 - [x] Escrow and title: Batch 2 below
 - [x] Loans and money for buyers: Batch 3 below
+- [x] Selling situations: Batch 4 below
 
 ## Batch 2: escrow, title and closing
 - [x] Escrow explained: who holds the money and what escrow does
@@ -34,14 +35,14 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Renovation loans: FHA 203(k) and Fannie Mae HomeStyle
 
 ## Batch 4: selling situations
-- [ ] Selling an inherited home: probate or trust
-- [ ] Selling a home held in a trust
-- [ ] Selling a home with tenants in place
-- [ ] Selling a home with solar panels (owned or leased)
-- [ ] Selling a home with unpermitted work
-- [ ] Selling in an HOA: documents and fees
-- [ ] Buying and selling at the same time
-- [ ] Rent-back after closing
+- [x] Selling an inherited home: probate or trust
+- [x] Selling a home held in a trust
+- [x] Selling a home with tenants in place
+- [x] Selling a home with solar panels (owned or leased)
+- [x] Selling a home with unpermitted work
+- [x] Selling in an HOA: documents and fees
+- [x] Buying and selling at the same time
+- [x] Rent-back after closing
 
 ## Batch 5: contract steps
 - [ ] Responding to a buyer's repair request

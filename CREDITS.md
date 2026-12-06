@@ -76,3 +76,9 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/suburban-street-boston.webp | A suburban street with colonial homes in the fall, Boston area, Massachusetts | Eilis Garvey | https://unsplash.com/photos/CXqrVACLPdk | Unsplash License |
 | assets/photos/blog/balcony-home-new-orleans.webp | A two-story home with a balcony at sunset, New Orleans, Louisiana | Olga Muller | https://unsplash.com/photos/cUZR2cPnyVc | Unsplash License |
 | assets/photos/blog/board-and-batten-cottage.webp | A small board-and-batten cottage on open land (location not stated) | Ryan Stone | https://unsplash.com/photos/09Ks7yEA-BY | Unsplash License |
+| assets/photos/blog/solar-rooftops.webp | Two-story homes with rooftop solar panels at sunset (location not stated) | Vivint Solar | https://unsplash.com/photos/_ciUqT1HEuY | Unsplash License |
+| assets/photos/blog/porch-house-yellow-springs.webp | A white house with a front porch in the fall, Yellow Springs, Ohio | Phil Hearing | https://unsplash.com/photos/IYfp2Ixe9nM | Unsplash License |
+| assets/photos/blog/hillside-houses-san-francisco.webp | Two-story houses on a hillside street, San Francisco, California | Ion Sipilov | https://unsplash.com/photos/NgGRwyH5b6I | Unsplash License |
+| assets/photos/blog/row-of-gabled-homes-seattle.webp | A row of gabled homes with American flags, Seattle, Washington | Jean Geo | https://unsplash.com/photos/H3xUW6d1luE | Unsplash License |
+| assets/photos/blog/brick-bungalow-los-angeles.webp | A brick bungalow behind an iron fence, Los Angeles, California | Moses Malik Roldan | https://unsplash.com/photos/PkhTAxPv6oI | Unsplash License |
+| assets/photos/blog/modern-farmhouse-san-diego.webp | A white two-story home with palm trees, San Diego, California | Giusy Iaria | https://unsplash.com/photos/UP6AltT9fEU | Unsplash License |
