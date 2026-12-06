@@ -88,3 +88,9 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/rooftops-and-palms-california.webp | Rooftops and palm trees across a California neighborhood | Matthew Moloney | https://unsplash.com/photos/a570mEmLMII | Unsplash License |
 | assets/photos/blog/homes-twin-peaks-san-francisco.webp | Homes on the hills at golden hour, Twin Peaks, San Francisco, California | Piotr Musiol | https://unsplash.com/photos/TGvsgdLZ1mo | Unsplash License |
 | assets/photos/blog/victorian-picket-fence.webp | A Victorian house with a white picket fence (location not stated) | Sam | https://unsplash.com/photos/G3-35-ET-HA | Unsplash License |
+| assets/photos/blog/wooded-hillside-homes.webp | Homes on a wooded hillside road (tagged California coast; location not stated) | Sam | https://unsplash.com/photos/SMkUJNZPSsM | Unsplash License |
+| assets/photos/blog/residential-street-akron.webp | A residential street with two-story homes and trees, Akron, Ohio | Josh Lemmon | https://unsplash.com/photos/UYDW1oDWZtg | Unsplash License |
+| assets/photos/blog/porch-black-front-door.webp | A covered front porch with a black front door (location not stated) | Amanda Smith | https://unsplash.com/photos/_lfGDMDIJq0 | Unsplash License |
+| assets/photos/blog/ranch-home-large-yard.webp | A single-story wood ranch home with a large yard and pergola (location not stated) | Brian Wangenheim | https://unsplash.com/photos/mYF5_F_0xGc | Unsplash License |
+| assets/photos/blog/craftsman-porch-miles-city.webp | An early 1900s style home with a wide front porch, Miles City, Montana | Ian MacDonald | https://unsplash.com/photos/-dcznEJPmsk | Unsplash License |
+| assets/photos/blog/palm-street-beverly-hills.webp | A palm-lined residential street, Beverly Hills, California | Darien Attridge | https://unsplash.com/photos/rQMcGjU7Jqc | Unsplash License |
