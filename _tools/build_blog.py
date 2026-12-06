@@ -113,6 +113,42 @@ def one_box(p):
     <p class="post-one-fine">On a $750,000 example sale. Real estate commissions are not set by law and are fully negotiable. <a href="index.html#calculator">Try your own price</a></p>
   </aside>'''
 
+SUFFIX = ' | Mohammad Siddique'
+def seo_title(t, limit=65):
+    """Search titles over about 60 characters are cut off; keep the name before a colon when needed."""
+    if len(t + SUFFIX) <= limit:
+        return t + SUFFIX
+    head = t.split(':')[0].strip()
+    if len(head + SUFFIX) <= limit:
+        return head + SUFFIX
+    short = re.split(r',| - ', head)[0].strip()
+    if len(head) > limit and len(short + SUFFIX) <= limit:
+        return short + SUFFIX
+    if len(head) <= limit:
+        return head
+    if '?' in head:
+        q = head.split('?')[0] + '?'
+        return q + SUFFIX if len(q + SUFFIX) <= limit else q
+    cut = head[:limit].rsplit(' ', 1)[0]
+    while cut.rsplit(' ', 1)[-1].lower() in ('for', 'and', 'the', 'of', 'in', 'a', 'to', 'with', 'or'):
+        cut = cut.rsplit(' ', 1)[0]
+    return cut
+
+def seo_desc(d, limit=160):
+    """Meta descriptions over about 160 characters are cut off; keep whole sentences."""
+    sents = re.split(r'(?<!vs\.)(?<=[.!?])\s+(?=[A-Z0-9$])', d.strip())
+    out = ''
+    for x in sents:
+        if len((out + ' ' + x).strip()) > limit:
+            break
+        out = (out + ' ' + x).strip()
+    if len(out) < 120 and len(d) > len(out):
+        # Too short to describe the page: run on into the next sentence and cut at a word.
+        out = d.strip()
+        if len(out) > limit:
+            out = out[:limit - 3].rsplit(' ', 1)[0].rstrip(',;:') + '...'
+    return out
+
 def nice(d): return datetime.date.fromisoformat(d).strftime('%B %-d, %Y')
 
 __import__('sys').path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -195,7 +231,7 @@ for p in posts:
     if others:
         more = '<ul class="post-list">\n' + '\n'.join(
             f'      <li><a href="{o["slug"]}.html"><span class="label">{e(o["kicker"])} &middot; {nice(o["date"])}</span><h3>{e(o["title"])}</h3></a></li>' for o in others) + '\n    </ul>'
-    out = HEAD.format(title=e(p['title'] + ' | Mohammad Siddique'), desc=e(p['description']), url=p['url'], ogtype='article',
+    out = HEAD.format(title=e(seo_title(p.get('seo_title') or p['title'])), desc=e(seo_desc(p['description'])), url=p['url'], ogtype='article',
                       image=image, ld='<script type="application/ld+json">' + json.dumps(ld) + '</script>', site=SITE, ver=VER)
     rel_p = [o for o in posts if o.get('pillar') and o is not p][:2]
     rel_o = [o for o in posts if not o.get('pillar') and o is not p][:1]
@@ -335,8 +371,8 @@ ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/blog/#
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
           {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"}]}]
-out = HEAD.format(title='1% vs 5%: What You Keep When You Sell | The 1% Club Blog | Mohammad Siddique',
-                  desc=f'Full service for 1% of the sale price. On a $750,000 sale you keep $30,000 more than at 5%. {n} sourced guides from licensed agent Mohammad Siddique on the 1% Club, selling, taxes and keeping more of your money in California.',
+out = HEAD.format(title=e(seo_title('1% vs 5%: What You Keep When You Sell')),
+                  desc=seo_desc(f'Full service for 1% of the sale price. On a $750,000 sale you keep $30,000 more than at 5%. {n} sourced guides from licensed agent Mohammad Siddique on the 1% Club, selling, taxes and keeping more of your money in California.'),
                   url=SITE + '/blog/', ogtype='website', image=SITE + '/assets/photos/' + (featured['photo'] if featured else 'home-with-porch.webp'),
                   ld='<script type="application/ld+json">' + json.dumps(ld) + '</script>', site=SITE, ver=VER)
 out += f'''
@@ -407,7 +443,7 @@ for name, cslug, ctitle, cintro in CATS:
                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"},
                {"@type": "ListItem", "position": 3, "name": name, "item": curl}]}]
-    page = HEAD.format(title=e(ctitle + ' | The 1% Club Blog | Mohammad Siddique'), desc=e(cintro), url=curl, ogtype='website',
+    page = HEAD.format(title=e(seo_title(ctitle)), desc=e(seo_desc(cintro)), url=curl, ogtype='website',
                        image=SITE + '/assets/photos/' + items[0]['photo'], ld='<script type="application/ld+json">' + json.dumps(cld) + '</script>',
                        site=SITE, ver=VER)
     page += f'''
