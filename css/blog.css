@@ -228,3 +228,29 @@ body.blog .b-calc-top #calc-note { grid-column: 1 / -1; margin: 0; font-size: 12
   .b-calc-top .b-calc-out dt { font-size: 10px; letter-spacing: 0.04em; }
   .b-calc-top .b-calc-out dd { font-size: 1.05rem; }
 }
+
+/* Savings section at the top of the blog and every topic page: the home page's own section */
+body.blog .b-savings-head { margin-bottom: clamp(32px, 5vw, 56px); }
+body.blog .b-savings-head h1 { margin: 0; color: #fff; font-size: clamp(2.2rem, 4.6vw, 4rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.03em; }
+body.blog .b-savings-head h1 em { color: var(--gold); }
+body.blog .b-savings-head p { color: var(--b-muted); }
+body.blog .saver + .fineprint { margin: 18px 0 clamp(40px, 6vw, 64px); }
+body.blog .saver-foot p { color: var(--b-muted); }
+
+/* What the 1% means here: first item on every post, in the home page's card style */
+.post-one { box-sizing: border-box; width: calc(100% - 2 * var(--gutter)); max-width: calc(980px - 2 * var(--gutter)); margin: 0 auto 32px; padding: clamp(22px, 3.5vw, 36px); border: 1px solid var(--b-line); border-radius: 20px; background: radial-gradient(120% 90% at 100% 0%, rgba(200,164,92,0.16), transparent 60%), var(--b-card); }
+.post-one .kicker { margin-bottom: 16px; }
+body.blog .post-one-text { margin: 0; color: #fff; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; font-weight: 300; }
+.post-one-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 0; }
+.post-one-figs > div { padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.05); min-width: 0; }
+.post-one-figs span { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--b-muted); }
+.post-one-figs strong { display: block; margin-top: 6px; font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 300; letter-spacing: -0.01em; color: #fff; font-variant-numeric: tabular-nums; }
+.post-one-figs .keep { background: rgba(200,164,92,0.14); }
+.post-one-figs .keep span, .post-one-figs .keep strong { color: var(--gold); }
+body.blog .post-one-fine { margin: 16px 0 0; font-size: 13px; color: var(--b-muted); }
+body.blog .post-one-fine a { color: var(--gold); }
+@media (max-width: 600px) { .post-one-figs { grid-template-columns: 1fr; } }
+body.blog .saver-keep-label { color: var(--gold); }
+body.blog .saver-keep { color: #fff; }
+body.blog .saver-keep-sub { color: var(--muted); }
+body.blog .fineprint { color: var(--dim); }
