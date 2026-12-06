@@ -96,3 +96,4 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/palm-street-beverly-hills.webp | A palm-lined residential street, Beverly Hills, California | Darien Attridge | https://unsplash.com/photos/rQMcGjU7Jqc | Unsplash License |
 | assets/photos/blog/craftsman-bungalow-salt-lake.webp | A craftsman bungalow with a covered porch and garden, Salt Lake City, Utah | Jamie Hagan | https://unsplash.com/photos/sRG-fo7BYt8 | Unsplash License |
 | assets/photos/blog/palm-lined-suburban-street.webp | A sunny suburban street lined with palm trees and bougainvillea (location not stated) | Chloe | https://unsplash.com/photos/30arTAFBX8U | Unsplash License |
+| assets/photos/blog/roofers-shingle-roof.webp | Two roofers in safety harnesses working on an asphalt shingle roof (location not stated) | Raze Solar | https://unsplash.com/photos/RGkNFjRPyO0 | Unsplash License |

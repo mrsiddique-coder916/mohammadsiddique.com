@@ -75,14 +75,14 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Parent-child transfers under Proposition 19
 
 ## Batch 8: repair and remodeling
-- [ ] Roof types, lifespans and replacement
-- [ ] Heating and cooling replacement
-- [ ] Building permits in Sacramento County and the city
-- [ ] ADUs in California
-- [ ] Foundation problems: signs and fixes
-- [ ] Water heaters: tank or tankless
-- [ ] Mold and water damage
-- [ ] Energy rebates and efficiency upgrades
+- [x] Roof types, lifespans and replacement
+- [x] Heating and cooling replacement
+- [x] Building permits in Sacramento County and the city
+- [x] ADUs in California
+- [x] Foundation problems: signs and fixes
+- [x] Water heaters: tank or tankless
+- [x] Mold and water damage
+- [x] Energy rebates and efficiency upgrades
 
 ## Batch 9: investment property
 - [ ] Rental property rules in California: AB 1482 rent caps and just cause
