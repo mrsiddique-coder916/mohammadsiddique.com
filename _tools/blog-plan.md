@@ -13,6 +13,7 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Escrow and title: Batch 2 below
 - [x] Loans and money for buyers: Batch 3 below
 - [x] Selling situations: Batch 4 below
+- [x] Contract steps: Batch 5 below
 
 ## Batch 2: escrow, title and closing
 - [x] Escrow explained: who holds the money and what escrow does
@@ -45,14 +46,14 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Rent-back after closing
 
 ## Batch 5: contract steps
-- [ ] Responding to a buyer's repair request
-- [ ] Contingency removal and the notice to perform
-- [ ] Price reductions: when and how much
-- [ ] California real estate withholding (FTB 3.33%)
-- [ ] FIRPTA for sellers who are not US persons
-- [ ] Buyer agent agreements after the 2024 NAR settlement
-- [ ] Home warranties for buyers and sellers
-- [ ] Moving checklist for sellers
+- [x] Responding to a buyer's repair request
+- [x] Contingency removal and the notice to perform
+- [x] Price reductions: when and how much
+- [x] California real estate withholding (FTB 3.33%)
+- [x] FIRPTA for sellers who are not US persons
+- [x] Buyer agent agreements after the 2024 NAR settlement
+- [x] Home warranties for buyers and sellers
+- [x] Moving checklist for sellers
 
 ## Batch 6: disclosures
 - [ ] The Natural Hazard Disclosure, zone by zone

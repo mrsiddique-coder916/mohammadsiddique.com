@@ -82,3 +82,9 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/row-of-gabled-homes-seattle.webp | A row of gabled homes with American flags, Seattle, Washington | Jean Geo | https://unsplash.com/photos/H3xUW6d1luE | Unsplash License |
 | assets/photos/blog/brick-bungalow-los-angeles.webp | A brick bungalow behind an iron fence, Los Angeles, California | Moses Malik Roldan | https://unsplash.com/photos/PkhTAxPv6oI | Unsplash License |
 | assets/photos/blog/modern-farmhouse-san-diego.webp | A white two-story home with palm trees, San Diego, California | Giusy Iaria | https://unsplash.com/photos/UP6AltT9fEU | Unsplash License |
+| assets/photos/blog/home-blue-metal-roof.webp | A two-story home with a blue metal roof and a wraparound porch (location not stated) | Roger Starnes Sr | https://unsplash.com/photos/oCDAN9nu0Ek | Unsplash License |
+| assets/photos/blog/stone-and-siding-ranch.webp | A single-story home with stone and siding and a new lawn (location not stated) | Roger Starnes Sr | https://unsplash.com/photos/_jh0Rx42TzQ | Unsplash License |
+| assets/photos/blog/street-at-sunset-san-diego.webp | A residential street with palm trees at sunset, San Diego, California | Chloe | https://unsplash.com/photos/OHCHt6aVBU4 | Unsplash License |
+| assets/photos/blog/rooftops-and-palms-california.webp | Rooftops and palm trees across a California neighborhood | Matthew Moloney | https://unsplash.com/photos/a570mEmLMII | Unsplash License |
+| assets/photos/blog/homes-twin-peaks-san-francisco.webp | Homes on the hills at golden hour, Twin Peaks, San Francisco, California | Piotr Musiol | https://unsplash.com/photos/TGvsgdLZ1mo | Unsplash License |
+| assets/photos/blog/victorian-picket-fence.webp | A Victorian house with a white picket fence (location not stated) | Sam | https://unsplash.com/photos/G3-35-ET-HA | Unsplash License |
