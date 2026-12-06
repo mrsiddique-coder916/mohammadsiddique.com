@@ -1,0 +1,86 @@
+# Blog plan: the full purchase and sale, one guide per step
+
+Working list for the 1% Club blog. Every guide follows the rules in the brain and in memory: real sourced facts with a Sources list, US spelling, no emojis, $750,000 example sale (always "example"), tax posts carry the tax disclosure, no service promises, 1031 posts follow the actual 1031 rules, photos match the topic (US only, no bathrooms, no close-ups), and the 1% guides stay first in every section.
+
+Status key: [x] live, [ ] to write. Batches of about eight, one pull request each.
+
+## Already live
+- [x] Selling: timeline, pricing, staging, comparing offers, as-is, disclosures, repairs, California requirements, net at closing, 1% guides
+- [x] Buying: loan process, pre-approval, underwriter, appraisal, 2-1 buydown, 55+ communities, downsizing
+- [x] Inspections: home, pest, specialist; vetting contractors and inspectors
+- [x] Taxes: Prop 19 base transfer, property tax breaks, tax on a long-held home, 1031 exchange
+- [x] Insurance: homeowners, FAIR Plan and wildfire, earthquake and flood, investment property
+
+## Batch 2: escrow, title and closing
+- [ ] Escrow explained: who holds the money and what escrow does
+- [ ] Title insurance: owner's and lender's policies
+- [ ] Reading a preliminary title report
+- [ ] How to hold title in California (vesting)
+- [ ] Buyer closing costs in California
+- [ ] Seller closing costs, including Sacramento County and city transfer tax
+- [ ] The earnest money deposit
+- [ ] The final walkthrough
+
+## Batch 3: loans and money for buyers
+- [ ] Down payment options: conventional, FHA, VA, USDA
+- [ ] CalHFA first-time buyer programs
+- [ ] Fixed or adjustable rate
+- [ ] FHA or conventional
+- [ ] VA loans
+- [ ] Mortgage insurance and when it ends (Homeowners Protection Act)
+- [ ] Rate locks, points and lender credits
+- [ ] Renovation loans: FHA 203(k) and Fannie Mae HomeStyle
+
+## Batch 4: selling situations
+- [ ] Selling an inherited home: probate or trust
+- [ ] Selling a home held in a trust
+- [ ] Selling a home with tenants in place
+- [ ] Selling a home with solar panels (owned or leased)
+- [ ] Selling a home with unpermitted work
+- [ ] Selling in an HOA: documents and fees
+- [ ] Buying and selling at the same time
+- [ ] Rent-back after closing
+
+## Batch 5: contract steps
+- [ ] Responding to a buyer's repair request
+- [ ] Contingency removal and the notice to perform
+- [ ] Price reductions: when and how much
+- [ ] California real estate withholding (FTB 3.33%)
+- [ ] FIRPTA for sellers who are not US persons
+- [ ] Buyer agent agreements after the 2024 NAR settlement
+- [ ] Home warranties for buyers and sellers
+- [ ] Moving checklist for sellers
+
+## Batch 6: disclosures
+- [ ] The Natural Hazard Disclosure, zone by zone
+- [ ] Megan's Law database notice
+- [ ] Deaths on the property: the three-year rule
+- [ ] HOA disclosure documents
+- [ ] Lead-based paint
+- [ ] The agency disclosure
+
+## Batch 7: property taxes
+- [ ] Proposition 13 basics
+- [ ] Supplemental property tax bills after a purchase
+- [ ] Decline-in-value (Proposition 8) reviews and appeals
+- [ ] Mello-Roos and special assessments
+- [ ] Senior and disabled property tax postponement
+- [ ] Parent-child transfers under Proposition 19
+
+## Batch 8: repair and remodeling
+- [ ] Roof types, lifespans and replacement
+- [ ] Heating and cooling replacement
+- [ ] Building permits in Sacramento County and the city
+- [ ] ADUs in California
+- [ ] Foundation problems: signs and fixes
+- [ ] Water heaters: tank or tankless
+- [ ] Mold and water damage
+- [ ] Energy rebates and efficiency upgrades
+
+## Batch 9: investment property
+- [ ] Rental property rules in California: AB 1482 rent caps and just cause
+- [ ] Security deposits in California
+- [ ] Buying a duplex to fourplex with an FHA loan
+- [ ] Cash flow math for a rental, with an example
+- [ ] Depreciation and recapture on a rental (tax disclosure)
+- [ ] 1031 timelines and identification rules

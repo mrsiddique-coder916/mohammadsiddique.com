@@ -57,3 +57,7 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/shingle-home.webp | A cedar shingle home with an American flag (location not stated) | Nikolay Loubet | https://unsplash.com/photos/GLLx71fw6Uo | Unsplash License |
 | assets/photos/blog/aerial-home.webp | Aerial view of a single-story home and yard, Pennsylvania | Paragon Exterior | https://unsplash.com/photos/-uvuU43FAwQ | Unsplash License |
 | assets/photos/blog/desert-home.webp | A single-story home with desert landscaping, Arizona | Emma (bloomingbee) | https://unsplash.com/photos/sIDHBJd84Co | Unsplash License |
+| assets/photos/blog/ranch-home-santa-clara.webp | A single-story ranch home, Santa Clara, California | Jose Rago | https://unsplash.com/photos/LNlJ0WZHiEs | Unsplash License |
+| assets/photos/blog/hillside-homes-upland.webp | Hillside homes below the San Gabriel Mountains, Upland, California | Andrea Qoqonga | https://unsplash.com/photos/rADeV919fjI | Unsplash License |
+| assets/photos/blog/coastal-two-story.webp | Two-story homes on a coastal street, Newport Beach, California | Anatolii Nesterov | https://unsplash.com/photos/Fiq341OZyMk | Unsplash License |
+| assets/photos/blog/apartment-building-la.webp | A low-rise apartment building, Los Angeles, California | Jessica Christian | https://unsplash.com/photos/rcq-BDlU0t8 | Unsplash License |
