@@ -53,3 +53,7 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/stucco-two-story.webp | A two-story stucco home with red azaleas (location not stated) | QY Liu | https://unsplash.com/photos/RykkS_DVhPQ | Unsplash License |
 | assets/photos/blog/cape-cod-home.webp | A white Cape Cod style house with dark shutters (location not stated) | Ian MacDonald | https://unsplash.com/photos/W8z6aiwfi1E | Unsplash License |
 | assets/photos/blog/rowhouse-blue-door.webp | A white row house with a blue front door, Washington, DC | Brett Wharton | https://unsplash.com/photos/hhj-BLg_hgs | Unsplash License |
+| assets/photos/blog/tudor-home.webp | A Tudor style home with a front lawn, Hewlett, New York | Avi Werde | https://unsplash.com/photos/VcWqA204WWY | Unsplash License |
+| assets/photos/blog/shingle-home.webp | A cedar shingle home with an American flag (location not stated) | Nikolay Loubet | https://unsplash.com/photos/GLLx71fw6Uo | Unsplash License |
+| assets/photos/blog/aerial-home.webp | Aerial view of a single-story home and yard, Pennsylvania | Paragon Exterior | https://unsplash.com/photos/-uvuU43FAwQ | Unsplash License |
+| assets/photos/blog/desert-home.webp | A single-story home with desert landscaping, Arizona | Emma (bloomingbee) | https://unsplash.com/photos/sIDHBJd84Co | Unsplash License |

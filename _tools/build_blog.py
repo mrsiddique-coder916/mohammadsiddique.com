@@ -109,7 +109,7 @@ CATS = [
     ('Selling', 'selling', 'Selling Your Home: Step-by-Step Guides',
      'Everything about selling your home in the Sacramento area, from inspections and pricing to offers, escrow and closing. Full service for 1% of the sale price: on a $750,000 example sale, you keep $30,000 more than at a 5% commission.'),
     ('Buying', 'buying', 'Buying Your Next Home: Guides',
-     'Buying your next home: moving to a single story, 55 and older communities, rate buydowns, inspections, and taking your property tax base with you.'),
+     'Buying your next home: the loan process from pre-approval to funding, what an underwriter checks, the lender\'s appraisal, rate buydowns, inspections, 55 and older communities, and taking your property tax base with you.'),
     ('Repair and Remodeling', 'repair-and-remodeling', 'Repairs, Remodeling and Inspections: Guides',
      'Repairs, remodeling and inspections: what inspectors look for, what is worth fixing before you sell, and how to check a contractor or inspector before you hire one.'),
     ('Disclosures', 'disclosures', 'California Seller Disclosures: Guides',
