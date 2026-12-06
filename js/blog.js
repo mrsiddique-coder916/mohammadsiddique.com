@@ -1,28 +1,27 @@
 /* Blog page: 1% vs 5% calculator and search.
    Without JavaScript the calculator shows the $750,000 example and every guide stays listed. */
 (function () {
-  // ---------- Calculator ----------
-  var price = document.getElementById('price');
-  if (price) {
+  // ---------- Calculator: slider ----------
+  var range = document.getElementById('price-range');
+  if (range) {
     var out = {
+      price: document.getElementById('price-out'),
       one: document.querySelector('[data-out="one"]'),
       five: document.querySelector('[data-out="five"]'),
       keep: document.querySelector('[data-out="keep"]')
     };
     var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
     var calc = function () {
-      var digits = price.value.replace(/[^0-9]/g, '');
-      var v = digits ? parseInt(digits, 10) : 0;
-      if (v > 99999999) v = 99999999;
+      var v = parseInt(range.value, 10) || 0;
+      var pct = (v - range.min) / (range.max - range.min) * 100;
+      range.style.setProperty('--pct', pct + '%');
+      range.setAttribute('aria-valuetext', fmt(v));
+      out.price.textContent = fmt(v);
       out.one.textContent = fmt(v * 0.01);
       out.five.textContent = fmt(v * 0.05);
       out.keep.textContent = fmt(v * 0.04);
     };
-    price.addEventListener('input', function () {
-      var digits = price.value.replace(/[^0-9]/g, '').slice(0, 8);
-      price.value = digits ? parseInt(digits, 10).toLocaleString('en-US') : '';
-      calc();
-    });
+    range.addEventListener('input', calc);
     calc();
   }
 
