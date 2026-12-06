@@ -94,3 +94,5 @@ Two are crops of the site's own Pixabay property photos (see above). The rest ar
 | assets/photos/blog/ranch-home-large-yard.webp | A single-story wood ranch home with a large yard and pergola (location not stated) | Brian Wangenheim | https://unsplash.com/photos/mYF5_F_0xGc | Unsplash License |
 | assets/photos/blog/craftsman-porch-miles-city.webp | An early 1900s style home with a wide front porch, Miles City, Montana | Ian MacDonald | https://unsplash.com/photos/-dcznEJPmsk | Unsplash License |
 | assets/photos/blog/palm-street-beverly-hills.webp | A palm-lined residential street, Beverly Hills, California | Darien Attridge | https://unsplash.com/photos/rQMcGjU7Jqc | Unsplash License |
+| assets/photos/blog/craftsman-bungalow-salt-lake.webp | A craftsman bungalow with a covered porch and garden, Salt Lake City, Utah | Jamie Hagan | https://unsplash.com/photos/sRG-fo7BYt8 | Unsplash License |
+| assets/photos/blog/palm-lined-suburban-street.webp | A sunny suburban street lined with palm trees and bougainvillea (location not stated) | Chloe | https://unsplash.com/photos/30arTAFBX8U | Unsplash License |

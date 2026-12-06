@@ -15,6 +15,7 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Selling situations: Batch 4 below
 - [x] Contract steps: Batch 5 below
 - [x] Disclosures: Batch 6 below
+- [x] Property taxes: Batch 7 below
 
 ## Batch 2: escrow, title and closing
 - [x] Escrow explained: who holds the money and what escrow does
@@ -66,12 +67,12 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] The agency disclosure
 
 ## Batch 7: property taxes
-- [ ] Proposition 13 basics
-- [ ] Supplemental property tax bills after a purchase
-- [ ] Decline-in-value (Proposition 8) reviews and appeals
-- [ ] Mello-Roos and special assessments
-- [ ] Senior and disabled property tax postponement
-- [ ] Parent-child transfers under Proposition 19
+- [x] Proposition 13 basics
+- [x] Supplemental property tax bills after a purchase
+- [x] Decline-in-value (Proposition 8) reviews and appeals
+- [x] Mello-Roos and special assessments
+- [x] Senior and disabled property tax postponement
+- [x] Parent-child transfers under Proposition 19
 
 ## Batch 8: repair and remodeling
 - [ ] Roof types, lifespans and replacement
