@@ -234,6 +234,7 @@ document.addEventListener('DOMContentLoaded', function () {
         done.setAttribute('tabindex', '-1');
         done.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           '<h3></h3><p class="form-done-text"></p><p class="form-done-help">If you do not hear back, call or text <a href="tel:+19164105098">916-410-5098</a> or email <a href="mailto:mohammad.siddique@joystapp.com">mohammad.siddique@joystapp.com</a>.</p>' +
+          '<p class="form-done-dre">Mohammad Siddique, CalDRE #01372236</p>' +
           '<button type="button" class="btn btn-line form-again">Send another request</button>';
         done.querySelector('h3').textContent = 'Request sent' + (who ? ', thank you ' + who : '') + '.';
         done.querySelector('.form-done-text').textContent = 'Mohammad received your request on ' + when + '.' + (sentTo ? ' Any reply will go to ' + sentTo + '.' : '');
