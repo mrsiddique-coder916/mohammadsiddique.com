@@ -177,6 +177,17 @@ document.addEventListener('DOMContentLoaded', function () {
   var FORM_KEY = 'fc34c7ab-2e68-4a90-91d3-c7163297335f';
   var TO = 'mohammad.siddique@joystapp.com';
   all('form[data-form]').forEach(function (form) {
+    // Return or Next on the keyboard moves to the next box; on the last box it sends.
+    var boxes = all('input:not([type=hidden]):not([type=checkbox]):not([hidden]), select, textarea', form);
+    boxes.forEach(function (el, i) {
+      if (el.tagName === 'INPUT') el.setAttribute('enterkeyhint', i === boxes.length - 1 ? 'send' : 'next');
+      el.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' || el.tagName === 'TEXTAREA' || ev.isComposing) return;
+        ev.preventDefault();
+        var next = boxes[i + 1];
+        if (next) next.focus(); else if (form.requestSubmit) form.requestSubmit(); else form.submit();
+      });
+    });
     var note = form.querySelector('.form-status');
     var button = form.querySelector('button[type="submit"]');
     var say = function (text) { if (note) { note.textContent = text; note.style.display = 'block'; } };

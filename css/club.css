@@ -70,7 +70,8 @@ h1 em, h2 em { font-style: italic; color: var(--gold); font-weight: 300; }
 .nav a:hover, .nav a[aria-current="true"] { color: #fff; }
 .nav a.nav-gold { color: var(--gold); }
 @media (max-width: 1360px) and (min-width: 1101px) { .nav { gap: 22px; } .nav a { letter-spacing: 0.08em; } }
-@media (max-width: 1260px) and (min-width: 1101px) { .nav a.nav-low { display: none; } }
+@media (max-width: 1560px) and (min-width: 1101px) { .nav a.nav-low { display: none; } }
+@media (max-width: 1300px) and (min-width: 1101px) { .nav { gap: 16px; } .nav a { letter-spacing: 0.05em; font-size: 12.5px; } .brand span { font-size: 0.95em; } }
 .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
 .menu-btn span { display: block; width: 22px; height: 1px; background: #fff; margin: 6px 0; }
 
@@ -560,3 +561,4 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .blog-stats dd { letter-spacing: 0.16em; }
 }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.field .opt { font-weight: 400; color: var(--muted, rgba(255,255,255,0.6)); text-transform: none; letter-spacing: 0; }
