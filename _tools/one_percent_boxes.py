@@ -222,4 +222,18 @@ BOXES = {
  "Selling and moving can change your Medicare plan's service area, and the move's costs add up. On a $750,000 example sale, the 1% leaves $30,000 more with the seller than a 5% commission, money that can cover a move and a year of health costs.",
 "selling-a-home-in-elk-grove":
  'On a $750,000 example sale in Elk Grove, the 1% Club fee is $7,500 instead of $37,500 at 5%, and the county transfer tax is $825 with no city tax added. That leaves $30,000 more with the seller on the fee alone.',
+"rate-buydown-from-the-one-percent-savings":
+ 'At the $535,000 Sacramento County median, the 1% leaves $21,400 more with the seller than a 5% commission. A 2-1 buydown for the buyer costs about $10,071 of that, and the seller still keeps about $11,329.',
+"selling-in-winter":
+ 'Whenever you list, the fee is the same: 1% of the sale price. On a $750,000 example sale, that is $7,500 instead of $37,500 at 5%, so $30,000 more stays with you in December or in April.',
+"credit-scores-and-mortgage-pricing":
+ "Buyers pay for lower scores through rate and points; sellers can help with a credit from what the 1% saves. On a $750,000 example sale, the 1% leaves $30,000 more with the seller than a 5% commission, and any credit needs the buyer's lender's approval.",
+"winter-storms-gutters-drainage-and-grading":
+ 'Drainage fixes are some of the cheapest repairs before a sale. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, leaving $30,000 that easily covers gutters and grading with plenty to spare.',
+"closing-in-december-or-january":
+ 'Whatever the tax year, a lower fee means a larger net. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more of your proceeds stays with you.',
+"free-tax-help-for-older-adults":
+ 'Saving on tax preparation and saving on the sale of your home add up. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at a 5% commission: $30,000 more for you.',
+"selling-a-home-in-the-city-of-sacramento":
+ 'Inside Sacramento city limits, transfer taxes on a $750,000 example sale are $2,887.50. The 1% Club fee on the same sale is $7,500 instead of $37,500 at 5%, so the seller keeps $30,000 more.',
 }
