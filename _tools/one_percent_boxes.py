@@ -208,4 +208,116 @@ BOXES = {
  "The 1% Club grew out of these lessons: full service for one fee of 1% of the sale price. On a $750,000 example sale, that is $7,500 instead of $37,500 at 5%, so you keep $30,000 more.",
 "your-net-at-closing":
  "Your net at closing is where the 1% shows up. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so your net is $30,000 higher, line for line.",
+"what-the-one-percent-saves-at-sacramento-area-prices":
+ 'At the October 2026 Sacramento County median of $535,000, the 1% Club fee is $5,350 instead of $26,750 at 5%, so $21,400 more stays with the seller. On a $750,000 example sale, the difference is $30,000.',
+"property-tax-due-dates-and-penalties":
+ 'When you sell, escrow pays any unpaid installment from your proceeds, and the 1% leaves more of those proceeds with you. On a $750,000 example sale, the fee is $7,500 instead of $37,500 at 5%, enough to cover several years of property taxes on the next home.',
+"2027-loan-limits-sacramento":
+ "Loan limits shape how many buyers can reach your price. On a $750,000 example sale, the 1% leaves $30,000 more with the seller, and part of it can go toward a buyer's rate buydown or closing credit, with the buyer's lender's approval.",
+"sewer-lines-and-sewer-scope-inspections":
+ 'A sewer repair found during escrow is easier to handle when the listing fee is not taking 5%. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500, leaving $30,000 that can cover a repair and still leave money in your pocket.',
+"smoke-and-carbon-monoxide-alarms-when-you-sell":
+ 'Alarms cost little; the listing fee costs a lot. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"medicare-advantage-open-enrollment-january-to-march":
+ "Selling and moving can change your Medicare plan's service area, and the move's costs add up. On a $750,000 example sale, the 1% leaves $30,000 more with the seller than a 5% commission, money that can cover a move and a year of health costs.",
+"selling-a-home-in-elk-grove":
+ 'On a $750,000 example sale in Elk Grove, the 1% Club fee is $7,500 instead of $37,500 at 5%, and the county transfer tax is $825 with no city tax added. That leaves $30,000 more with the seller on the fee alone.',
+"rate-buydown-from-the-one-percent-savings":
+ 'At the $535,000 Sacramento County median, the 1% leaves $21,400 more with the seller than a 5% commission. A 2-1 buydown for the buyer costs about $10,071 of that, and the seller still keeps about $11,329.',
+"selling-in-winter":
+ 'Whenever you list, the fee is the same: 1% of the sale price. On a $750,000 example sale, that is $7,500 instead of $37,500 at 5%, so $30,000 more stays with you in December or in April.',
+"credit-scores-and-mortgage-pricing":
+ "Buyers pay for lower scores through rate and points; sellers can help with a credit from what the 1% saves. On a $750,000 example sale, the 1% leaves $30,000 more with the seller than a 5% commission, and any credit needs the buyer's lender's approval.",
+"winter-storms-gutters-drainage-and-grading":
+ 'Drainage fixes are some of the cheapest repairs before a sale. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, leaving $30,000 that easily covers gutters and grading with plenty to spare.',
+"closing-in-december-or-january":
+ 'Whatever the tax year, a lower fee means a larger net. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more of your proceeds stays with you.',
+"free-tax-help-for-older-adults":
+ 'Saving on tax preparation and saving on the sale of your home add up. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at a 5% commission: $30,000 more for you.',
+"selling-a-home-in-the-city-of-sacramento":
+ 'Inside Sacramento city limits, transfer taxes on a $750,000 example sale are $2,887.50. The 1% Club fee on the same sale is $7,500 instead of $37,500 at 5%, so the seller keeps $30,000 more.',
+"downsizing-math-two-sales":
+ 'Downsizing often means two sales in a few years, and the 1% applies to each. A $750,000 example sale and a later $535,000 sale leave $51,400 more with the seller than at 5%.',
+"pre-listing-inspections":
+ 'A pre-listing inspection costs a few hundred dollars; the listing fee costs far more. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"buying-a-new-home-from-a-builder":
+ 'Buyers moving into a new home often sell one first. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller. That is money for upgrades, a rate buydown or reserves.',
+"electrical-panels-fpe-zinsco-and-upgrades":
+ 'A panel replacement found in escrow is easier to absorb with a lower fee. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"seller-disclosure-packet-checklist":
+ 'A complete disclosure package protects the sale; a lower fee protects your net. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"long-term-care-costs-in-california":
+ "When a home sale funds care, every dollar of fees comes out of the care budget. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller. That is about four months of assisted living at California's 2025 average.",
+"selling-a-home-in-roseville":
+ 'At the $680,000 Placer County median, the 1% Club fee is $6,800 instead of $34,000 at 5%: $27,200 more for a Roseville seller. On a $750,000 example sale, it is $30,000.',
+"the-client-dashboard-step-by-step":
+ 'Full service at 1%, with your whole file in view. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"how-long-a-home-sale-takes":
+ 'However long the sale takes, the fee does not grow with it. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"bridge-loans-and-helocs-buy-before-you-sell":
+ 'Buying first means repaying a bridge or line from the sale. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller. That is more to pay it off with.',
+"old-plumbing-polybutylene-and-galvanized":
+ 'Repiping before a sale is easier with a lower fee. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"new-california-housing-laws-for-2027":
+ 'Whether a buyer sees ADU potential in your lot or not, the fee is the same 1%. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"downsizing-your-belongings":
+ 'Clearing a long-time home costs time and money; the listing fee should not add to it. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"selling-a-home-in-folsom":
+ 'On a $750,000 example sale in Folsom, the 1% Club fee is $7,500 instead of $37,500 at 5%, and the county transfer tax is $825. The seller keeps $30,000 more on the fee alone.',
+"inherited-homes-and-the-one-percent":
+ 'In an estate sale, the fee comes straight out of what heirs share. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller. Split three ways, that is $10,000 more for each heir.',
+"selling-a-vacant-home":
+ 'A vacant home costs money every month it sits; the fee should not add to it. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"debt-to-income-ratios-explained":
+ "A seller credit toward a buyer's rate can lower the buyer's ratio, with the buyer's lender's approval. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller. Part of that can fund the credit.",
+"window-and-door-replacement":
+ 'New windows are a visible upgrade; a lower fee leaves room to pay for them. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"form-1099-s-explained":
+ 'Your 1099-S shows the gross price; your net depends on costs. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"california-lifeline-phone-and-internet-discounts":
+ 'Small monthly savings add up; so do large one-time ones. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"selling-a-home-in-citrus-heights":
+ 'At the $535,000 Sacramento County median, the 1% Club fee is $5,350 instead of $26,750 at 5%: $21,400 more for a Citrus Heights seller.',
+"the-one-percent-and-the-home-sale-exclusion":
+ 'A lower fee raises your cash by the full difference and your taxable gain by at most that much. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller. Even if all of it were taxable, you keep most of it.',
+"showings-and-open-houses-safety":
+ 'Full service at 1% includes managing showings. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"buying-a-condo-hoa-and-fha":
+ 'Many condo buyers are selling a house first. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller. That can go toward the down payment or reserves.',
+"sidewalks-driveways-and-trip-hazards":
+ 'Small concrete repairs before listing cost far less than the fee difference. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"selling-a-home-with-a-reverse-mortgage":
+ 'Every dollar above the reverse mortgage balance belongs to the owner or heirs. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"mature-driver-car-insurance-discount":
+ 'A course saves a little every year; the 1% saves a lot on each sale. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"selling-a-home-in-rancho-cordova":
+ 'On a $750,000 example sale in Rancho Cordova, the 1% Club fee is $7,500 instead of $37,500 at 5%, with $825 in county transfer tax and no city tax.',
+"one-percent-flat-fee-and-discount-models":
+ 'Compare total cost against what is included. The 1% Club is full service for 1% total: on a $750,000 example sale, $7,500 instead of $37,500 at 5%.',
+"multiple-offers-how-sellers-choose":
+ 'More offers mean a stronger price; a lower fee means more of it stays with you. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"hecm-for-purchase":
+ 'A HECM for Purchase needs a large cash down payment, often from the sale of the current home. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"pools-and-spas-safety-when-you-sell":
+ 'Adding a missing safety feature costs little next to the fee difference. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"transfer-disclosure-statement-line-by-line":
+ 'Careful disclosure protects the sale; a lower fee protects your net. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"free-home-repair-help-sacramento":
+ 'If you eventually sell, the fee matters as much as the repairs. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"selling-a-home-in-rocklin-and-lincoln":
+ 'At the $680,000 Placer County median, the 1% Club fee is $6,800 instead of $34,000 at 5%: $27,200 more for a Rocklin or Lincoln seller.',
+"selling-a-second-home-with-the-one-percent":
+ 'With no home sale exclusion on a second home, every cost affects your after-tax result. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"short-sales-and-selling-with-little-equity":
+ 'When equity is thin, the fee can decide whether a sale needs lender approval. On a $750,000 example sale, 1% costs $30,000 less than 5%.',
+"cash-or-mortgage-after-62":
+ 'More proceeds give you more choices between cash and a loan. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"attic-insulation-and-ventilation":
+ 'An attic upgrade costs a fraction of the fee difference. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"easements-and-encroachments":
+ 'Title questions are part of full service at 1%. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"aging-in-place-home-modifications":
+ 'If a move beats a major remodel, the 1% keeps more for the next home. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"selling-a-home-in-west-sacramento-and-davis":
+ 'At the $624,000 Yolo County median, the 1% Club fee is $6,240 instead of $31,200 at 5%: $24,960 more for the seller.',
 }

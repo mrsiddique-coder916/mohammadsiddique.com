@@ -162,6 +162,9 @@ from one_percent_boxes import BOXES
 import make_thumbs
 print('thumbnails made:', make_thumbs.make())
 
+from zoneinfo import ZoneInfo
+TODAY = os.environ.get('BUILD_DATE') or datetime.datetime.now(ZoneInfo('America/Los_Angeles')).date().isoformat()
+scheduled = []
 posts = []
 for path in sorted(glob.glob('_blog_src/*.html')):
     raw = open(path).read()
@@ -171,6 +174,9 @@ for path in sorted(glob.glob('_blog_src/*.html')):
     meta['url'] = f"{SITE}/blog/{meta['slug']}.html"
     meta['updated'] = meta.get('updated', meta['date'])
     if meta.get('draft'):
+        continue
+    if meta['date'] > TODAY:  # scheduled: goes live on its date (Pacific time)
+        scheduled.append(meta['slug'])
         continue
     posts.append(meta)
 posts.sort(key=lambda p: (p['date'], p.get('order', 0)), reverse=True)
@@ -530,4 +536,7 @@ if os.path.exists('llms.txt') and posts:
     block = '## Blog posts\n\n' + '\n'.join(f'- [{p["title"]}]({p["url"]}): {p["description"]}' for p in posts) + '\n'
     s = re.sub(r'## Blog posts\n.*?(?=\n## |\Z)', block, s, flags=re.S) if '## Blog posts' in s else s.rstrip() + '\n\n' + block
     open('llms.txt', 'w').write(s)
-print('built', len(posts), 'post(s)')
+for slug in scheduled:  # never leave a page for a post that is not out yet
+    if os.path.exists(f'blog/{slug}.html'):
+        os.remove(f'blog/{slug}.html')
+print('built', len(posts), 'post(s); scheduled for later:', len(scheduled))

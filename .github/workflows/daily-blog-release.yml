@@ -1,0 +1,75 @@
+# Publishes blog posts on their scheduled date.
+# Posts in _blog_src with a future "date" are merged ahead of time but left out of the
+# site until that date (Pacific time). Each morning this rebuilds the blog, commits any
+# newly released posts to main, and tells search engines through IndexNow.
+name: Daily blog release
+
+on:
+  schedule:
+    - cron: "7 14 * * *"   # 6:07 a.m. Pacific standard time (7:07 a.m. daylight time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: daily-blog-release
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: the sitemap dates come from git log
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image library
+        run: pip install pillow
+
+      - name: Build the blog
+        run: python3 _tools/build_blog.py
+
+      - name: Commit newly released posts
+        id: commit
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to release today."
+            echo "released=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          new=$(git diff --cached --name-only --diff-filter=A -- 'blog/*.html' | tr '\n' ' ')
+          echo "released=$new" >> "$GITHUB_OUTPUT"
+          git -c user.name="Joystdev" -c user.email="238916407+Joystdev@users.noreply.github.com" \
+            commit -m "Release scheduled blog posts for $(TZ=America/Los_Angeles date +%Y-%m-%d)"
+          git push
+
+      - name: Rebuild the site
+        if: steps.commit.outputs.released != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Tell search engines (IndexNow)
+        if: steps.commit.outputs.released != ''
+        continue-on-error: true
+        run: |
+          key=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
+          urls="\"https://mohammadsiddique.com/blog/\""
+          for f in ${{ steps.commit.outputs.released }}; do
+            urls="$urls,\"https://mohammadsiddique.com/$f\""
+          done
+          sleep 120
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"mohammadsiddique.com\",\"key\":\"$key\",\"keyLocation\":\"https://mohammadsiddique.com/$key.txt\",\"urlList\":[$urls]}"
