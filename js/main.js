@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
           : el.name + ': ' + el.value);
       });
       var body = encodeURIComponent(lines.join('\n'));
-      window.location.href = 'mailto:mohammad@developsacramento.com?subject=' + subject + '&body=' + body;
+      window.location.href = 'mailto:mohammad.siddique@joystapp.com?subject=' + subject + '&body=' + body;
       if (note) {
         note.textContent = 'Opening your email client to send this to Mohammad…';
         note.style.display = 'block';

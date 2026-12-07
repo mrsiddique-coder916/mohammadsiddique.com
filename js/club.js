@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var label = form.querySelector('label[for="' + el.id + '"]');
         lines.push((label ? label.textContent : el.name) + ': ' + el.value);
       });
-      window.location.href = 'mailto:mohammad@developsacramento.com?subject=' + subject + '&body=' + encodeURIComponent(lines.join('\n'));
+      window.location.href = 'mailto:mohammad.siddique@joystapp.com?subject=' + subject + '&body=' + encodeURIComponent(lines.join('\n'));
       var note = form.querySelector('.form-status');
       if (note) { note.textContent = 'Opening your email app. Press send there to reach Mohammad.'; note.style.display = 'block'; }
     });
