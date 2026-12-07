@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,200..600;1,14..32,200..400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/photos/home-with-porch.webp">
-<link rel="stylesheet" href="css/club.css?v=20261207a">
+<link rel="stylesheet" href="css/club.css?v=20261207b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,6 +37,7 @@
     <a href="blog/selling.html" class="nav-opt">Selling</a>
     <a href="blog/index.html" class="nav-opt">Blog</a>
     <a href="#about" class="nav-opt">About</a>
+    <a href="contact.html" class="nav-opt">Contact</a>
     <a href="https://joystapp.com/client/login">Client sign-in</a>
     <a href="#join" class="nav-gold">Join the 1% Club</a>
   </nav>
@@ -377,7 +378,7 @@
           <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
         </div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-address">Property address</label><input id="f-address" name="address" type="text" autocomplete="street-address" required></div>
+        <div class="field"><label for="f-address">Property address <span class="opt">(optional)</span></label><input id="f-address" name="address" type="text" autocomplete="street-address"></div>
         <div class="form-row">
           <div class="field">
             <label for="f-type">Property type</label>
@@ -401,7 +402,7 @@
         </div>
         <div class="field"><label for="f-note">Anything I should know</label><textarea id="f-note" name="note" rows="3"></textarea></div>
         <button type="submit" class="btn btn-gold">Join the 1% Club</button>
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
         <p class="form-status" role="status"></p>
         <p class="form-note">Your request goes straight to Mohammad by email. You can also call or text 916-410-5098.</p>
       </form>
@@ -465,6 +466,6 @@
   </div>
 </footer>
 
-<script src="js/club.js?v=20261207a" defer></script>
+<script src="js/club.js?v=20261207b" defer></script>
 </body>
 </html>
