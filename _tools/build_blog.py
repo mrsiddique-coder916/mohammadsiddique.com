@@ -150,10 +150,17 @@ def seo_desc(d, limit=160):
             out = out[:limit - 3].rsplit(' ', 1)[0].rstrip(',;:') + '...'
     return out
 
+def thumb(photo, w):
+    """Path of the smaller tile copy of a blog photo, made by make_thumbs.py."""
+    d, n = photo.rsplit('/', 1)
+    return f'{d}/w{w}/{n}'
+
 def nice(d): return datetime.date.fromisoformat(d).strftime('%B %-d, %Y')
 
 __import__('sys').path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from one_percent_boxes import BOXES
+import make_thumbs
+print('thumbnails made:', make_thumbs.make())
 
 posts = []
 for path in sorted(glob.glob('_blog_src/*.html')):
@@ -197,7 +204,7 @@ def tabs(active=''):
 def tile(p, cls='', hidden=False):
     return f'''      <li class="b-tile{cls}" data-topic="{topic_slug(p['kicker'])}" data-text="{e((p['title'] + ' ' + p['summary'] + ' ' + p['description'] + ' ' + p['kicker']).lower())}"{' hidden' if hidden else ''}>
         <a href="{p['slug']}.html">
-          <span class="b-tile-img"><img src="../assets/photos/{p['photo']}" alt="{e(p['photo_alt'])}" width="700" height="394" loading="lazy"></span>
+          <span class="b-tile-img"><img src="../assets/photos/{thumb(p['photo'], 900)}" srcset="../assets/photos/{thumb(p['photo'], 600)} 600w, ../assets/photos/{thumb(p['photo'], 900)} 900w, ../assets/photos/{thumb(p['photo'], 1200)} 1200w, ../assets/photos/{p['photo']} 1400w" sizes="(max-width: 734px) 100vw, (max-width: 1068px) 50vw, 34vw" alt="{e(p['photo_alt'])}" width="700" height="394" loading="lazy" decoding="async"></span>
           <span class="b-tile-body">
             <span class="b-cat">{e(p['kicker'])}</span>
             <h3>{e(p['title'])}</h3>
