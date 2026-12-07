@@ -559,3 +559,4 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .trust { flex-direction: column; }
   .blog-stats dd { letter-spacing: 0.16em; }
 }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
