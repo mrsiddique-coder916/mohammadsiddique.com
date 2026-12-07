@@ -173,20 +173,50 @@ document.addEventListener('DOMContentLoaded', function () {
     update(false);
   }
 
-  // ---- Request form: opens the visitor's own email app, addressed to Mohammad ----
+  // ---- Request form: sent to Mohammad by Web3Forms; falls back to the visitor's email app ----
+  var FORM_KEY = 'fc34c7ab-2e68-4a90-91d3-c7163297335f';
+  var TO = 'mohammad.siddique@joystapp.com';
   all('form[data-form]').forEach(function (form) {
+    var note = form.querySelector('.form-status');
+    var button = form.querySelector('button[type="submit"]');
+    var say = function (text) { if (note) { note.textContent = text; note.style.display = 'block'; } };
+    var fields = function () {
+      var out = [];
+      all('input, select, textarea', form).forEach(function (el) {
+        if (!el.name || !el.value || el.name === 'botcheck') return;
+        var label = form.querySelector('label[for="' + el.id + '"]');
+        out.push([label ? label.textContent : el.name, el.value]);
+      });
+      return out;
+    };
+    var mailto = function (subject, rows) {
+      window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n'));
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var subject = encodeURIComponent(form.getAttribute('data-subject') || 'Request from mohammadsiddique.com');
-      var lines = [];
-      all('input, select, textarea', form).forEach(function (el) {
-        if (!el.name || !el.value) return;
-        var label = form.querySelector('label[for="' + el.id + '"]');
-        lines.push((label ? label.textContent : el.name) + ': ' + el.value);
-      });
-      window.location.href = 'mailto:mohammad@developsacramento.com?subject=' + subject + '&body=' + encodeURIComponent(lines.join('\n'));
-      var note = form.querySelector('.form-status');
-      if (note) { note.textContent = 'Opening your email app. Press send there to reach Mohammad.'; note.style.display = 'block'; }
+      var bot = form.querySelector('[name="botcheck"]');
+      if (bot && bot.checked) return;
+      var subject = form.getAttribute('data-subject') || 'Request from mohammadsiddique.com';
+      var rows = fields();
+      var data = { access_key: FORM_KEY, subject: subject, from_name: 'mohammadsiddique.com', page: location.pathname };
+      rows.forEach(function (r) { data[r[0]] = r[1]; });
+      var email = form.querySelector('input[type="email"]');
+      if (email && email.value) data.replyto = email.value;
+      if (button) button.disabled = true;
+      say('Sending...');
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (!res || !res.success) throw new Error('not sent');
+        form.reset();
+        say('Thank you. Your request reached Mohammad.');
+      }).catch(function () {
+        say('The form could not send just now, so your email app will open with your details. Press send there, or call 916-410-5098.');
+        mailto(subject, rows);
+      }).then(function () { if (button) button.disabled = false; });
     });
   });
 });
