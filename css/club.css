@@ -562,3 +562,13 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .field .opt { font-weight: 400; color: var(--muted, rgba(255,255,255,0.6)); text-transform: none; letter-spacing: 0; }
+.form-done { text-align: center; padding: clamp(16px, 3vw, 32px) 0; outline: none; }
+.form-done svg { width: 56px; height: 56px; color: var(--gold); }
+.form-done h3 { margin: 16px 0 8px; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 300; letter-spacing: -0.01em; color: #fff; }
+.form-done-text { margin: 0 auto; max-width: 36ch; color: rgba(255,255,255,0.82); }
+.form-done-help { margin: 14px auto 22px; max-width: 42ch; font-size: 14px; color: var(--dim); }
+.form-done-help a { color: var(--gold); }
+.form [hidden] { display: none !important; }
+.form-done-help a { white-space: nowrap; }
+.form-done .form-again { background: transparent; border: 1px solid var(--line-strong); color: #fff; }
+.form-done .form-again:hover { border-color: var(--gold); color: var(--gold); }

@@ -212,8 +212,11 @@ document.addEventListener('DOMContentLoaded', function () {
       var rows = fields();
       var data = { access_key: FORM_KEY, subject: subject, from_name: 'mohammadsiddique.com', page: location.pathname };
       rows.forEach(function (r) { data[r[0]] = r[1]; });
+      // Standard names, used by Web3Forms for the sender's name and any confirmation email.
+      var nameBox = form.querySelector('input[name="name"]');
+      if (nameBox && nameBox.value) data.name = nameBox.value;
       var email = form.querySelector('input[type="email"]');
-      if (email && email.value) data.replyto = email.value;
+      if (email && email.value) { data.email = email.value; data.replyto = email.value; }
       if (button) button.disabled = true;
       say('Sending...');
       fetch('https://api.web3forms.com/submit', {
@@ -222,8 +225,28 @@ document.addEventListener('DOMContentLoaded', function () {
         body: JSON.stringify(data)
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (!res || !res.success) throw new Error('not sent');
+        var who = nameBox && nameBox.value ? nameBox.value.split(' ')[0] : '';
+        var sentTo = email && email.value ? email.value : '';
+        var when = new Date().toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' });
+        var done = document.createElement('div');
+        done.className = 'form-done';
+        done.setAttribute('role', 'status');
+        done.setAttribute('tabindex', '-1');
+        done.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<h3></h3><p class="form-done-text"></p><p class="form-done-help">If you do not hear back, call or text <a href="tel:+19164105098">916-410-5098</a> or email <a href="mailto:mohammad.siddique@joystapp.com">mohammad.siddique@joystapp.com</a>.</p>' +
+          '<button type="button" class="btn btn-line form-again">Send another request</button>';
+        done.querySelector('h3').textContent = 'Request sent' + (who ? ', thank you ' + who : '') + '.';
+        done.querySelector('.form-done-text').textContent = 'Mohammad received your request on ' + when + '.' + (sentTo ? ' Any reply will go to ' + sentTo + '.' : '');
         form.reset();
-        say('Thank you. Your request reached Mohammad.');
+        if (note) note.style.display = 'none';
+        Array.prototype.forEach.call(form.children, function (c) { c.hidden = true; });
+        form.appendChild(done);
+        done.focus();
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        done.querySelector('.form-again').addEventListener('click', function () {
+          form.removeChild(done);
+          Array.prototype.forEach.call(form.children, function (c) { if (!c.classList.contains('form-status') && c.name !== 'botcheck') c.hidden = false; });
+        });
       }).catch(function () {
         say('The form could not send just now, so your email app will open with your details. Press send there, or call 916-410-5098.');
         mailto(subject, rows);
