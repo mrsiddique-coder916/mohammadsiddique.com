@@ -173,7 +173,7 @@ h1 em, h2 em { font-style: italic; color: var(--gold); font-weight: 300; }
 .scroll-cue:hover { color: var(--gold); }
 
 /* ---------- Sections ---------- */
-.section { padding: clamp(72px, 10vw, 136px) 0; border-top: 1px solid var(--line); }
+.section { padding: clamp(56px, 7vw, 96px) 0; border-top: 1px solid var(--line); }
 .section-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(24px, 5vw, 72px); align-items: end; margin-bottom: clamp(40px, 6vw, 72px); }
 .section-head h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
 .section-head p { margin: 0; font-size: 1.05rem; }
@@ -384,7 +384,8 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .grid h3 a:hover { color: var(--gold); }
 .card-more { margin-top: 22px; }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.benefit-hero { padding: clamp(120px, 14vw, 180px) 0 clamp(56px, 8vw, 104px); }
+.benefit-hero { padding: clamp(112px, 12vw, 160px) 0 clamp(24px, 3vw, 40px); }
+.benefit-hero + .section { padding-top: clamp(40px, 5vw, 64px); }
 .benefit-hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.8rem); }
 .benefit-hero .lede { margin: 26px 0 0; max-width: 560px; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.65; color: rgba(255,255,255,0.74); }
 .crumb { margin: 0 0 30px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); }
