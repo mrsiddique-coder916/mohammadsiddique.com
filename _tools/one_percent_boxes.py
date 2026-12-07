@@ -208,4 +208,18 @@ BOXES = {
  "The 1% Club grew out of these lessons: full service for one fee of 1% of the sale price. On a $750,000 example sale, that is $7,500 instead of $37,500 at 5%, so you keep $30,000 more.",
 "your-net-at-closing":
  "Your net at closing is where the 1% shows up. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so your net is $30,000 higher, line for line.",
+"what-the-one-percent-saves-at-sacramento-area-prices":
+ 'At the October 2026 Sacramento County median of $535,000, the 1% Club fee is $5,350 instead of $26,750 at 5%, so $21,400 more stays with the seller. On a $750,000 example sale, the difference is $30,000.',
+"property-tax-due-dates-and-penalties":
+ 'When you sell, escrow pays any unpaid installment from your proceeds, and the 1% leaves more of those proceeds with you. On a $750,000 example sale, the fee is $7,500 instead of $37,500 at 5%, enough to cover several years of property taxes on the next home.',
+"2027-loan-limits-sacramento":
+ "Loan limits shape how many buyers can reach your price. On a $750,000 example sale, the 1% leaves $30,000 more with the seller, and part of it can go toward a buyer's rate buydown or closing credit, with the buyer's lender's approval.",
+"sewer-lines-and-sewer-scope-inspections":
+ 'A sewer repair found during escrow is easier to handle when the listing fee is not taking 5%. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500, leaving $30,000 that can cover a repair and still leave money in your pocket.',
+"smoke-and-carbon-monoxide-alarms-when-you-sell":
+ 'Alarms cost little; the listing fee costs a lot. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"medicare-advantage-open-enrollment-january-to-march":
+ "Selling and moving can change your Medicare plan's service area, and the move's costs add up. On a $750,000 example sale, the 1% leaves $30,000 more with the seller than a 5% commission, money that can cover a move and a year of health costs.",
+"selling-a-home-in-elk-grove":
+ 'On a $750,000 example sale in Elk Grove, the 1% Club fee is $7,500 instead of $37,500 at 5%, and the county transfer tax is $825 with no city tax added. That leaves $30,000 more with the seller on the fee alone.',
 }
