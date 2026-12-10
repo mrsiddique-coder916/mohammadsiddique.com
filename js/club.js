@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ---- Request form: sent to Mohammad by Web3Forms; falls back to the visitor's email app ----
   var FORM_KEY = 'fc34c7ab-2e68-4a90-91d3-c7163297335f';
-  var TO = 'mohammad.siddique@joystapp.com';
+  var TO = 'contact@mohammadsiddique.com';
   all('form[data-form]').forEach(function (form) {
     // Return or Next on the keyboard moves to the next box; on the last box it sends.
     var boxes = all('input:not([type=hidden]):not([type=checkbox]):not([hidden]), select, textarea', form);
@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function () {
         done.setAttribute('role', 'status');
         done.setAttribute('tabindex', '-1');
         done.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '<h3></h3><p class="form-done-text"></p><p class="form-done-help">If you do not hear back, call or text <a href="tel:+19164105098">916-410-5098</a> or email <a href="mailto:mohammad.siddique@joystapp.com">mohammad.siddique@joystapp.com</a>.</p>' +
+          '<h3></h3><p class="form-done-text"></p><p class="form-done-help">If you do not hear back, call or text <a href="tel:+19164105098">916-410-5098</a> or email <a href="mailto:contact@mohammadsiddique.com">contact@mohammadsiddique.com</a>.</p>' +
           '<p class="form-done-dre">Mohammad Siddique, CalDRE #01372236</p>' +
           '<button type="button" class="btn btn-line form-again">Send another request</button>';
         done.querySelector('h3').textContent = 'Request sent' + (who ? ', thank you ' + who : '') + '.';
