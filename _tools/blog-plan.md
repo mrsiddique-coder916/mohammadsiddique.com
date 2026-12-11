@@ -92,12 +92,12 @@ Status key: [x] live, [ ] to write. Batches of about eight, one pull request eac
 - [x] Depreciation and recapture on a rental (tax disclosure)
 - [x] 1031 timelines and identification rules
 
-## Batch 10: seller situations and more Sacramento-area guides (scheduled, released by the daily job)
-- [ ] 2026-12-15 Selling a home after a spouse dies (tax disclosure)
-- [ ] 2026-12-18 Selling a home during a divorce (tax disclosure)
-- [ ] 2026-12-22 Selling a parent's home under a power of attorney or conservatorship
-- [ ] 2026-12-25 Selling a manufactured or mobile home
-- [ ] 2026-12-29 Selling a home with a septic system or private well
-- [ ] 2027-01-01 Defensible space and fire disclosures when you sell
-- [ ] 2027-01-05 Selling a home in Carmichael, Fair Oaks or Orangevale
-- [ ] 2027-01-08 Selling a home in El Dorado Hills or Cameron Park
+## Batch 10: seller situations and more Sacramento-area guides (published December 11, 2026)
+- [x] Selling a home after a spouse dies (tax disclosure)
+- [x] Selling a home during a divorce (tax disclosure)
+- [x] Selling a parent's home under a power of attorney or conservatorship
+- [x] Selling a manufactured or mobile home
+- [x] Selling a home with a septic system or private well
+- [x] Defensible space and fire disclosures when you sell
+- [x] Selling a home in Carmichael, Fair Oaks or Orangevale
+- [x] Selling a home in El Dorado Hills or Cameron Park
