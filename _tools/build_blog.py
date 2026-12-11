@@ -72,6 +72,8 @@ TAIL = '''
 {footer}
 
 <script src="../js/club.js?v={ver}" defer></script>
+<!-- Cloudflare Web Analytics: cookie-free page counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "CF_TOKEN_PENDING"}}'></script>
 </body>
 </html>
 '''
