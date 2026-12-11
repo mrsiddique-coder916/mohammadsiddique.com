@@ -277,7 +277,7 @@ for p in posts:
     <p class="b-by">By <a href="../about.html">Mohammad Siddique</a>, CalDRE #01372236</p>
   </header>
 {one_box(p)}
-  <figure class="b-article-photo"><img src="../assets/photos/{p['photo']}" alt="{e(p['photo_alt'])}" width="1400" height="788"></figure>
+  <figure class="b-article-photo"><img src="../assets/photos/{p['photo']}" srcset="../assets/photos/{thumb(p['photo'], 600)} 600w, ../assets/photos/{thumb(p['photo'], 900)} 900w, ../assets/photos/{thumb(p['photo'], 1200)} 1200w, ../assets/photos/{p['photo']} 1400w" sizes="(max-width: 980px) 100vw, 980px" alt="{e(p['photo_alt'])}" width="1400" height="788"></figure>
   <div class="post-body">
 {p['body']}
   </div>
@@ -342,7 +342,7 @@ hero = ''
 if featured:
     f = featured
     hero = f'''    <a class="b-hero" href="{f['slug']}.html">
-      <span class="b-hero-img"><img src="../assets/photos/{f['photo']}" alt="{e(f['photo_alt'])}" width="1400" height="788" fetchpriority="high"></span>
+      <span class="b-hero-img"><img src="../assets/photos/{f['photo']}" srcset="../assets/photos/{thumb(f['photo'], 600)} 600w, ../assets/photos/{thumb(f['photo'], 900)} 900w, ../assets/photos/{thumb(f['photo'], 1200)} 1200w, ../assets/photos/{f['photo']} 1400w" sizes="(max-width: 1068px) 100vw, 66vw" alt="{e(f['photo_alt'])}" width="1400" height="788" fetchpriority="high"></span>
       <span class="b-hero-body">
         <span class="b-cat">Start here &middot; {e(f['kicker'])}</span>
         <h2>{e(f['title'])}</h2>
