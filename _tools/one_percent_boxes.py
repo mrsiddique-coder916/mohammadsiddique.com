@@ -320,4 +320,20 @@ BOXES = {
  'If a move beats a major remodel, the 1% keeps more for the next home. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
 "selling-a-home-in-west-sacramento-and-davis":
  'At the $624,000 Yolo County median, the 1% Club fee is $6,240 instead of $31,200 at 5%: $24,960 more for the seller.',
+"selling-a-home-after-a-spouse-dies":
+ 'Whatever the timing, the fee comes out of what the surviving spouse keeps. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the survivor.',
+"selling-a-home-during-a-divorce":
+ 'In a divorce, both spouses pay the fee out of the same proceeds. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%: $30,000 more to divide, or $15,000 more for each spouse in an equal split.',
+"selling-a-parents-home-power-of-attorney-or-conservatorship":
+ 'The proceeds of a parent\'s home often pay for their care. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the parent.',
+"selling-a-manufactured-or-mobile-home":
+ 'The 1% is one hundredth of the price at any price. On a $200,000 example sale, that is $2,000 instead of $10,000 at 5%; on a $750,000 example sale, $7,500 instead of $37,500.',
+"selling-a-home-with-a-septic-system-or-well":
+ 'A septic pumping, an inspection and a water test cost far less than the fee difference. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%: $30,000 more for the seller.',
+"defensible-space-and-fire-disclosures-when-you-sell":
+ 'Brush clearing, vent screens and gutter covers cost a fraction of the fee difference. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%: $30,000 more for the seller.',
+"selling-a-home-in-carmichael-fair-oaks-and-orangevale":
+ 'On a $750,000 example sale in Carmichael, Fair Oaks or Orangevale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
+"selling-a-home-in-el-dorado-hills-and-cameron-park":
+ 'At the $699,500 El Dorado County median (C.A.R., October 2026), the 1% Club fee is $6,995 instead of $34,975 at 5%: $27,980 more for the seller.',
 }
