@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ---- Request form: sent to Mohammad by Web3Forms; falls back to the visitor's email app ----
-  var FORM_KEY = 'fc34c7ab-2e68-4a90-91d3-c7163297335f';
+  var FORM_KEY = 'ae7ed9b8-7566-4bff-9414-ec1ccd62f13b';
   var TO = 'contact@mohammadsiddique.com';
   all('form[data-form]').forEach(function (form) {
     // Return or Next on the keyboard moves to the next box; on the last box it sends.
