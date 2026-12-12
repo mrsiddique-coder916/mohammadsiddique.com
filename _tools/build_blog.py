@@ -59,7 +59,6 @@ HEAD = '''<!DOCTYPE html>
     <a href="index.html" class="nav-opt">Blog</a>
     <a href="../about.html" class="nav-opt">About</a>
     <a href="../contact.html" class="nav-opt">Contact</a>
-    <a href="https://joystapp.com/client/login">Client sign-in</a>
     <a href="../index.html#join" class="nav-gold">Join the 1% Club</a>
   </nav>
 </header>

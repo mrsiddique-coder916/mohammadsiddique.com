@@ -250,8 +250,6 @@ BOXES = {
  "When a home sale funds care, every dollar of fees comes out of the care budget. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller. That is about four months of assisted living at California's 2025 average.",
 "selling-a-home-in-roseville":
  'At the $680,000 Placer County median, the 1% Club fee is $6,800 instead of $34,000 at 5%: $27,200 more for a Roseville seller. On a $750,000 example sale, it is $30,000.',
-"the-client-dashboard-step-by-step":
- 'Full service at 1%, with your whole file in view. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
 "how-long-a-home-sale-takes":
  'However long the sale takes, the fee does not grow with it. On a $750,000 example sale, the 1% Club fee is $7,500 instead of $37,500 at 5%, so $30,000 more stays with the seller.',
 "bridge-loans-and-helocs-buy-before-you-sell":
