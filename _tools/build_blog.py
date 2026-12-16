@@ -94,7 +94,7 @@ def savings_top(label, hid, intro=''):
         <div><dt>5% commission</dt><dd data-out="five">$37,500</dd></div>
         <div class="b-keep"><dt>You keep</dt><dd data-out="keep">$30,000</dd></div>
       </dl>
-      <p id="calc-note">Full service either way: pricing, marketing, showings, negotiation and escrow, paid at closing. The 5% is an example; commissions are not set by law and are fully negotiable.</p>
+      <p id="calc-note">Full service either way: pricing, marketing, showings, negotiation and managing escrow, paid at closing. Escrow and title fees are paid by the seller in either case. The 5% is an example; commissions are not set by law and are fully negotiable.</p>
     </div>
 '''
 
@@ -301,7 +301,7 @@ for p in posts:
     <div class="b-about" style="grid-template-columns: 1fr;">
       <div class="b-card b-card-dark">
         <h2>Full service for 1%. <em>Keep the difference.</em></h2>
-        <p>On a $750,000 example sale, the 1% Club fee is $7,500. A 5% commission would be $37,500. You keep $30,000, with the same full service: pricing, marketing, showings, negotiation and escrow.</p>
+        <p>On a $750,000 example sale, the 1% Club fee is $7,500. A 5% commission would be $37,500. You keep $30,000, with the same full service: pricing, marketing, showings, negotiation and managing escrow through closing. Escrow and title fees are paid by the seller, as in any sale.</p>
         <a href="../index.html#join" class="btn btn-gold">Get your member rate in writing</a>
         <a href="one-percent-versus-five-percent-at-every-price.html" class="b-link b-link-light">See the saving at your price &rsaquo;</a>
       </div>
@@ -355,7 +355,7 @@ calc = '''    <div class="b-calc" id="calculator">
         <h2>1% or 5%: what you keep</h2>
         <label for="price">Your home's sale price</label>
         <div class="b-calc-field"><span aria-hidden="true">$</span><input id="price" inputmode="numeric" autocomplete="off" value="750,000" aria-describedby="calc-note"></div>
-        <p id="calc-note">Full service either way: pricing, marketing, showings, negotiation and escrow. The 5% is an example; commissions are not set by law and are fully negotiable.</p>
+        <p id="calc-note">Full service either way: pricing, marketing, showings, negotiation and managing escrow. Escrow and title fees are paid by the seller in either case. The 5% is an example; commissions are not set by law and are fully negotiable.</p>
       </div>
       <dl class="b-calc-out" aria-live="polite">
         <div><dt>1% Club fee</dt><dd data-out="one">$7,500</dd></div>
