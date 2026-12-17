@@ -1,4 +1,4 @@
-// mohammadsiddique.com — shared site behavior
+// 1percenthomes.com — shared site behavior
 document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.main-nav');
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var note = form.querySelector('.form-status');
-      var subject = encodeURIComponent(form.getAttribute('data-subject') || 'New inquiry from mohammadsiddique.com');
+      var subject = encodeURIComponent(form.getAttribute('data-subject') || 'New inquiry from 1percenthomes.com');
       var lines = [];
       Array.from(form.elements).forEach(function (el) {
         if (!el.name) return;

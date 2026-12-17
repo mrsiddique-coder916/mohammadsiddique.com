@@ -10,7 +10,7 @@ A post with "draft": true in its JSON block is skipped. With no published posts,
 import datetime, glob, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://mohammadsiddique.com'
+SITE = 'https://1percenthomes.com'
 os.chdir(ROOT)
 
 index = open('index.html').read()

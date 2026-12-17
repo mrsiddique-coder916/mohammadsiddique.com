@@ -65,11 +65,11 @@ jobs:
         continue-on-error: true
         run: |
           key=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
-          urls="\"https://mohammadsiddique.com/blog/\""
+          urls="\"https://1percenthomes.com/blog/\""
           for f in ${{ steps.commit.outputs.released }}; do
-            urls="$urls,\"https://mohammadsiddique.com/$f\""
+            urls="$urls,\"https://1percenthomes.com/$f\""
           done
           sleep 120
           curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
             -H "Content-Type: application/json; charset=utf-8" \
-            -d "{\"host\":\"mohammadsiddique.com\",\"key\":\"$key\",\"keyLocation\":\"https://mohammadsiddique.com/$key.txt\",\"urlList\":[$urls]}"
+            -d "{\"host\":\"1percenthomes.com\",\"key\":\"$key\",\"keyLocation\":\"https://1percenthomes.com/$key.txt\",\"urlList\":[$urls]}"
