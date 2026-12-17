@@ -29,14 +29,14 @@ HEAD = '''<!DOCTYPE html>
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="{ogtype}">
-<meta property="og:site_name" content="1% Homes">
+<meta property="og:site_name" content="Mohammad Siddique, 1% Homes">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
-<link rel="alternate" type="application/rss+xml" title="1% Homes: the 1% Club blog" href="{site}/blog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Mohammad Siddique, 1% Homes: the 1% Club blog" href="{site}/blog/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,200..600;1,14..32,200..400&display=swap" rel="stylesheet">
@@ -47,9 +47,9 @@ HEAD = '''<!DOCTYPE html>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top is-solid" id="top">
-  <a href="../index.html" class="brand" aria-label="1% Homes, home">
+  <a href="../index.html" class="brand" aria-label="Mohammad Siddique, home">
     <svg viewBox="0 0 26 30" fill="none" stroke="#c8a45c" stroke-width="1.4" aria-hidden="true"><path d="M2 29V14l11-9 11 9v15"/><path d="M9 29V18h8v11"/><path d="M13 5V1"/></svg>
-    <span class="brand-txt"><span>1% Homes<i>.</i></span><small class="brand-agent">Mohammad Siddique &middot; CalDRE #01372236 &middot; FX Realty</small></span>
+    <span class="brand-txt"><span>Mohammad Siddique<i>.</i></span><small class="brand-agent">1% Homes &middot; CalDRE #01372236 &middot; FX Realty</small></span>
   </a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Main">
@@ -113,7 +113,7 @@ def one_box(p):
     <p class="post-one-fine">On a $750,000 example sale. Real estate commissions are not set by law and are fully negotiable. <a href="index.html#calculator">Try your own price</a></p>
   </aside>'''
 
-SUFFIX = ' | 1% Homes'
+SUFFIX = ' | Mohammad Siddique, 1% Homes'
 def seo_title(t, limit=65):
     """Search titles over about 60 characters are cut off; keep the name before a colon when needed."""
     if len(t + SUFFIX) <= limit:
@@ -503,7 +503,7 @@ for name, cslug, ctitle, cintro in CATS:
 items = '\n'.join(f'''  <item><title>{e(p['title'])}</title><link>{p['url']}</link><guid>{p['url']}</guid><pubDate>{datetime.datetime.fromisoformat(p['date']).strftime('%a, %d %b %Y 08:00:00 -0800')}</pubDate><description>{e(p['description'])}</description></item>''' for p in posts)
 feed = (f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-  <title>1% Homes: the 1% Club blog</title>
+  <title>Mohammad Siddique, 1% Homes: the 1% Club blog</title>
   <link>{SITE}/blog/</link>
   <description>Plain answers about selling a home in the Sacramento area. Mohammad Siddique, CalDRE #01372236, FX Realty, CalDRE #02161418. Broker of Record: George Tung, CalDRE #01251439.</description>
   <copyright>Mohammad Siddique, CalDRE #01372236, FX Realty, CalDRE #02161418</copyright>
