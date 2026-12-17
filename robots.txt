@@ -32,4 +32,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://mohammadsiddique.com/sitemap.xml
+Sitemap: https://1percenthomes.com/sitemap.xml

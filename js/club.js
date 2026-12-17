@@ -1,4 +1,4 @@
-// mohammadsiddique.com: the 1% Club home page.
+// 1percenthomes.com: the 1% Club home page.
 // Panels, the savings slider, the menu and the request form. Nothing is sent anywhere by this file.
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -208,9 +208,9 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       var bot = form.querySelector('[name="botcheck"]');
       if (bot && bot.checked) return;
-      var subject = form.getAttribute('data-subject') || 'Request from mohammadsiddique.com';
+      var subject = form.getAttribute('data-subject') || 'Request from 1percenthomes.com';
       var rows = fields();
-      var data = { access_key: FORM_KEY, subject: subject, from_name: 'mohammadsiddique.com', page: location.pathname };
+      var data = { access_key: FORM_KEY, subject: subject, from_name: '1percenthomes.com', page: location.pathname };
       rows.forEach(function (r) { data[r[0]] = r[1]; });
       // Standard names, used by Web3Forms for the sender's name and any confirmation email.
       var nameBox = form.querySelector('input[name="name"]');
