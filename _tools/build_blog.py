@@ -505,7 +505,7 @@ feed = (f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
   <title>Mohammad Siddique, 1% Homes: the 1% Club blog</title>
   <link>{SITE}/blog/</link>
-  <description>Plain answers about selling a home in the Sacramento area. Mohammad Siddique, CalDRE #01372236, FX Realty, CalDRE #02161418. Broker of Record: George Tung, CalDRE #01251439.</description>
+  <description>Plain answers about selling a home in the Sacramento area. Mohammad Siddique, CalDRE #01372236, FX Realty, CalDRE #02161418.</description>
   <copyright>Mohammad Siddique, CalDRE #01372236, FX Realty, CalDRE #02161418</copyright>
   <language>en-us</language>
 {items}
